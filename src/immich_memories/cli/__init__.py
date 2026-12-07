@@ -244,6 +244,7 @@ from immich_memories.cli.music_cmd import register_music_commands  # noqa: E402
 from immich_memories.cli.people_cmd import register_people_commands  # noqa: E402
 from immich_memories.cli.pictures_cmd import register_pictures_commands  # noqa: E402
 from immich_memories.cli.prepare_cmd import register_prepare_commands  # noqa: E402
+from immich_memories.cli.recap_cmd import register_recap_commands  # noqa: E402
 from immich_memories.cli.report import register_report_commands  # noqa: E402
 from immich_memories.cli.runs import register_runs_commands  # noqa: E402
 from immich_memories.cli.special_days_cmd import register_special_day_commands  # noqa: E402
@@ -268,6 +269,7 @@ register_auto_commands(main)
 register_store_commands(main)
 register_version_command(main)
 register_auth_commands(main)
+register_recap_commands(main)
 
 
 if __name__ == "__main__":

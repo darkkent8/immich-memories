@@ -751,6 +751,33 @@ immich-memories prepare [OPTIONS]
 | `--overviews` | boolean | false | Also bank each month's episode readings and the account the model polish reads |
 | `--library-size` | integer | 1000 | Project the measured rate onto a library of this many pictures |
 
+## `recap`
+
+Google-Photos-style recaps of a month or a year.
+
+```bash
+immich-memories recap [OPTIONS] COMMAND [ARGS]...
+```
+
+### `recap stats`
+
+Count a month or a year: photos and videos, top people and places, the longest
+streak of days with pictures, the busiest month and day.
+
+Dates are each picture's own local date. Trashed, hidden and locked pictures and
+the films this app uploaded are not counted.
+
+```bash
+immich-memories recap stats [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--year` | integer | - | Calendar year to count (required) |
+| `--month` | integer range | - | Count only this month (1-12) |
+| `--top` | integer range | 5 | How many people and places to list |
+| `--json` | boolean | false | Print the stats as JSON (schema_version 1) |
+
 ## `report`
 
 Print a privacy-safe GitHub issue report. Defaults to the latest run.
