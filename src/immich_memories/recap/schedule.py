@@ -20,6 +20,10 @@ from immich_memories.self_command import self_command
 # so an auto-sourced recap would make the day's ordinary automatic film wait out the cooldown.
 RECAP_SOURCE = "scheduled"
 
+# WHY 60 s: Google Photos' recaps and highlight videos are short (highlights default to a
+# minute), and a year left to the film default runs for minutes. Cards add their time on top.
+PRESET_DURATION_SECONDS = {"monthly-recap": 60, "yearly-recap": 60}
+
 
 @dataclass(frozen=True)
 class RecapPeriod:
@@ -134,7 +138,7 @@ def plan_recaps(
                 key,
                 album,
                 job.recap_cards,
-                job.duration,
+                job.duration if job.duration is not None else PRESET_DURATION_SECONDS[job.preset],
                 job.music,
                 job.beat_sync,
             )

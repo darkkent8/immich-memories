@@ -97,6 +97,20 @@ class TestLocalToday:
         assert [r.period.label for r, _ in plan] == ["2025-06"]
 
 
+class TestPresetDuration:
+    @pytest.mark.parametrize(
+        ("preset", "today"),
+        [("monthly-recap", date(2025, 8, 1)), ("yearly-recap", date(2026, 1, 1))],
+    )
+    def test_a_recap_is_a_minute_unless_the_job_says_otherwise(
+        self, preset: str, today: date
+    ) -> None:
+        [(render, _)] = plan_recaps([_job(preset=preset)], set(), today=today)
+        assert render.duration == 60
+        [(render, _)] = plan_recaps([_job(preset=preset, duration=120)], set(), today=today)
+        assert render.duration == 120
+
+
 class TestAlbumName:
     def test_each_placeholder(self) -> None:
         period = due_period("monthly-recap", date(2025, 8, 3))
@@ -151,7 +165,7 @@ class TestArgv:
     def test_monthly_portrait_command(self) -> None:
         render = self._render(orientations=["portrait"], album="Recaps {year}")
         argv = recap_argv(render, config_path=Path("c.yaml"))
-        assert argv[-17:] == [
+        assert argv[-19:] == [
             "--config",
             "c.yaml",
             "generate",
@@ -164,6 +178,8 @@ class TestArgv:
             "--orientation",
             "portrait",
             "--recap-cards",
+            "--duration",
+            "60",
             "--upload-to-immich",
             "--album",
             "Recaps 2025",

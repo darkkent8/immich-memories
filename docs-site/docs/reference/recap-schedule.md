@@ -57,7 +57,7 @@ is still 31 July in UTC.
 | `album` | `"Recaps {year}"` | Album name; `{year}`, `{month}` (`07`), `{month_name}` (`July`), `{period}` (`2025-07` or `2025`). A yearly job takes `{year}` and `{period}` only |
 | `upload` | `true` | Upload the film into the album |
 | `timezone` | host zone | What "today" means for this job |
-| `duration` | film default | Target length in seconds |
+| `duration` | `60` | Target length in seconds, before the recap cards' time is added |
 | `music` | film default | Passed to `generate --music` |
 
 Each job turns into plain `generate` calls, one per orientation:
