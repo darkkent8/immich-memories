@@ -119,6 +119,8 @@ const SETTINGS: Record<string, string> = {
   'llm.batch_max_wait_minutes': N_('Batch maximum wait (minutes)'),
   'audio.no_music': N_('No music'),
   'audio.local_music_dir': N_('Local music folder'),
+  'audio.music_styles': N_('Music styles'),
+  'audio.beat_sync': N_('Cut to the beat'),
   'musicgen.enabled': N_('Enabled'),
   'musicgen.base_url': N_('Base URL'),
   'musicgen.api_key': N_('API key'),

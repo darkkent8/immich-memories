@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import json
-import sys
 import time
 from pathlib import Path
 
 import pytest
 
 from immich_memories.web.job_routes import cli_executable
+from tests.python_scripts import python_shebang
 from tests.web_api_fixtures import api_client, config_in, save_run
 
 RUN = "20260927_090000_beef"
@@ -22,7 +22,7 @@ def client(tmp_path):
     recorder = tmp_path / "argv.json"
     fake = tmp_path / "immich-memories"
     fake.write_text(
-        f"#!{sys.executable}\nimport json, sys\n"
+        python_shebang() + f"import json, sys\n"
         f"open({str(recorder)!r}, 'w').write(json.dumps(sys.argv[1:]))\n"
     )
     fake.chmod(0o755)

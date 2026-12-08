@@ -14,6 +14,7 @@ import pytest
 
 from immich_memories.analysis.llm.query import query_llm
 from immich_memories.config.models.llm import LLMConfig
+from tests.python_scripts import python_shebang
 
 
 @pytest.fixture
@@ -21,8 +22,7 @@ def local_reader(tmp_path):
     # WHY: a real child HTTP server replaces model inference, without downloading weights.
     executable = tmp_path / "llama-server"
     executable.write_text(
-        f"#!{sys.executable}\n"
-        "import json, os, sys\n"
+        python_shebang() + "import json, os, sys\n"
         "from http.server import BaseHTTPRequestHandler, HTTPServer\n"
         "from pathlib import Path\n"
         "args = dict(zip(sys.argv[1::2], sys.argv[2::2]))\n"
@@ -62,8 +62,7 @@ async def test_failed_reader_startup_releases_surviving_child(local_reader):
     # WHY: a real crashed model server leaves a child holding its native resources.
     executable = Path(local_reader.local_server)
     executable.write_text(
-        f"#!{sys.executable}\n"
-        "import os, signal, time\n"
+        python_shebang() + "import os, signal, time\n"
         "from pathlib import Path\n"
         "pid_file = Path(__file__).with_suffix('.child')\n"
         "stopped = Path(__file__).with_suffix('.stopped')\n"
