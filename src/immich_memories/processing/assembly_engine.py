@@ -342,6 +342,8 @@ class AssemblyEngine:
 
         ctx = create_assembly_context(self.settings, self.prober, clips, target_w, target_h)
         fade_duration = self.settings.effective_transition_duration
+        if self.settings.beat_grid is not None:
+            clips = self._snapped_to_beats(clips, transitions, ctx.target_fps)
         from immich_memories.audio.mixer import music_mute_windows
 
         # The engine is the only place the FINAL sequence (titles included)
@@ -406,6 +408,26 @@ class AssemblyEngine:
             return self.settings.predecided_transitions
         return decide_transitions(
             clips, self.settings.transition, self.settings.effective_transition_duration
+        )
+
+    def _snapped_to_beats(
+        self, clips: list[AssemblyClip], transitions: list[str], fps: int
+    ) -> list[AssemblyClip]:
+        from immich_memories.processing.streaming_audio import probe_duration
+        from immich_memories.recap.beat_cut import snap_to_beats
+
+        def playable(clip: AssemblyClip) -> float | None:
+            seconds = probe_duration(clip.path, probe_cache=self.prober.probe_cache)
+            return seconds if seconds > 0 else None
+
+        return snap_to_beats(
+            clips,
+            transitions,
+            grid=self.settings.beat_grid,
+            fps=fps,
+            fade_seconds=self.settings.effective_transition_duration,
+            playable_seconds=playable,
+            certified=self.settings.beat_locked,
         )
 
     def _validate_fade_transitions(

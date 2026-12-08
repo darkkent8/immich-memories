@@ -423,7 +423,9 @@ and `--no-music` skips music. Music volume is per run too (`--music-volume`); th
 ```yaml
 audio:
   no_music: false                       # true: films render without music unless a run asks
-  local_music_dir: "~/Music/Memories"   # Your own music, one folder per mood; films pick from it
+  local_music_dir: "~/Music/Memories"   # Your own music, loose or one folder per mood; films pick from it
+  music_styles: ["lofi"]                # Styles picked first within the film's mood
+  beat_sync: false                      # true: cut films to the beat of their track
 advanced:
   musicgen:
     enabled: false                 # Use a MusicGen API server
@@ -450,10 +452,21 @@ available. The existing Apple Silicon runtime ignores this option, and API reque
 unchanged. Host and container memory guards still apply. The environment override is
 `IMMICH_MEMORIES_ACE_STEP__CPU_OFFLOAD=false`.
 
-`audio.local_music_dir` is your own music, one subfolder per mood like the bundled library. Films
-pick from it by mood in place of the bundled tracks; a mood it lacks plays the bundled ones, and a
+`audio.local_music_dir` is your own music: tracks loose in the folder, picked by tempo for the
+film's mood, or one subfolder per mood like the bundled library. Films pick from it in place of the
+bundled tracks; a mood it lacks plays the bundled ones, and a
 configured generator still comes first. The `immich-memories music` commands read it too.
 [Your own music folder](../make/titles-maps-music.md#your-own-music-folder) has the layout.
+
+`audio.music_styles` lists the styles a film's track is picked from first, within its mood, matched
+as words in the track's file name: `lofi` (the default) finds `happy_lofi_s101.opus`, `pop` finds
+`synth-pop` but not `citypop`. A mood with none of them plays any of its tracks; `[]` picks by mood
+alone. [Music styles](../make/titles-maps-music.md#music-styles) has examples.
+
+`audio.beat_sync: true` cuts the film to its track instead of choosing a track for the cut: the
+track (`--music FILE`, else one in the film's mood and your styles) is chosen first, every shot change lands on
+one of its beats and the film ends on a bar line.
+[Cut to the beat](../make/titles-maps-music.md#cut-to-the-beat) has the details.
 
 `audio.no_music: true` renders every film without music: `generate`, `runs render`, automation and
 the web render panel (which opens on **No music**). `--music FILE`, `--music auto` or a track picked

@@ -184,6 +184,8 @@ class PreparedGeneration:
     staged_path: Path | None = None
     # A decode that already vouches for these bytes: the worker's, bound by digest.
     verified: OutputProbe | None = None
+    # The track the film was cut to (`audio.beat_sync`): the music phase plays exactly it.
+    beat_music: Path | None = None
 
     @property
     def current_path(self) -> Path:
@@ -656,6 +658,8 @@ def _generate_memory_inner(
         duration_warning = prepared.duration_warning
         if defer_finalization:
             return prepared
+        if prepared.beat_music is not None:
+            params = replace(params, music_path=prepared.beat_music)
 
         decode_check = DecodeCheck(
             encode_seconds=prepared.encode_seconds,

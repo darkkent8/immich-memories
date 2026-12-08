@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from enum import StrEnum
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from immich_memories.analysis.facts.framing_target import PictureFaces
 from immich_memories.processing.encoding_plan import EncodingPlan, HdrTransfer, OutputCodec
@@ -193,6 +193,10 @@ class AssemblySettings:
     # The hardware the assembly may decode its clips on (`hardware.gpu_decode`);
     # None decodes in software.
     decode_capabilities: HWAccelCapabilities | None = None
+    # The track's beats when the film is cut to them (`recap.beat_cut`); None cuts as planned.
+    beat_grid: Any = None
+    # Live clips whose certified interval keeps its length when the cut follows the beat.
+    beat_locked: frozenset[str] = frozenset()
 
     @property
     def effective_transition_duration(self) -> float:
