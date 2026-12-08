@@ -53,6 +53,7 @@ const sidebars: SidebarsConfig = {
           {type: 'category', label: 'Container managers', items: [
             'run/platforms/synology', 'run/platforms/unraid',
             'run/platforms/portainer', 'run/platforms/truenas',
+            'run/platforms/truenas-recap',
           ]},
           'run/uv-pip', 'run/kubernetes', 'run/terraform', 'run/gitops',
           {type: 'category', label: 'Advanced deployments', items: [

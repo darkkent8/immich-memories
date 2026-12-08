@@ -1,0 +1,53 @@
+# Save as config.yaml in the config dataset (mounted at /home/immich/.immich-memories).
+# ${IMMICH_URL} and ${IMMICH_API_KEY} come from the container's environment.
+immich:
+  url: "${IMMICH_URL}"
+  api_key: "${IMMICH_API_KEY}"
+
+output:
+  directory: /app/output
+
+audio:
+  # The music dataset, mounted read-only. Beat sync needs your own tracks.
+  local_music_dir: /music
+  beat_sync: true
+
+hardware:
+  # auto uses NVENC when the GPU is passed through and a test encode works,
+  # and x264/x265 otherwise.
+  backend: auto
+
+advanced:
+  automation:
+    enabled: true
+    # Container local time (the TZ variable).
+    daily_at: "04:00"
+    # Recaps only. Set these to true to also get the daily memories.
+    detect_monthly: false
+    detect_yearly: false
+    detect_trips: false
+    detect_person_spotlight: false
+    detect_activity_burst: false
+    detect_groups: false
+    detect_seasons: false
+    detect_holidays: false
+    detect_albums: false
+    detect_person_monthly: false
+    backfill_months: false
+    recap_jobs:
+      # Films the previous month. Fires on the 1st and is retried each day until made.
+      - name: monthly
+        preset: monthly-recap
+        orientations: [landscape, portrait]
+        recap_cards: true
+        beat_sync: true
+        album: "Recaps {year}-{month}"
+        timezone: Europe/London
+      # Films the previous year. Fires in January.
+      - name: yearly
+        preset: yearly-recap
+        orientations: [landscape, portrait]
+        recap_cards: true
+        beat_sync: true
+        album: "Recaps {year}"
+        timezone: Europe/London

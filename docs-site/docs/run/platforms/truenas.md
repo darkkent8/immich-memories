@@ -36,6 +36,8 @@ fill in **GPU box address** and start the provided worker files on that machine 
 
 The example uses Docker-managed volumes. For datasets you can snapshot and share directly, create dedicated datasets first and replace the corresponding volume mounts with their absolute `/mnt/...` paths. Give UID/GID 1000 access to those datasets; do not change permissions on an entire existing storage pool.
 
+For films made on a schedule, with NVIDIA encoding, see [TrueNAS: scheduled recaps](truenas-recap.md).
+
 Set film language after startup in [Settings](../../get-started/after-install.md).
 
 ## 3. Open the app and download models {#3-prepare-and-check}

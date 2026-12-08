@@ -1,0 +1,54 @@
+# Immich Memories scheduled recaps for TrueNAS SCALE 24.10 or newer.
+# Paste into Apps -> Discover -> three dots -> Install via YAML, after replacing every
+# value marked "replace-with" and every path under /mnt/tank/immich-memories/.
+# Walkthrough: docs-site/docs/run/platforms/truenas-recap.md
+services:
+  immich-memories:
+    # The image is built on another machine and loaded on the NAS with `docker load`,
+    # so Docker must never try to pull it. To use a private registry instead, set
+    # image to your registry tag and delete the pull_policy line.
+    image: immich-memories-recap:local
+    pull_policy: never
+    restart: unless-stopped
+    # Fetch the models (about 110 MB, into the models dataset) before the UI and its
+    # daily timer start: without them every scheduled recap fails. Files already
+    # there are kept, so later starts are quick; a failed fetch is retried next start.
+    command:
+      - sh
+      - -c
+      - immich-memories models fetch || echo "models fetch failed; retrying on next start"; exec immich-memories ui --host 0.0.0.0
+    ports:
+      # LAN port. Keep the auth variables below set when other devices can reach it.
+      - "22830:8080"
+    volumes:
+      - /mnt/tank/immich-memories/config:/home/immich/.immich-memories
+      - /mnt/tank/immich-memories/cache:/home/immich/.immich-memories/cache
+      - /mnt/tank/immich-memories/models:/home/immich/.immich-memories/models
+      - /mnt/tank/immich-memories/music:/music:ro
+      - /mnt/tank/immich-memories/output:/app/output
+    environment:
+      # TrueNAS has no .env file here: every value is written out.
+      IMMICH_URL: http://your-truenas-ip:30041
+      IMMICH_API_KEY: replace-with-your-immich-api-key
+      # The daily timer runs at the container's local time.
+      TZ: Europe/London
+      IMMICH_MEMORIES_DEPLOYMENT_TIER: basic
+      # Generate with: openssl rand -hex 32
+      IMMICH_MEMORIES_SECRET_KEY: replace-with-output-of-openssl-rand-hex-32
+      IMMICH_MEMORIES_AUTH_USERNAME: replace-with-a-username
+      IMMICH_MEMORIES_AUTH_PASSWORD: replace-with-a-long-password
+      IMMICH_MEMORIES_EDITORIAL__PREPARATION__DETECTOR_CACHE_DIR: /home/immich/.immich-memories/models/huggingface
+      HF_HOME: /home/immich/.immich-memories/models/huggingface
+      # NVIDIA only: delete these two lines and the deploy block below on a host
+      # without an NVIDIA GPU. Encoding then falls back to x264 by itself.
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,video,utility,graphics
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
