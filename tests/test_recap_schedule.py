@@ -1,0 +1,352 @@
+"""Scheduled recap jobs: which period is due, the album name, the command, and never twice."""
+
+from __future__ import annotations
+
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from immich_memories.automation.models import ProcessResult
+from immich_memories.automation.recap_jobs import RecapStatus, run_recap_jobs
+from immich_memories.automation.runner import AutoRunner
+from immich_memories.config.loader import Config
+from immich_memories.config.models.automation import AutomationConfig, RecapJobConfig
+from immich_memories.recap.schedule import (
+    album_name,
+    due_period,
+    local_today,
+    plan_recaps,
+    recap_argv,
+    recap_memory_key,
+)
+from immich_memories.tracking.models import RunMetadata
+
+
+def _job(**kw: object) -> RecapJobConfig:
+    base: dict[str, object] = {"name": "m", "preset": "monthly-recap"}
+    return RecapJobConfig(**(base | kw))  # type: ignore[arg-type]
+
+
+class TestDuePeriod:
+    @pytest.mark.parametrize(
+        ("today", "label"),
+        [
+            (date(2025, 8, 1), "2025-07"),
+            (date(2025, 8, 15), "2025-07"),
+            (date(2026, 1, 1), "2025-12"),
+        ],
+    )
+    def test_monthly_is_previous_month(self, today: date, label: str) -> None:
+        period = due_period("monthly-recap", today)
+        assert period is not None
+        assert period.label == label
+
+    @pytest.mark.parametrize(
+        ("today", "label"),
+        [(date(2026, 1, 1), "2025"), (date(2026, 1, 31), "2025"), (date(2026, 2, 1), None)],
+    )
+    def test_yearly_is_due_in_january_only(self, today: date, label: str | None) -> None:
+        period = due_period("yearly-recap", today)
+        assert (period.label if period else None) == label
+
+    def test_leap_february_ends_on_the_29th(self) -> None:
+        period = due_period("monthly-recap", date(2024, 3, 2))
+        assert period is not None
+        assert (period.start, period.end) == (date(2024, 2, 1), date(2024, 2, 29))
+        assert period.memory_type == "monthly_highlights"
+
+    def test_year_period_covers_the_year(self) -> None:
+        period = due_period("yearly-recap", date(2026, 1, 5))
+        assert period is not None
+        assert (period.start, period.end) == (date(2025, 1, 1), date(2025, 12, 31))
+        assert period.memory_type == "year_in_review"
+
+
+class TestLocalToday:
+    def test_utc_late_evening_is_next_day_in_london_summer(self) -> None:
+        now = datetime(2025, 7, 31, 23, 30, tzinfo=UTC)
+        today = local_today(now, "Europe/London")
+        assert today == date(2025, 8, 1)
+        period = due_period("monthly-recap", today)
+        assert period is not None
+        assert period.label == "2025-07"
+
+    def test_winter_london_is_still_the_same_day(self) -> None:
+        today = local_today(datetime(2025, 12, 31, 23, 59, tzinfo=UTC), "Europe/London")
+        assert today == date(2025, 12, 31)
+        monthly = due_period("monthly-recap", today)
+        assert monthly is not None
+        assert monthly.label == "2025-11"
+        assert due_period("yearly-recap", today) is None
+
+    def test_offset_instant_converts_into_the_zone(self) -> None:
+        plus_one = datetime.fromisoformat("2026-01-01T00:30:00+01:00")
+        today = local_today(plus_one, "Europe/London")
+        assert today == date(2025, 12, 31)
+        period = due_period("monthly-recap", today)
+        assert period is not None
+        assert period.label == "2025-11"
+
+    def test_job_timezone_decides_today_in_a_plan(self) -> None:
+        now = datetime(2025, 7, 31, 23, 30, tzinfo=UTC)
+        plan = plan_recaps([_job(timezone="Europe/London")], set(), now=now)
+        assert [r.period.label for r, _ in plan] == ["2025-07"]
+        plan = plan_recaps([_job(timezone="UTC")], set(), now=now)
+        assert [r.period.label for r, _ in plan] == ["2025-06"]
+
+
+class TestAlbumName:
+    def test_each_placeholder(self) -> None:
+        period = due_period("monthly-recap", date(2025, 8, 3))
+        assert period is not None
+        assert album_name("{year}|{month}|{month_name}|{period}", period) == "2025|07|July|2025-07"
+
+    def test_yearly_period_placeholder_is_the_year(self) -> None:
+        period = due_period("yearly-recap", date(2026, 1, 3))
+        assert period is not None
+        assert album_name(" Year {period} ", period) == "Year 2025"
+
+    def test_yearly_rejects_month_placeholders(self) -> None:
+        with pytest.raises(ValidationError):
+            _job(preset="yearly-recap", album="{month_name} {year}")
+
+    def test_unknown_placeholder_and_empty_result_are_rejected(self) -> None:
+        with pytest.raises(ValidationError):
+            _job(album="{nope}")
+        with pytest.raises(ValidationError):
+            _job(album="   ")
+
+
+class TestConfigValidation:
+    def test_defaults(self) -> None:
+        job = _job()
+        assert job.orientations == ["landscape"]
+        assert job.recap_cards is True
+        assert job.album == "Recaps {year}"
+
+    def test_orientations_deduplicated_and_non_empty(self) -> None:
+        assert _job(orientations=["portrait", "portrait", "landscape"]).orientations == [
+            "portrait",
+            "landscape",
+        ]
+        with pytest.raises(ValidationError):
+            _job(orientations=[])
+
+    def test_bad_timezone(self) -> None:
+        with pytest.raises(ValidationError):
+            _job(timezone="Mars/Olympus")
+
+    def test_duplicate_names(self) -> None:
+        with pytest.raises(ValidationError):
+            AutomationConfig(recap_jobs=[_job(), _job()])
+
+
+class TestArgv:
+    def _render(self, **kw: object):
+        plan = plan_recaps([_job(**kw)], set(), today=date(2025, 8, 1))
+        return plan[0][0]
+
+    def test_monthly_portrait_command(self) -> None:
+        render = self._render(orientations=["portrait"], album="Recaps {year}")
+        argv = recap_argv(render, config_path=Path("c.yaml"))
+        assert argv[-17:] == [
+            "--config",
+            "c.yaml",
+            "generate",
+            "--memory-type",
+            "monthly_highlights",
+            "--year",
+            "2025",
+            "--month",
+            "7",
+            "--orientation",
+            "portrait",
+            "--recap-cards",
+            "--upload-to-immich",
+            "--album",
+            "Recaps 2025",
+            "--source=scheduled",
+            f"--memory-key={recap_memory_key(render.period, 'portrait')}",
+        ]
+
+    def test_optional_flags_follow_the_job(self) -> None:
+        off = recap_argv(self._render(recap_cards=False, upload=False), config_path=None)
+        assert "--recap-cards" not in off
+        assert "--upload-to-immich" not in off
+        assert "--album" not in off
+        on = recap_argv(self._render(duration=90, music="auto"), config_path=None)
+        assert on[on.index("--duration") + 1] == "90"
+        assert on[on.index("--music") + 1] == "auto"
+
+    def test_yearly_has_no_month(self) -> None:
+        plan = plan_recaps([_job(preset="yearly-recap")], set(), today=date(2026, 1, 2))
+        argv = recap_argv(plan[0][0], config_path=None)
+        assert "--month" not in argv
+        assert argv[argv.index("--memory-type") + 1] == "year_in_review"
+
+
+@pytest.fixture
+def config(tmp_path: Path) -> Config:
+    return Config(
+        immich={"url": "http://immich.test:2283", "api_key": "test-key"},
+        cache={"database": str(tmp_path / "test.db"), "directory": str(tmp_path / "cache")},
+    )
+
+
+class _Child:
+    """Fake generate child that records a finished film as the real one does."""
+
+    def __init__(self, runner: AutoRunner, fail: set[str] | None = None) -> None:
+        self.runner = runner
+        self.fail = fail or set()
+        self.calls: list[list[str]] = []
+
+    def __call__(self, cmd: list[str]) -> ProcessResult:
+        self.calls.append(cmd)
+        orientation = cmd[cmd.index("--orientation") + 1]
+        if orientation in self.fail:
+            return ProcessResult(returncode=1, stdout="", stderr="boom")
+        key = next(a for a in cmd if a.startswith("--memory-key=")).split("=", 1)[1]
+        self.runner.db.save_run(
+            RunMetadata(
+                run_id=f"r-{len(self.calls)}",
+                created_at=datetime.now(tz=UTC),
+                status="completed",
+                source="scheduled",
+                memory_key=key,
+                output_path="/films/x.mp4",
+            )
+        )
+        return ProcessResult(returncode=0, stdout="", stderr="")
+
+
+def _runner(config: Config, **job: object) -> AutoRunner:
+    config.automation.recap_jobs = [_job(orientations=["landscape", "portrait"], **job)]
+    return AutoRunner(config)
+
+
+def _statuses(outcomes) -> list[tuple[str, str]]:
+    return [(o.orientation, o.status.value) for o in outcomes]
+
+
+class TestRunRecapJobs:
+    def test_second_run_renders_nothing(self, config: Config) -> None:
+        runner = _runner(config)
+        child = _Child(runner)
+        kw = {"db": runner.db, "execute": child, "today": date(2025, 8, 1)}
+        first = run_recap_jobs(config, **kw)
+        second = run_recap_jobs(config, **kw)
+        assert _statuses(first) == [("landscape", "done"), ("portrait", "done")]
+        assert _statuses(second) == [
+            ("landscape", "skipped-already-made"),
+            ("portrait", "skipped-already-made"),
+        ]
+        assert len(child.calls) == 2
+
+    def test_only_the_missing_orientation_renders(self, config: Config) -> None:
+        runner = _runner(config)
+        child = _Child(runner)
+        plan = plan_recaps(config.automation.recap_jobs, set(), today=date(2025, 8, 1))
+        runner.db.save_run(
+            RunMetadata(
+                run_id="old",
+                created_at=datetime.now(tz=UTC),
+                status="completed",
+                memory_key=plan[0][0].memory_key,
+                output_path="/films/a.mp4",
+            )
+        )
+        outcomes = run_recap_jobs(config, db=runner.db, execute=child, today=date(2025, 8, 1))
+        assert _statuses(outcomes) == [
+            ("landscape", "skipped-already-made"),
+            ("portrait", "done"),
+        ]
+        assert len(child.calls) == 1
+
+    def test_failure_does_not_stop_the_rest_and_is_retried(self, config: Config) -> None:
+        runner = _runner(config)
+        child = _Child(runner, fail={"landscape"})
+        kw = {"db": runner.db, "today": date(2025, 8, 1)}
+        outcomes = run_recap_jobs(config, execute=child, **kw)
+        assert _statuses(outcomes) == [("landscape", "failed"), ("portrait", "done")]
+        assert "code 1" in outcomes[0].reason
+        child.fail.clear()
+        again = run_recap_jobs(config, execute=child, **kw)
+        assert _statuses(again) == [
+            ("landscape", "done"),
+            ("portrait", "skipped-already-made"),
+        ]
+
+    def test_dry_run_and_job_filter_and_disabled(self, config: Config) -> None:
+        runner = _runner(config)
+        child = _Child(runner)
+        outcomes = run_recap_jobs(
+            config, db=runner.db, execute=child, today=date(2025, 8, 1), dry_run=True
+        )
+        assert {o.status for o in outcomes} == {RecapStatus.DRY_RUN}
+        assert child.calls == []
+        none = run_recap_jobs(
+            config, db=runner.db, execute=child, today=date(2025, 8, 1), only_job="other"
+        )
+        assert none == []
+        config.automation.recap_jobs[0] = config.automation.recap_jobs[0].model_copy(
+            update={"enabled": False}
+        )
+        off = run_recap_jobs(config, db=runner.db, execute=child, today=date(2025, 8, 1))
+        assert off == []
+
+
+class TestRunnerHook:
+    def _cooling_runner(self, config: Config) -> tuple[AutoRunner, _Child]:
+        config.automation.recap_jobs = [_job(orientations=["landscape"])]
+        runner = AutoRunner(config)
+        child = _Child(runner)
+        runner.execute = child
+        runner.db.save_run(
+            RunMetadata(
+                run_id="recent",
+                created_at=datetime.now(tz=UTC) - timedelta(hours=1),
+                status="completed",
+                source="auto",
+            )
+        )
+        return runner, child
+
+    def test_recaps_run_before_the_cooldown_check(self, config: Config) -> None:
+        runner, child = self._cooling_runner(config)
+        result = runner.run_one(cooldown_hours=24)
+        assert result.reason == "cooldown active"
+        assert len(child.calls) == 1
+        assert "--source=scheduled" in child.calls[0]
+
+    def test_a_named_candidate_skips_the_recaps(self, config: Config) -> None:
+        runner, child = self._cooling_runner(config)
+        runner.run_one(cooldown_hours=24, candidate_key="x")
+        assert child.calls == []
+
+    def test_dry_run_renders_nothing(self, config: Config) -> None:
+        runner, child = self._cooling_runner(config)
+        runner.run_one(cooldown_hours=24, dry_run=True)
+        assert child.calls == []
+
+
+class TestRecapCommand:
+    def test_dry_run_lists_each_film_and_json_is_parseable(self, config: Config) -> None:
+        import json
+
+        from click.testing import CliRunner
+
+        from immich_memories.cli.auto_cmd import recap_cmd
+
+        config.automation.recap_jobs = [_job(orientations=["landscape", "portrait"])]
+        obj = {"config": config, "config_path": None}
+        runner = CliRunner()
+        text = runner.invoke(recap_cmd, ["--as-of", "2025-08-01", "--dry-run"], obj=obj)
+        assert text.exit_code == 0
+        assert "m  2025-07  portrait  Recaps 2025  dry-run" in text.output
+        data = runner.invoke(recap_cmd, ["--as-of", "2025-08-01", "--dry-run", "--json"], obj=obj)
+        assert [o["status"] for o in json.loads(data.output)] == ["dry-run", "dry-run"]
+        bad = runner.invoke(recap_cmd, ["--job", "nope"], obj=obj)
+        assert bad.exit_code != 0

@@ -1010,7 +1010,31 @@ advanced:
     backfill_months: true           # months of this year and last that never got a film, on quiet nights
     extra_holidays: []              # days of your own to film as holidays, each "MM-DD: name"
     include_shared_albums: false    # also propose albums other people shared with you
+    recap_jobs: []                  # scheduled recap films, see below
 ```
+
+`recap_jobs` films the previous month or year on the daily automation run, with no scheduler of
+its own. A `monthly-recap` is due from the 1st and catches up later in the month if the 1st was
+missed; a `yearly-recap` is due during January. Each period and orientation is rendered once, so a
+rerun neither renders nor uploads again, and the album is found by name before it is created.
+
+```yaml
+advanced:
+  automation:
+    recap_jobs:
+      - name: monthly            # unique name, used by `auto recap --job`
+        preset: monthly-recap    # or yearly-recap
+        enabled: true
+        orientations: [landscape, portrait]   # one film per orientation
+        recap_cards: true        # animated stats cards after the title
+        album: "Recaps {year}"   # {year} {month} {month_name} {period}; yearly: {year} {period} only
+        upload: true             # upload into the album
+        timezone: Europe/London  # what "today" means; unset uses the host's
+        duration: 90             # target seconds, optional
+        music: auto              # generate --music, optional
+```
+
+`immich-memories auto recap --dry-run` prints what is due; `--as-of 2025-08-01` asks as of another day.
 
 `accounts` and saved groups are the automation side of
 [a second Immich account](../run/multi-account.mdx): the daily scan reads the listed accounts the

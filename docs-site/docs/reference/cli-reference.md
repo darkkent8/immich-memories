@@ -74,6 +74,21 @@ immich-memories auto install [OPTIONS]
 | `--show` | boolean | false | Show config without installing |
 | `--force` | boolean | false | Schedule this install even when its checkout is a worktree or behind its upstream |
 
+### `auto recap`
+
+Make the scheduled recap films that are due (`advanced.automation.recap_jobs`).
+
+```bash
+immich-memories auto recap [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--as-of` | datetime | - | Act as of this day |
+| `--job` | text | - | Run only the recap job with this name |
+| `--dry-run` | boolean | false | Show what is due without rendering |
+| `--json` | boolean | false | Machine-readable output |
+
 ### `auto run`
 
 Generate the chosen eligible candidate, or the highest-scoring one.

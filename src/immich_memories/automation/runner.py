@@ -6,7 +6,7 @@ import logging
 import subprocess
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +36,7 @@ from immich_memories.automation.notifications import (
     send_configured_notification as _send_notification,
 )
 from immich_memories.automation.phase_log import log_phase_progress
+from immich_memories.automation.recap_jobs import RecapJobOutcome, run_recap_jobs
 from immich_memories.automation.state_store import AutomationStateStore
 from immich_memories.automation.status import (
     AutomationStatus,
@@ -582,6 +583,41 @@ class AutoRunner:
         self.last_notes = discovered.notes
         return discovered.candidates
 
+    def _run_recap_jobs(self, *, dry_run: bool, candidate_key: str | None) -> None:
+        """Make the scheduled recap films that are due; their outcomes are logged only."""
+        if candidate_key is not None or not self.config.automation.recap_jobs:
+            return
+        run_recap_jobs(
+            self.config,
+            db=self.db,
+            execute=self.execute,
+            config_path=self.config_path,
+            dry_run=dry_run,
+        )
+
+    def run_recaps(
+        self,
+        *,
+        today: date | None = None,
+        only_job: str | None = None,
+        dry_run: bool = False,
+    ) -> list[RecapJobOutcome]:
+        """Run the recap jobs alone, holding the automation lease so `auto run` cannot overlap.
+
+        Raises:
+            AutomationAlreadyRunningError: another process holds the lease.
+        """
+        with self._lease():
+            return run_recap_jobs(
+                self.config,
+                db=self.db,
+                execute=self.execute,
+                config_path=self.config_path,
+                today=today,
+                only_job=only_job,
+                dry_run=dry_run,
+            )
+
     def _lease(self) -> AutomationLease:
         return AutomationLease(
             self.config.cache.database_path.parent / ".auto.lock", open_store(self.config)
@@ -713,6 +749,7 @@ class AutoRunner:
             )
             if delivery_result is not None:
                 return delivery_result
+            self._run_recap_jobs(dry_run=dry_run, candidate_key=candidate_key)
 
             effective_cooldown = resolve_cooldown_hours(
                 cooldown_hours,
