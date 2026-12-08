@@ -1,7 +1,6 @@
 """Generated malformed input reaches the real app, with isolated paths and no provider work."""
 
 import json
-import sys
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,6 +10,7 @@ from hypothesis import strategies as st
 from immich_memories.config.loader import set_config
 from immich_memories.web.job_routes import cli_executable
 from immich_memories.web.server import create_app
+from tests.python_scripts import python_shebang
 from tests.web_api_fixtures import config_in, save_run
 
 JSON_VALUE = st.recursive(
@@ -31,7 +31,7 @@ def real_client(tmp_path, monkeypatch):
     save_run(config, "generated-check")
     client = TestClient(create_app())
     executable = tmp_path / "no-provider-work"
-    executable.write_text(f"#!{sys.executable}\nraise SystemExit(0)\n")
+    executable.write_text(python_shebang() + "raise SystemExit(0)\n")
     executable.chmod(0o755)
     # WHY: CLI subprocesses would contact Immich; only the execution boundary is replaced.
     client.app.dependency_overrides[cli_executable] = lambda: str(executable)

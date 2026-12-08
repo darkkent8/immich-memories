@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import sys
 import time
 from pathlib import Path
 
@@ -11,6 +10,7 @@ import pytest
 
 from immich_memories.config.loader import Config
 from immich_memories.web.job_routes import cli_executable
+from tests.python_scripts import python_shebang
 from tests.web_api_fixtures import api_client, config_in
 
 
@@ -68,7 +68,7 @@ def _dry_run_cli(tmp_path: Path) -> tuple[Path, Path]:
     recorder = tmp_path / "argv.json"
     fake = tmp_path / "immich-memories"
     fake.write_text(
-        f"#!{sys.executable}\nimport json, pathlib, sys\nargs = sys.argv[1:]\n"
+        python_shebang() + f"import json, pathlib, sys\nargs = sys.argv[1:]\n"
         f"open({str(recorder)!r}, 'w').write(json.dumps(args))\n"
         "if '--ask-trace' in args:\n"
         "    kept = pathlib.Path(args[args.index('--ask-trace') + 1])\n"
@@ -123,7 +123,7 @@ def test_an_unprepared_window_s_preview_carries_the_warning(tmp_path):
     recorder = tmp_path / "argv.json"
     fake = tmp_path / "immich-memories"
     fake.write_text(
-        f"#!{sys.executable}\nimport json, pathlib, sys\nargs = sys.argv[1:]\n"
+        python_shebang() + f"import json, pathlib, sys\nargs = sys.argv[1:]\n"
         f"open({str(recorder)!r}, 'w').write(json.dumps(args))\n"
         "if '--ask-trace' in args:\n"
         "    kept = pathlib.Path(args[args.index('--ask-trace') + 1])\n"

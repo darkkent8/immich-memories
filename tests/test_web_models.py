@@ -1,5 +1,6 @@
 """A first install inspects its pinned downloads without starting one implicitly."""
 
+from tests.python_scripts import python_shebang
 from tests.web_api_fixtures import api_client, config_in
 
 
@@ -27,7 +28,6 @@ def test_first_start_lists_nas_downloads_without_creating_files_or_jobs(tmp_path
 
 def test_authorized_download_is_the_existing_cli_job_with_followable_failure(tmp_path):
     import json
-    import sys
     import time
 
     from immich_memories.web.job_routes import cli_executable
@@ -36,7 +36,7 @@ def test_authorized_download_is_the_existing_cli_job_with_followable_failure(tmp
     recorded = tmp_path / "argv.json"
     executable = tmp_path / "immich-memories"
     executable.write_text(
-        f"#!{sys.executable}\nimport json,sys\n"
+        python_shebang() + f"import json,sys\n"
         f'open({str(recorded)!r}, "w").write(json.dumps(sys.argv[1:]))\n'
         'print("models: 2/2 wordnet"); print("encoder: downloaded; wordnet: digest does not match")\nsys.exit(1)\n'
     )
