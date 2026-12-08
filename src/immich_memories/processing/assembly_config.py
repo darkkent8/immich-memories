@@ -21,6 +21,7 @@ if TYPE_CHECKING:
 
     from immich_memories.processing.film_timeline import FilmTimeline
     from immich_memories.processing.hardware import HWAccelCapabilities
+    from immich_memories.recap.cards import RecapCardDeck
 
 __all__ = [
     "AssemblyClip",
@@ -98,6 +99,8 @@ class TitleScreenSettings:
     # "gradient" (classic dark gradient with crossfade)
     title_background: str = "content_backed"
     animated_background: bool = True  # gradient titles: animate the background
+    # Stats cards to insert after the opening title (a recap.cards.RecapCardDeck); None = none
+    recap_cards: RecapCardDeck | None = None
 
     # LLM-generated title override (bypasses template generation)
     title_override: str | None = None

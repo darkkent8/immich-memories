@@ -128,6 +128,9 @@ class GenerationParams:
     # Privacy mode
     privacy_mode: bool = False
 
+    # Stats cards (totals, people, places, streak, busiest) after the opening title
+    recap_cards: bool = False
+
     # Photo support
     include_photos: bool = False
     photo_assets: list | None = None  # Pre-fetched photo assets (IMAGE type)

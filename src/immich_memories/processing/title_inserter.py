@@ -108,6 +108,28 @@ class TitleInserter:
         was_head, was_tail = self._borrowed.get(asset_id, (0.0, 0.0))
         self._borrowed[asset_id] = (was_head + head, was_tail + tail)
 
+    @staticmethod
+    def _insert_recap_cards(
+        title_settings: Any, generator: Any, final_clips: list[AssemblyClip]
+    ) -> None:
+        """Append the stats cards, if any were asked for, right after the opening title."""
+        deck = getattr(title_settings, "recap_cards", None)
+        if deck is None:
+            return
+        from immich_memories.processing.film_timeline import RECAP_CARD_PREFIX
+        from immich_memories.recap.cards_render import render_recap_cards
+
+        for screen in render_recap_cards(deck, generator):
+            final_clips.append(
+                AssemblyClip(
+                    path=screen.path,
+                    duration=screen.duration,
+                    date=None,
+                    asset_id=f"{RECAP_CARD_PREFIX}{screen.screen_type}",
+                    is_title_screen=True,
+                )
+            )
+
     def _trim_first_clip(self, clips: list[AssemblyClip], trim_seconds: float) -> None:
         """Trim seconds from the start of the first clip (used in title slow-mo)."""
         if not clips or trim_seconds <= 0:
@@ -421,6 +443,8 @@ class TitleInserter:
                 outgoing_transition="cut" if use_content_bg else None,
             )
         ]
+
+        self._insert_recap_cards(title_settings, generator, final_clips)
 
         # WHY every clip, certified or not: the title plays the first clip's
         # opening half-second in slow motion, so the clip starts after it.

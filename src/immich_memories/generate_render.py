@@ -482,7 +482,7 @@ def render_local(
                 params,
                 staged_result_path,
                 plan,
-                film_timeline.map_extra_seconds if film_timeline is not None else 0.0,
+                film_timeline.seconds_on_top if film_timeline is not None else 0.0,
             )
             run_tracker.complete_phase(items_processed=len(assembly_clips), extra_metrics=metrics)
             operational.emit(

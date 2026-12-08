@@ -124,3 +124,7 @@ _.person_urls
 
 # The unit suite closes the pooled inference clients between tests (tests/conftest.py).
 close_shared_clients  # unused function (src/immich_memories/analysis/preparation/remote_facts.py)
+
+# Renders the settled frame of each recap card to a PNG, for reviewing the design by eye;
+# the unit tests call it, nothing in the app does.
+save_card_stills  # unused function (src/immich_memories/recap/cards_render.py)

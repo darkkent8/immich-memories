@@ -364,6 +364,15 @@ def run_options(command: FC) -> FC:
             help="Demo mode: blur every clip frame, scramble the audio, fake the person names",
         ),
         click.option(
+            "--recap-cards",
+            is_flag=True,
+            default=False,
+            help=(
+                "Add animated stats cards (totals, people, places, streak, busiest month or day) "
+                "after the title; the film must cover one calendar month or year"
+            ),
+        ),
+        click.option(
             "--title",
             "title_override",
             type=str,

@@ -89,6 +89,7 @@ const sidebars: SidebarsConfig = {
           'reference/people-registry', 'reference/special-days', 'reference/output-rendering',
           'reference/media-processing', 'reference/sentence-parser',
           'reference/automation-contract', 'reference/web-ui-details', 'reference/recap-stats',
+          'reference/recap-cards',
         ]},
         {type: 'category', label: 'Services and performance', items: [
           'reference/compose-files', 'reference/llm-providers', 'reference/caption-service', 'reference/inference-service',

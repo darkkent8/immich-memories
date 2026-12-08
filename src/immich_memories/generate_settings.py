@@ -234,6 +234,19 @@ def _warn_about_tone_mapped_sources(
     )
 
 
+def _attach_recap_cards(settings: TitleScreenSettings, params: GenerationParams) -> None:
+    """Load the stats cards when asked for and the film covers one month or year."""
+    if not params.recap_cards:
+        return
+    from immich_memories.recap.cards import load_recap_deck, period_from_range
+
+    period = period_from_range(params.date_start, params.date_end)
+    if period is None or params.client is None:
+        logger.warning("Recap cards skipped: the film must cover exactly one month or one year")
+        return
+    settings.recap_cards = load_recap_deck(params.client, period)
+
+
 def build_title_settings(
     params: GenerationParams,
     config: Config,
@@ -317,6 +330,8 @@ def build_title_settings(
             frozenset(plan.divider_month_keys) if plan.divider_month_keys is not None else None
         )
         settings.show_ending_screen = plan.ending_duration > 0.0
+
+    _attach_recap_cards(settings, params)
 
     from immich_memories.titles.film_title import (
         birthday_title,

@@ -1,0 +1,168 @@
+"""The recap's stats cards as data: what each card says, before any pixel is drawn.
+
+`cards_from_stats` maps `RecapStats` to cards and skips a card whose data is empty.
+`load_recap_deck` reads the library once and fetches the faces of the top people. Layout is in
+`cards_layout.py` and drawing and encoding in `cards_render.py`.
+"""
+
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass, field
+from datetime import date, datetime
+from typing import Protocol
+
+from immich_memories.recap.loader import RecapSource, load_recap_assets
+from immich_memories.recap.stats import (
+    DEFAULT_TOP,
+    PlaceCount,
+    RecapPeriod,
+    RecapStats,
+    compute_stats,
+)
+
+logger = logging.getLogger(__name__)
+
+_MONTHS = (
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)  # fmt: skip
+_WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+@dataclass(frozen=True)
+class CardRow:
+    """One line of a card: a big number with its label, or a name with its count."""
+
+    label: str
+    value: int
+    person_id: str | None = None
+
+
+@dataclass(frozen=True)
+class RecapCard:
+    kind: str  # "totals", "people", "places", "streak" or "busiest"
+    heading: str
+    rows: tuple[CardRow, ...]
+    caption: str | None = None
+    unit: str = ""  # what a list row counts, shown after its number
+
+
+@dataclass
+class RecapCardDeck:
+    cards: list[RecapCard] = field(default_factory=list)
+    faces: dict[str, bytes] = field(default_factory=dict)
+
+
+class RecapDeckSource(RecapSource, Protocol):
+    def get_person_thumbnail(self, person_id: str) -> bytes: ...
+
+
+def period_from_range(start: date | None, end: date | None) -> RecapPeriod | None:
+    """The calendar month or year a date range covers exactly, else None."""
+    if start is None or end is None:
+        return None
+    # The generation window arrives as datetimes, and a datetime never equals a date.
+    start, end = _as_date(start), _as_date(end)
+    for period in (RecapPeriod(start.year), RecapPeriod(start.year, start.month)):
+        if period.start == start and period.end == end:
+            return period
+    return None
+
+
+def _as_date(value: date) -> date:
+    return value.date() if isinstance(value, datetime) else value
+
+
+def count_up(value: int, t: float, duration: float) -> int:
+    """The number shown t seconds in: 0 at the start, settled from 60% of the duration on."""
+    settle = 0.6 * duration
+    if value <= 0 or t >= settle or settle <= 0:
+        return max(value, 0)
+    progress = max(t, 0.0) / settle
+    return int(value * (1.0 - (1.0 - progress) ** 3))
+
+
+def _pluralise(count: int, singular: str, plural: str) -> str:
+    return singular if count == 1 else plural
+
+
+def _place_label(place: PlaceCount) -> str:
+    return ", ".join(part for part in (place.city, place.country) if part)
+
+
+def _totals_card(stats: RecapStats) -> RecapCard | None:
+    if stats.total == 0:
+        return None
+    period = stats.period
+    heading = f"{_MONTHS[period.month - 1]} {period.year}" if period.month else str(period.year)
+    rows = [
+        CardRow(_pluralise(count, singular, plural), count)
+        for count, singular, plural in (
+            (stats.photos, "photo", "photos"),
+            (stats.videos, "video", "videos"),
+        )
+        if count
+    ]
+    return RecapCard("totals", f"{heading} in pictures", tuple(rows))
+
+
+def _people_card(stats: RecapStats) -> RecapCard | None:
+    if not stats.top_people:
+        return None
+    rows = tuple(CardRow(p.name, p.count, p.id) for p in stats.top_people)
+    return RecapCard("people", "Most photographed", rows, unit="pictures")
+
+
+def _places_card(stats: RecapStats) -> RecapCard | None:
+    rows = tuple(
+        CardRow(label, place.count) for place in stats.top_places if (label := _place_label(place))
+    )
+    return RecapCard("places", "Favourite places", rows, unit="pictures") if rows else None
+
+
+def _streak_card(stats: RecapStats) -> RecapCard | None:
+    streak = stats.longest_streak
+    if streak is None or streak.days < 2:
+        return None
+    caption = f"{streak.start.day} {_MONTHS[streak.start.month - 1][:3]} – "
+    caption += f"{streak.end.day} {_MONTHS[streak.end.month - 1][:3]}"
+    return RecapCard("streak", "Longest streak", (CardRow("days in a row", streak.days),), caption)
+
+
+def _busiest_card(stats: RecapStats) -> RecapCard | None:
+    if stats.period.month is None:
+        if stats.busiest_month is None:
+            return None
+        heading = f"Busiest month: {_MONTHS[stats.busiest_month.month.month - 1]}"
+        count = stats.busiest_month.count
+    else:
+        if stats.busiest_day is None:
+            return None
+        day = stats.busiest_day.day
+        heading = f"Busiest day: {_WEEKDAYS[day.weekday()]} {day.day} {_MONTHS[day.month - 1]}"
+        count = stats.busiest_day.count
+    return RecapCard(
+        "busiest", heading, (CardRow(_pluralise(count, "picture", "pictures"), count),)
+    )
+
+
+def cards_from_stats(stats: RecapStats) -> list[RecapCard]:
+    """Totals, people, places, streak and busiest month or day; a card without data is left out."""
+    builders = (_totals_card, _people_card, _places_card, _streak_card, _busiest_card)
+    return [card for build in builders if (card := build(stats)) is not None]
+
+
+def load_recap_deck(
+    client: RecapDeckSource, period: RecapPeriod, *, top: int = DEFAULT_TOP
+) -> RecapCardDeck:
+    """Read the period's pictures, build the cards and fetch the top people's faces."""
+    stats = compute_stats(load_recap_assets(client, period), period, top=top)
+    faces: dict[str, bytes] = {}
+    for person in stats.top_people:
+        try:
+            faces[person.id] = client.get_person_thumbnail(person.id)
+        except Exception:
+            # WHY broad: a missing face only means the card draws an initial instead.
+            logger.warning("Could not fetch a face for a recap card; drawing an initial")
+    return RecapCardDeck(cards=cards_from_stats(stats), faces=faces)
