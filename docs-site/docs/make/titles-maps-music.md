@@ -178,7 +178,39 @@ Put your own tracks in `audio.local_music_dir` (`~/Music/Memories` unless you ch
 
 Automatic then picks from your folder instead of the bundled tracks, by the film's mood, the same way: a beat that fits the photo cadence first, and one track per film, looped onto itself when the film is longer. Folder names are moods: calm, peaceful, tender, nostalgic, playful, happy, exciting, energetic, and the rarer ones (sad, romantic, dramatic, mysterious, inspiring, melancholic, uplifting). A playful film without a `playful` folder takes `happy`; peaceful takes `calm`, exciting `energetic` and romantic `tender`, as the bundled music does.
 
-A mood your folder lacks plays the bundled tracks for it. A mood neither has (a year in review starts as `inspiring`) picks from all of your folder. An empty or missing folder leaves the bundled music in charge, and the log says so without printing the path. A configured generator still comes first; your folder replaces the bundled fallback, not the generator. In Docker, mount the folder and point `audio.local_music_dir` at the mount.
+You need not sort them. Tracks loose in the folder itself serve every mood: a film picks the ones whose tempo suits its mood (slow for calm, tender and nostalgic, faster for happy, playful and energetic), then your [styles](#music-styles). Each track's tempo is read once, on first use, and remembered. A mood subfolder still comes first when you have one.
+
+```text
+~/Music/Memories/
+  synth-pop-night.mp3, acoustic-sunday.mp3, future-bass-drive.mp3
+```
+
+A mood your folder lacks (and no loose tracks) plays the bundled tracks for it. A mood neither has (a year in review starts as `inspiring`) picks from all of your folder. An empty or missing folder leaves the bundled music in charge, and the log says so without printing the path. A configured generator still comes first; your folder replaces the bundled fallback, not the generator. In Docker, mount the folder and point `audio.local_music_dir` at the mount.
+
+### Music styles
+
+Within the film's mood, the track comes from the styles you like first. `audio.music_styles` lists them, and a style matches whole words in a track's file name:
+
+```yaml
+audio:
+  music_styles: ["lofi"]                       # the default
+  # music_styles: ["pop", "future bass", "lofi"]
+  # music_styles: []                           # mood alone
+```
+
+`pop` finds `synth-pop` and `party_pop` but not `citypop`; `lo-fi` and `lofi` are the same style, as are `future bass` and `future-bass`. The bundled tracks carry their style in the name (lofi, neosoul, piano, downtempo, postrock, funk, citypop, electronic), and lo-fi is in every mood. In your own folder, keep the style in the file name. A mood with none of your styles plays any of its tracks, so a film always has music.
+
+### Cut to the beat
+
+With `audio.beat_sync: true` the film is cut to its music rather than the other way round. The track is chosen before the film is assembled: `--music FILE` when the run names one, else a track from your music folder in the film's mood (the same mood the music step reads, from its shots and story). Its beats and bar lines are read offline, and then:
+
+- every shot lasts a whole number of beats, 2 or 4 by tempo where the clip allows it, so each hard cut lands on a beat and each crossfade is centred on one;
+- in the track's loudest sections, such as a chorus or a drop, shots run shorter on half as many beats, so the cutting quickens with the music and eases after;
+- the title card hands over on a bar line, and the music starts on the track's first downbeat;
+- the closing card is shortened so the film ends on a downbeat, under the usual 3 s fade;
+- a clip is never stretched past its own footage, so a change that cannot reach a beat stays where it was, and the log counts them.
+
+A track shorter than the film repeats whole bars. Set `--transition cut` for hard cuts on every beat. Beat sync applies to films rendered on this machine; a remote render worker cuts as usual. Without a track, or with a track that has no steady beat, the film is cut as usual and the log says why.
 
 ### No music by default
 

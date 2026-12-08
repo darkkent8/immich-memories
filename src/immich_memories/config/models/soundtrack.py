@@ -33,8 +33,24 @@ class AudioConfig(BaseModel):
     local_music_dir: str = Field(
         default="~/Music/Memories",
         description=(
-            "Your own music, one subfolder per mood like the bundled tracks. Films pick "
-            "from it by mood before the bundled tracks; a mood it lacks plays bundled ones"
+            "Your own music: tracks loose in the folder (picked by tempo for the film's mood) "
+            "or one subfolder per mood like the bundled tracks. Films pick from it before "
+            "the bundled tracks; a mood it lacks plays bundled ones"
+        ),
+    )
+    music_styles: list[str] = Field(
+        default_factory=lambda: ["lofi"],
+        description=(
+            "Styles a film's track is picked from first, matched as words in the track's "
+            "file name (lofi, pop, future bass...). A mood with none of them plays any of its "
+            "tracks; an empty list leaves the pick to mood alone"
+        ),
+    )
+    beat_sync: bool = Field(
+        default=False,
+        description=(
+            "Cut films to the beat of their track: a track from `--music` or your music "
+            "folder, with every shot change on a beat and the film ending on a bar line"
         ),
     )
     max_regenerations: int = Field(

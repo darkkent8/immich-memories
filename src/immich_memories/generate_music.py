@@ -254,7 +254,7 @@ def resolve_music(
 
     # WHY: with no generator configured this used to return silence, which is what
     # the Docker/NAS path gets by default.
-    library = _film_music_library(config, music_mood, bundled_library)
+    library = film_music_library(config, music_mood, bundled_library)
     return _resolve_bundled_music(
         music_mood,
         library,
@@ -265,6 +265,7 @@ def resolve_music(
         warning,
         fps=fps,
         from_your_folder=library is not None and library == config.audio.local_music_path,
+        styles=tuple(config.audio.music_styles),
     )
 
 
@@ -275,7 +276,7 @@ def own_music_available(config: Config) -> bool:
     return library_has_tracks(config.audio.local_music_path)
 
 
-def _film_music_library(config: Config, mood: str | None, bundled: Path | None) -> Path | None:
+def film_music_library(config: Config, mood: str | None, bundled: Path | None) -> Path | None:
     """Your own music folder when it has the film's mood, else the bundled library."""
     from immich_memories.audio.bundled_music import bundled_library, music_library_for_mood
 
@@ -309,10 +310,11 @@ def _resolve_bundled_music(
     *,
     fps: float = 30,
     from_your_folder: bool = False,
+    styles: tuple[str, ...] = (),
 ) -> MusicSelection:
     """The library fallback: one track, looped onto itself when the film outlasts it.
 
-    The library is your music folder or the bundle (`_film_music_library`); a warning
+    The library is your music folder or the bundle (`film_music_library`); a warning
     says which one the track came from, never the folder's path. A film never chains
     different tracks: one piece plays from the first frame to the last.
     """
@@ -322,7 +324,9 @@ def _resolve_bundled_music(
     cadence = photo_cadence_seconds(assembly_clips, transition_overlap=transition_overlap, fps=fps)
     # The film's music mood (#2471) picks the folder, so a birthday is not served
     # from the calm one.
-    track = bundled_track_for_mood(music_mood, library=bundled_library, cadence_seconds=cadence)
+    track = bundled_track_for_mood(
+        music_mood, library=bundled_library, cadence_seconds=cadence, styles=styles
+    )
     if track is None:
         return MusicSelection(None, _music_outcome(warning, f"music_none_{folder}"))
     if video_duration is not None:

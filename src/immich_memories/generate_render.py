@@ -451,6 +451,14 @@ def render_local(
                 requested_output_path,
                 cast(Literal["mp4", "mov"], settings.encoding_plan.container),
             )
+            from immich_memories.recap.beat_track import beat_track_for
+
+            beat = beat_track_for(params, assembly_clips)
+            beat_music = beat[0] if beat is not None else None
+            settings.beat_grid = beat[1] if beat is not None else None
+            settings.beat_locked = frozenset(
+                clip.asset.id for clip in params.clips if clip.editorial_live_manifest is not None
+            )
             settings.stand_in = live_still_stand_in(
                 params, assembly_clips, run_output_dir, settings, probe_cache=probe_cache
             )
@@ -503,6 +511,7 @@ def render_local(
             duration_warning=duration_warning,
             render_metrics=metrics,
             encode_seconds=encode_seconds,
+            beat_music=beat_music,
         )
     finally:
         _release_cut_segments(params, assembly_clips, run_output_dir, run_scratch)
