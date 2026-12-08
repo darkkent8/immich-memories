@@ -180,6 +180,17 @@ class TestArgv:
         assert on[on.index("--duration") + 1] == "90"
         assert on[on.index("--music") + 1] == "auto"
 
+    def test_beat_sync_flag_follows_the_job(self) -> None:
+        on = recap_argv(self._render(beat_sync=True), config_path=None)
+        off = recap_argv(self._render(beat_sync=False), config_path=None)
+        unset = recap_argv(self._render(), config_path=None)
+        assert "--beat-sync" in on
+        assert "--no-beat-sync" not in on
+        assert "--no-beat-sync" in off
+        assert "--beat-sync" not in off
+        assert "--beat-sync" not in unset
+        assert "--no-beat-sync" not in unset
+
     def test_yearly_has_no_month(self) -> None:
         plan = plan_recaps([_job(preset="yearly-recap")], set(), today=date(2026, 1, 2))
         argv = recap_argv(plan[0][0], config_path=None)

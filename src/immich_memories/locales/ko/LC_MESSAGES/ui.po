@@ -2636,6 +2636,10 @@ msgstr "특별한 날"
 msgid "Special days per year"
 msgstr "연간 특별한 날 수"
 
+#: web/lib/settingLabels.ts:186
+msgid "Recap jobs"
+msgstr "요약 작업"
+
 #: web/lib/settingLabels.ts:13
 msgid "Speech"
 msgstr "음성"

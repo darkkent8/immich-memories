@@ -391,6 +391,14 @@ def run_options(command: FC) -> FC:
             ),
         ),
         click.option(
+            "--beat-sync/--no-beat-sync",
+            default=None,
+            help=(
+                "Cut the film to the beat of its music for this run, overriding "
+                "audio.beat_sync; unset uses the config"
+            ),
+        ),
+        click.option(
             "--subtitle",
             "subtitle_override",
             type=str,

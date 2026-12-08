@@ -376,6 +376,7 @@ immich-memories generate [OPTIONS]
 | `--recap-cards` | boolean | false | Add animated stats cards (totals, people, places, streak, busiest month or day) after the title; the film must cover one calendar month or year |
 | `--title` | text | - | Override video title text |
 | `--llm-title`, `--no-llm-title` | boolean | - | Experimental, off by default (title_screens.llm_titles): --llm-title lets the configured reader name a special day or a trip and write the film's summary for this run; --no-llm-title keeps the app's own title and no summary. Period, people, birthday, holiday and on-this-day films always get the app's title, an album film its album's name (--title still wins) |
+| `--beat-sync`, `--no-beat-sync` | boolean | - | Cut the film to the beat of its music for this run, overriding audio.beat_sync; unset uses the config |
 | `--subtitle` | text | - | Override video subtitle text |
 | `--include-live-photos`, `--no-live-photos` | boolean | - | Include Live Photo clips: one plays as motion when its clip (merged when burst-captured) lasts at least 2.5 s and moves |
 | `--include-photos`, `--no-photos` | boolean | - | Include photos as animated Ken Burns clips (blur background, face-aware pan) |

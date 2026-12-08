@@ -183,6 +183,7 @@ const SETTINGS: Record<string, string> = {
   'automation.detect_person_spotlight': N_('Detect person spotlights'),
   'automation.detect_activity_burst': N_('Detect bursts of activity'),
   'automation.special_days_per_year': N_('Special days per year'),
+  'automation.recap_jobs': N_('Recap jobs'),
   'automation.accounts': N_('Accounts'),
   'automation.detect_groups': N_('Detect groups'),
   'automation.detect_seasons': N_('Detect seasons'),

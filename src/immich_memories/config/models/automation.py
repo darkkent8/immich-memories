@@ -55,6 +55,11 @@ class RecapJobConfig(BaseModel):
         default=None, description="Music passed to generate --music (a file path, or 'auto')"
     )
 
+    beat_sync: bool | None = Field(
+        default=None,
+        description="Cut the film to the beat of its music; unset uses the config's audio.beat_sync",
+    )
+
     @field_validator("orientations")
     @classmethod
     def _check_orientations(cls, value: list[str]) -> list[str]:

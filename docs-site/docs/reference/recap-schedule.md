@@ -19,6 +19,7 @@ advanced:
         preset: monthly-recap
         orientations: [landscape, portrait]
         recap_cards: true
+        beat_sync: true
         album: "Recaps {year}-{month}"
         timezone: Europe/London
       - name: yearly
@@ -91,3 +92,4 @@ A recap film does not count as the day's automatic film: it is recorded with sou
 the cooldown and the daily pick go on as before. A failed recap is logged and tried again on the
 next daily run. When a day's run is spent retrying an earlier upload, the recaps wait for the next
 one.
+| `beat_sync` | config `audio.beat_sync` | `true` cuts the film to the beat of its music, `false` cuts as usual; unset follows the config. Passed as `generate --beat-sync` or `--no-beat-sync` |

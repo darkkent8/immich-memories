@@ -54,6 +54,28 @@ def test_the_flag_exists_and_defaults_off():
     assert CliRunner().invoke(probe, ["--recap-cards"]).output.strip() == "True"
 
 
+def test_beat_sync_flag_is_unset_by_default_and_overrides_the_config():
+    import click
+
+    from immich_memories.cli.generate import _apply_run_overrides
+
+    @click.command()
+    @run_options
+    def probe(**options):
+        click.echo(str(options["beat_sync"]))
+
+    assert CliRunner().invoke(probe, []).output.strip() == "None"
+    assert CliRunner().invoke(probe, ["--beat-sync"]).output.strip() == "True"
+    assert CliRunner().invoke(probe, ["--no-beat-sync"]).output.strip() == "False"
+
+    config = Config()
+    default = config.audio.beat_sync
+    _apply_run_overrides(config, None, None, None, None)
+    assert config.audio.beat_sync is default
+    _apply_run_overrides(config, None, None, None, not default)
+    assert config.audio.beat_sync is (not default)
+
+
 def test_without_the_flag_the_library_is_not_read(tmp_path, monkeypatch):
     loader = MagicMock()
     # WHY: the Immich read the cards would make; it must not happen without the flag.

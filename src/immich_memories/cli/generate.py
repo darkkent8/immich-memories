@@ -135,7 +135,11 @@ def _resolved_ask_scope(
 
 
 def _apply_run_overrides(
-    config, sharing: str | None, fade_color: str | None, llm_title: bool | None = None
+    config,
+    sharing: str | None,
+    fade_color: str | None,
+    llm_title: bool | None = None,
+    beat_sync: bool | None = None,
 ) -> None:
     """Apply film-specific choices and refuse unsupported sharing before fetching media.
 
@@ -145,6 +149,8 @@ def _apply_run_overrides(
         config.title_screens.fade_color = fade_color
     if llm_title is not None:
         config.title_screens.llm_titles = llm_title
+    if beat_sync is not None:
+        config.audio.beat_sync = beat_sync
     if sharing:
         config.defaults.sharing = sharing
     refusal = sharing_refusal(config)
@@ -223,6 +229,7 @@ def register_generate_commands(main: click.Group) -> None:
         title_override: str | None,
         subtitle_override: str | None,
         llm_title: bool | None,
+        beat_sync: bool | None,
         include_live_photos: bool | None,
         include_photos: bool | None,
         accept_any_provenance: bool,
@@ -283,7 +290,7 @@ def register_generate_commands(main: click.Group) -> None:
             format_override=output_format,
         )
 
-        _apply_run_overrides(config, sharing, fade_color, llm_title)
+        _apply_run_overrides(config, sharing, fade_color, llm_title, beat_sync)
 
         # CLI quality flag overrides config
         if quality:

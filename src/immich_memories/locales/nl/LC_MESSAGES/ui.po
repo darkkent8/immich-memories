@@ -2678,6 +2678,10 @@ msgstr "Bijzondere dag"
 msgid "Special days per year"
 msgstr "Bijzondere dagen per jaar"
 
+#: web/lib/settingLabels.ts:186
+msgid "Recap jobs"
+msgstr "Terugblikopdrachten"
+
 #: web/lib/settingLabels.ts:13
 msgid "Speech"
 msgstr "Spraak"

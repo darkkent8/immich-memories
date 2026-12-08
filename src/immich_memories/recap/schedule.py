@@ -100,6 +100,7 @@ class RecapRender:
     recap_cards: bool
     duration: int | None = None
     music: str | None = None
+    beat_sync: bool | None = None
 
 
 def _job_today(job: RecapJobConfig, today: date | None, now: datetime | None) -> date:
@@ -127,7 +128,15 @@ def plan_recaps(
         for orientation in job.orientations:
             key = recap_memory_key(period, orientation)
             render = RecapRender(
-                job.name, period, orientation, key, album, job.recap_cards, job.duration, job.music
+                job.name,
+                period,
+                orientation,
+                key,
+                album,
+                job.recap_cards,
+                job.duration,
+                job.music,
+                job.beat_sync,
             )
             plan.append((render, key in done))
     return plan
@@ -138,6 +147,7 @@ _FLAG_BUILDERS: tuple[Callable[[RecapRender], list[str]], ...] = (
     lambda r: ["--recap-cards"] if r.recap_cards else [],
     lambda r: ["--duration", str(r.duration)] if r.duration is not None else [],
     lambda r: ["--music", r.music] if r.music is not None else [],
+    lambda r: [] if r.beat_sync is None else ["--beat-sync" if r.beat_sync else "--no-beat-sync"],
     lambda r: ["--upload-to-immich", "--album", r.album] if r.album else [],
 )
 

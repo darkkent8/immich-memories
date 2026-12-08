@@ -2664,6 +2664,10 @@ msgstr "Special day"
 msgid "Special days per year"
 msgstr "Special days per year"
 
+#: web/lib/settingLabels.ts:186
+msgid "Recap jobs"
+msgstr "Recap jobs"
+
 #: web/lib/settingLabels.ts:13
 msgid "Speech"
 msgstr "Speech"

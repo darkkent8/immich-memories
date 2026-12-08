@@ -2632,6 +2632,10 @@ msgstr "特別な日"
 msgid "Special days per year"
 msgstr "年間の特別な日の数"
 
+#: web/lib/settingLabels.ts:186
+msgid "Recap jobs"
+msgstr "まとめジョブ"
+
 #: web/lib/settingLabels.ts:13
 msgid "Speech"
 msgstr "音声読み上げ"
