@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json as json_mod
 import logging
+from datetime import datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -280,6 +281,48 @@ def run_cmd(
     if result.outcome is AutoOutcome.FAILED:
         detail = f": {result.error}" if result.error and result.error != result.reason else ""
         click.echo(f"{result.outcome.value}: {result.reason}{detail}", err=True)
+        ctx.exit(1)
+
+
+@auto.command("recap")
+@click.option("--as-of", type=click.DateTime(["%Y-%m-%d"]), default=None, help="Act as of this day")
+@click.option("--job", "only_job", default=None, help="Run only the recap job with this name")
+@click.option("--dry-run", is_flag=True, help="Show what is due without rendering")
+@click.option("--json", "as_json", is_flag=True, help="Machine-readable output")
+@click.pass_context
+def recap_cmd(
+    ctx: click.Context,
+    as_of: datetime | None,
+    only_job: str | None,
+    dry_run: bool,
+    as_json: bool,
+) -> None:
+    """Make the scheduled recap films that are due (`advanced.automation.recap_jobs`)."""
+    from immich_memories.automation.recap_jobs import RecapStatus
+    from immich_memories.automation.runner import AutomationAlreadyRunningError, AutoRunner
+
+    config: Config = ctx.obj["config"]
+    names = [job.name for job in config.automation.recap_jobs]
+    if only_job is not None and only_job not in names:
+        raise click.UsageError(f"No recap job named {only_job!r}; configured: {names or 'none'}")
+    runner = AutoRunner(config, config_path=ctx.obj["config_path"])
+    try:
+        outcomes = runner.run_recaps(
+            today=as_of.date() if as_of else None, only_job=only_job, dry_run=dry_run
+        )
+    except AutomationAlreadyRunningError:
+        click.echo("Automation is already running; try again when it finishes.", err=True)
+        ctx.exit(1)
+    if as_json:
+        click.echo(json_mod.dumps([o.to_dict() for o in outcomes]))
+    elif not outcomes:
+        print_info("No recap is due")
+    for o in [] if as_json else outcomes:
+        suffix = f" ({o.reason})" if o.reason else ""
+        click.echo(
+            f"{o.job}  {o.period}  {o.orientation}  {o.album or '-'}  {o.status.value}{suffix}"
+        )
+    if any(o.status is RecapStatus.FAILED for o in outcomes):
         ctx.exit(1)
 
 

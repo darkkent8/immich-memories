@@ -7,9 +7,87 @@ finished video: uploaded back to Immich, and reported on.
 from __future__ import annotations
 
 import re
+import string
 from datetime import date
+from typing import Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+RECAP_ALBUM_FIELDS = frozenset({"year", "month", "month_name", "period"})
+_YEARLY_ONLY_FIELDS = frozenset({"year", "period"})
+
+
+class RecapJobConfig(BaseModel):
+    """One scheduled recap: last month or last year, as a film per orientation."""
+
+    name: str = Field(
+        pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+        description="Unique name of the job (letters, digits, dash, underscore, dot)",
+    )
+    preset: Literal["monthly-recap", "yearly-recap"] = Field(
+        description="monthly-recap films the previous month; yearly-recap the previous year (in January)"
+    )
+    enabled: bool = Field(default=True, description="Skip the job entirely when false")
+    orientations: list[Literal["landscape", "portrait"]] = Field(
+        default=["landscape"],
+        description="One film per orientation, each rendered once per period",
+    )
+    recap_cards: bool = Field(
+        default=True, description="Add the animated stats cards after the title"
+    )
+    album: str = Field(
+        default="Recaps {year}",
+        description=(
+            "Immich album the films go into. Placeholders: {year}, {month} (07), "
+            "{month_name} (July), {period} (2025-07, or 2025 for a yearly recap)"
+        ),
+    )
+    upload: bool = Field(default=True, description="Upload each film to Immich into the album")
+    timezone: str | None = Field(
+        default=None,
+        description="IANA timezone (Europe/London) that decides what today is; unset uses the host's",
+    )
+    duration: int | None = Field(
+        default=None, ge=1, description="Target film length in seconds (generate --duration)"
+    )
+    music: str | None = Field(
+        default=None, description="Music passed to generate --music (a file path, or 'auto')"
+    )
+
+    @field_validator("orientations")
+    @classmethod
+    def _check_orientations(cls, value: list[str]) -> list[str]:
+        if not value:
+            raise ValueError("orientations needs at least one of landscape, portrait")
+        return list(dict.fromkeys(value))
+
+    @field_validator("timezone")
+    @classmethod
+    def _check_timezone(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        try:
+            ZoneInfo(value)
+        except (ZoneInfoNotFoundError, ValueError, OSError) as exc:
+            raise ValueError("timezone must be an IANA name like 'Europe/London'") from exc
+        return value
+
+    @model_validator(mode="after")
+    def _check_album(self) -> RecapJobConfig:
+        try:
+            fields = {f for _, f, _, _ in string.Formatter().parse(self.album) if f}
+        except ValueError as exc:
+            raise ValueError(f"album template is not valid: {exc}") from exc
+        unknown = fields - RECAP_ALBUM_FIELDS
+        if unknown:
+            raise ValueError(f"album has unknown placeholders: {', '.join(sorted(unknown))}")
+        if self.preset == "yearly-recap" and fields - _YEARLY_ONLY_FIELDS:
+            raise ValueError("a yearly-recap album can use {year} and {period} only")
+        probe = self.album.format(year="2025", month="01", month_name="January", period="2025")
+        if not probe.strip():
+            raise ValueError("album must not be empty")
+        return self
 
 
 class TripsConfig(BaseModel):
@@ -115,6 +193,22 @@ class AutomationConfig(BaseModel):
     include_shared_albums: bool = Field(
         default=False, description="Also propose albums other people shared with you"
     )
+
+    recap_jobs: list[RecapJobConfig] = Field(
+        default_factory=list,
+        description=(
+            "Scheduled recap films: each job films the previous month or year on the daily "
+            "automation run, once per period and orientation"
+        ),
+    )
+
+    @field_validator("recap_jobs")
+    @classmethod
+    def _check_recap_job_names(cls, value: list[RecapJobConfig]) -> list[RecapJobConfig]:
+        names = [job.name for job in value]
+        if len(set(names)) != len(names):
+            raise ValueError("recap_jobs names must be unique")
+        return value
 
     @field_validator("extra_holidays")
     @classmethod
