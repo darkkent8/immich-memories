@@ -53,6 +53,11 @@ def primary_owned_only(client: object, sources: Sequence[_Owned]) -> tuple[_Owne
     a named household by dropping an owner nobody chose. A client that cannot say who it is
     (a test double with no accounts in play) is read exactly as before: nothing is dropped.
     """
+    # A run scoped to one owner (`--owner-id`, a partner's shared library) already kept only
+    # that person's pictures; the key's own user is not the owner it asked for.
+    scoped = getattr(client, "owner_filter", None)
+    if isinstance(scoped, str) and scoped:
+        return owned_by(scoped, sources)
     whoami = getattr(client, "get_current_user", None)
     if not callable(whoami):
         return tuple(sources)

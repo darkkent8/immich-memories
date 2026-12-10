@@ -59,6 +59,17 @@ is still 31 July in UTC.
 | `timezone` | host zone | What "today" means for this job |
 | `duration` | `60` | Target length in seconds, before the recap cards' time is added |
 | `music` | film default | Passed to `generate --music` |
+| `account` | `primary` | Name of an `immich.accounts` entry. The job reads that account's library and uploads to that account's own album |
+| `partner_user_id` | unset | Immich user id of a partner who shares their library with the primary user. The recap uses only that person's photos |
+
+## Whose library a recap uses
+
+By default a job films the primary account. Two options film somebody else, and they trade privacy differently.
+
+- **Their own key (`account`).** Add the person under `immich.accounts` with their own API key. The job reads their library and uploads the film to an album in their own library. Their key is stored on this server.
+- **Partner sharing (`partner_user_id`).** The person needs no key here. They share their whole library with the primary user through Immich's partner sharing, and the recap uses only their photos. The film is uploaded to the primary account, and the album is shared with them as a viewer. This needs a primary key with `partner.read` and `albumUser.create`, and "show in timeline" turned on for that partner in Immich.
+
+Pick the first when nobody should have to share a whole library. Pick the second when you would rather keep other people's keys off the server.
 
 Each job turns into plain `generate` calls, one per orientation:
 
@@ -74,6 +85,7 @@ immich-memories auto recap --dry-run                 # what is due today
 immich-memories auto recap                           # make it
 immich-memories auto recap --as-of 2026-01-01        # act as if today were 1 January 2026
 immich-memories auto recap --job yearly --json       # one job, machine-readable
+immich-memories auto recap --remake                  # render again even if already made
 ```
 
 `auto recap` prints one line per film: job, period, orientation, album and what happened

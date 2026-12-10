@@ -20,6 +20,9 @@ from immich_memories.web import (
     media,
     people_accounts,
     pool,
+    recap_history,
+    recap_people,
+    recaps,
     render_capabilities,
     roster,
     run_album,
@@ -76,6 +79,9 @@ def mount_web(app: FastAPI, *, client_dir: Path = BUILT_CLIENT) -> None:
     app.include_router(model_routes.router)
     app.include_router(job_routes.router)
     app.include_router(render_capabilities.router)
+    app.include_router(recaps.router)
+    app.include_router(recap_people.router)
+    app.include_router(recap_history.router)
     app.include_router(library.router)
     app.include_router(pool.router)
     app.include_router(suggestions.router)

@@ -273,7 +273,7 @@ def _model_heading(label: str) -> dict[str, Any]:
 def job_view(config: Config, job: Job, *, lease_ttl: float = 0.0) -> JobView:
     if job.kind == "cut":
         progress = _cut_progress(config, job, lease_ttl)
-    elif job.kind in {"render", "music"}:
+    elif job.kind in {"render", "music", "recap"}:
         progress = _render_progress(job)
     elif job.kind == "models":
         matches = re.findall(

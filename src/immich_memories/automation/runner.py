@@ -37,6 +37,7 @@ from immich_memories.automation.notifications import (
 )
 from immich_memories.automation.phase_log import log_phase_progress
 from immich_memories.automation.recap_jobs import RecapJobOutcome, run_recap_jobs
+from immich_memories.automation.recap_share import album_sharer
 from immich_memories.automation.state_store import AutomationStateStore
 from immich_memories.automation.status import (
     AutomationStatus,
@@ -52,6 +53,7 @@ from immich_memories.db import Store, open_store
 from immich_memories.db.leases import Lease, LeaseHeldError
 from immich_memories.operations.auto_output import NOTHING_WORTH_A_FILM, retain_output
 from immich_memories.operations.bounded_process import run_bounded_process
+from immich_memories.recap.schedule import RecapRender
 from immich_memories.security import configured_secret_values, sanitize_error_message
 from immich_memories.tracking import otel
 from immich_memories.tracking.models import DeliveryStatus, RunMetadata
@@ -593,6 +595,7 @@ class AutoRunner:
             execute=self.execute,
             config_path=self.config_path,
             dry_run=dry_run,
+            share=album_sharer(self.config),
         )
 
     def run_recaps(
@@ -601,6 +604,8 @@ class AutoRunner:
         today: date | None = None,
         only_job: str | None = None,
         dry_run: bool = False,
+        remake: bool = False,
+        progress: Callable[[int, int, RecapRender], None] | None = None,
     ) -> list[RecapJobOutcome]:
         """Run the recap jobs alone, holding the automation lease so `auto run` cannot overlap.
 
@@ -616,6 +621,9 @@ class AutoRunner:
                 today=today,
                 only_job=only_job,
                 dry_run=dry_run,
+                remake=remake,
+                share=album_sharer(self.config),
+                progress=progress,
             )
 
     def _lease(self) -> AutomationLease:

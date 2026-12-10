@@ -100,6 +100,11 @@ class SyncImmichClient:
             self._windows[key] = read()
         return self._windows[key].copy()
 
+    @property
+    def owner_filter(self) -> str | None:
+        """The one owner whose pictures this client keeps, when the run was scoped to one."""
+        return self._async_client.owner_id
+
     def sibling(self) -> SyncImmichClient:
         """A client for another thread: the same server, key and API version, its own
         connections and loop, so the two never queue behind each other."""
@@ -108,6 +113,7 @@ class SyncImmichClient:
             api_key=self.api_key,
             timeout=self.timeout,
             api_version=self._async_client.api_version_policy,
+            owner_id=self._async_client.owner_id,
         )
 
     def close(self) -> None:
@@ -408,6 +414,15 @@ class SyncImmichClient:
 
     def add_assets_to_album(self, album_id: str, asset_ids: list[str]) -> list[dict]:
         return self._run(self._async_client.add_assets_to_album(album_id, asset_ids))
+
+    def find_album_by_name(self, name: str) -> str | None:
+        return self._run(self._async_client.find_album_by_name(name))
+
+    def shared_with_me(self) -> list[dict]:
+        return self._run(self._async_client.sharing.shared_with_me())
+
+    def share_album(self, album_id: str, user_id: str) -> bool:
+        return self._run(self._async_client.sharing.share_album(album_id, user_id))
 
     def upload_memory(
         self,

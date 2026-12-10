@@ -14,8 +14,11 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from immich_memories.config.models.resources import PRIMARY_ACCOUNT, is_account_name
+
 RECAP_ALBUM_FIELDS = frozenset({"year", "month", "month_name", "period"})
 _YEARLY_ONLY_FIELDS = frozenset({"year", "period"})
+_UUID = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
 
 
 class RecapJobConfig(BaseModel):
@@ -59,6 +62,43 @@ class RecapJobConfig(BaseModel):
         default=None,
         description="Cut the film to the beat of its music; unset uses the config's audio.beat_sync",
     )
+
+    account: str = Field(
+        default=PRIMARY_ACCOUNT,
+        description=(
+            "Whose library the film is made from: 'primary', or a key of immich.accounts "
+            "(read with that account's key and uploaded to that account's own album)"
+        ),
+    )
+    partner_user_id: str | None = Field(
+        default=None,
+        description=(
+            "Immich user id of a partner who shares their library with the account: the film "
+            "is made from that person's pictures only, uploaded to the account's album, and "
+            "the album is shared with them"
+        ),
+    )
+
+    @property
+    def route(self) -> Literal["primary", "own_key", "partner"]:
+        """How the film is made: a partner's shared library, another account's key, or the primary's."""
+        if self.partner_user_id is not None:
+            return "partner"
+        return "primary" if self.account == PRIMARY_ACCOUNT else "own_key"
+
+    @field_validator("account")
+    @classmethod
+    def _check_account(cls, value: str) -> str:
+        if value != PRIMARY_ACCOUNT and not is_account_name(value):
+            raise ValueError("account must be 'primary' or the name of an immich.accounts entry")
+        return value
+
+    @field_validator("partner_user_id")
+    @classmethod
+    def _check_partner(cls, value: str | None) -> str | None:
+        if value is not None and _UUID.fullmatch(value) is None:
+            raise ValueError("partner_user_id must be an Immich user id (a UUID)")
+        return value.lower() if value else value
 
     @field_validator("orientations")
     @classmethod

@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import subprocess
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from enum import StrEnum
 from pathlib import Path
@@ -13,6 +13,7 @@ from typing import Protocol
 
 from immich_memories.automation.models import ProcessResult
 from immich_memories.config.loader import Config
+from immich_memories.config.models.resources import PRIMARY_ACCOUNT
 from immich_memories.recap.schedule import RecapRender, plan_recaps, recap_argv
 
 logger = logging.getLogger(__name__)
@@ -86,6 +87,23 @@ def _render(
     return _outcome(render, RecapStatus.DONE)
 
 
+def _shared(
+    render: RecapRender,
+    outcome: RecapJobOutcome,
+    share: Callable[[RecapRender], str | None] | None,
+) -> RecapJobOutcome:
+    """Share a partner film's album with the partner; a failure is a note, not a failed film."""
+    if share is None or not render.partner_user_id or not render.album:
+        return outcome
+    try:
+        problem = share(render)
+    except Exception as exc:
+        problem = f"album could not be shared: {type(exc).__name__}"
+    if not problem:
+        return outcome
+    return replace(outcome, reason="; ".join(filter(None, [outcome.reason, problem])))
+
+
 def run_recap_jobs(
     config: Config,
     *,
@@ -95,22 +113,34 @@ def run_recap_jobs(
     today: date | None = None,
     only_job: str | None = None,
     dry_run: bool = False,
+    remake: bool = False,
+    share: Callable[[RecapRender], str | None] | None = None,
+    progress: Callable[[int, int, RecapRender], None] | None = None,
 ) -> list[RecapJobOutcome]:
     """Render each film the enabled jobs owe and the store does not hold yet.
 
     Sequential; a failed render does not stop the rest. The done keys are read again before
     every render, so a film made meanwhile (a second host, a manual run) is not made twice.
-    A dry run reports the plan and renders nothing.
+    A dry run reports the plan and renders nothing. `remake` films again what the store
+    already holds. A job for an account the config lacks fails alone. After a partner's film
+    is made (or was), `share` gives the partner the album; it returns a problem or None.
     """
     jobs = [j for j in config.automation.recap_jobs if only_job in (None, j.name)]
     outcomes: list[RecapJobOutcome] = []
-    for render, _ in plan_recaps(jobs, db.get_generated_memory_keys(), today=today):
-        if render.memory_key in db.get_generated_memory_keys():
-            outcome = _outcome(render, RecapStatus.ALREADY_MADE)
+    plan = plan_recaps(jobs, db.get_generated_memory_keys(), today=today)
+    for index, (render, _) in enumerate(plan, start=1):
+        if progress is not None:
+            progress(index, len(plan), render)
+        if render.account != PRIMARY_ACCOUNT and render.account not in config.immich.accounts:
+            outcome = _outcome(render, RecapStatus.FAILED, "account is not configured")
+        elif not remake and render.memory_key in db.get_generated_memory_keys():
+            outcome = _shared(render, _outcome(render, RecapStatus.ALREADY_MADE), share)
         elif dry_run:
             outcome = _outcome(render, RecapStatus.DRY_RUN)
         else:
             outcome = _render(render, execute, config_path)
+            if outcome.status is RecapStatus.DONE:
+                outcome = _shared(render, outcome, share)
         logger.info(
             "Recap %s %s %s: %s", render.job, outcome.period, render.orientation, outcome.status
         )

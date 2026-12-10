@@ -218,6 +218,20 @@
     }
    }
   },
+  "GET /partners": {
+   "body": null,
+   "path": {},
+   "query": {
+    "direction": {
+     "enum": [
+      "shared-by",
+      "shared-with"
+     ],
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
   "GET /people": {
    "body": null,
    "path": {},
@@ -1051,6 +1065,40 @@
     }
    }
   },
+  "PUT /albums/{id}/users": {
+   "body": {
+    "albumUsers": {
+     "items": {
+      "properties": {
+       "role": {
+        "enum": [
+         "editor",
+         "viewer"
+        ],
+        "required": false,
+        "type": "string"
+       },
+       "userId": {
+        "format": "uuid",
+        "required": true,
+        "type": "string"
+       }
+      },
+      "type": "object"
+     },
+     "required": true,
+     "type": "array"
+    }
+   },
+   "path": {
+    "id": {
+     "format": "uuid",
+     "required": true,
+     "type": "string"
+    }
+   },
+   "query": {}
+  },
   "PUT /assets/{id}": {
    "body": {
     "dateTimeOriginal": {
@@ -1398,6 +1446,20 @@
     "id": {
      "format": "uuid",
      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "GET /partners": {
+   "body": null,
+   "path": {},
+   "query": {
+    "direction": {
+     "enum": [
+      "shared-by",
+      "shared-with"
+     ],
      "required": true,
      "type": "string"
     }
@@ -6225,6 +6287,42 @@
    },
    "query": {}
   },
+  "PUT /albums/{id}/users": {
+   "body": {
+    "albumUsers": {
+     "items": {
+      "properties": {
+       "role": {
+        "enum": [
+         "editor",
+         "viewer"
+        ],
+        "required": false,
+        "type": "string"
+       },
+       "userId": {
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+        "required": true,
+        "type": "string"
+       }
+      },
+      "type": "object"
+     },
+     "required": true,
+     "type": "array"
+    }
+   },
+   "path": {
+    "id": {
+     "format": "uuid",
+     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+     "required": true,
+     "type": "string"
+    }
+   },
+   "query": {}
+  },
   "PUT /assets/{id}": {
    "body": {
     "dateTimeOriginal": {
@@ -6584,6 +6682,20 @@
     "id": {
      "format": "uuid",
      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "GET /partners": {
+   "body": null,
+   "path": {},
+   "query": {
+    "direction": {
+     "enum": [
+      "shared-by",
+      "shared-with"
+     ],
      "required": true,
      "type": "string"
     }
@@ -11461,6 +11573,42 @@
       "format": "uuid",
       "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
       "type": "string"
+     },
+     "required": true,
+     "type": "array"
+    }
+   },
+   "path": {
+    "id": {
+     "format": "uuid",
+     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+     "required": true,
+     "type": "string"
+    }
+   },
+   "query": {}
+  },
+  "PUT /albums/{id}/users": {
+   "body": {
+    "albumUsers": {
+     "items": {
+      "properties": {
+       "role": {
+        "enum": [
+         "editor",
+         "viewer"
+        ],
+        "required": false,
+        "type": "string"
+       },
+       "userId": {
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+        "required": true,
+        "type": "string"
+       }
+      },
+      "type": "object"
      },
      "required": true,
      "type": "array"

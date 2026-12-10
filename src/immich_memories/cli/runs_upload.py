@@ -44,10 +44,12 @@ def register_upload_command(runs: click.Group) -> None:
 
         from immich_memories.api.immich import ImmichAPIError
         from immich_memories.config import get_config
+        from immich_memories.operations.run_account import RunAccountUnavailable, config_for_run
         from immich_memories.web.run_upload import UploadRefused, upload_finished_film
 
         config = get_config()
         try:
+            config = config_for_run(config, run_id)
             with immich_client(config) as client:
                 uploaded = upload_finished_film(
                     config,
@@ -56,7 +58,7 @@ def register_upload_command(runs: click.Group) -> None:
                     missing_upload=client.get_key_capabilities().missing_upload,
                     client=client,
                 )
-        except UploadRefused as refusal:
+        except (UploadRefused, RunAccountUnavailable) as refusal:
             print_error(str(refusal))
             sys.exit(1)
         except (ImmichAPIError, httpx.HTTPError) as error:

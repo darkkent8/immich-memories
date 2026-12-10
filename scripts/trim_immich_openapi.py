@@ -33,6 +33,8 @@ ENDPOINTS: tuple[tuple[str, str], ...] = (
     ("GET", "/albums/{id}"),
     ("PUT", "/albums/{id}/assets"),
     ("GET", "/api-keys/me"),
+    ("PUT", "/albums/{id}/users"),
+    ("GET", "/partners"),
     ("DELETE", "/assets"),
     ("POST", "/assets"),
     ("POST", "/assets/bulk-upload-check"),

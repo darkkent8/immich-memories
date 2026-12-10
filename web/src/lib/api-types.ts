@@ -630,6 +630,211 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recaps/accounts/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Test Account
+         * @description Try a server and key without saving; a stored key only ever goes to its own server.
+         */
+        post: operations["test_account_api_v1_recaps_accounts_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recaps/accounts/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save Account
+         * @description Store an account's server and key in the database (sealed with the secret key).
+         */
+        put: operations["save_account_api_v1_recaps_accounts__name__put"];
+        post?: never;
+        /**
+         * Delete Account
+         * @description Forget a stored account; refused while a recap job still films from it.
+         */
+        delete: operations["delete_account_api_v1_recaps_accounts__name__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recaps/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Health
+         * @description What the wizard needs to be true: Immich reachable, rights, an encoder, music.
+         */
+        get: operations["read_health_api_v1_recaps_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recaps/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read History
+         * @description Scheduled recap runs, newest first; `person` is an id from /people.
+         */
+        get: operations["read_history_api_v1_recaps_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recaps/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Jobs
+         * @description Every saved job with its route, its next run and the period that run films.
+         */
+        get: operations["read_jobs_api_v1_recaps_jobs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recaps/jobs/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save Job
+         * @description Add the job, or replace the one of that name.
+         */
+        put: operations["save_job_api_v1_recaps_jobs__name__put"];
+        post?: never;
+        /** Delete Job */
+        delete: operations["delete_job_api_v1_recaps_jobs__name__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recaps/jobs/{name}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Preview Job
+         * @description What the next run would make: its period, album and which films already exist.
+         */
+        get: operations["preview_job_api_v1_recaps_jobs__name__preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recaps/jobs/{name}/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run Job
+         * @description Make a job's films for one period now, as a web job the page can follow.
+         */
+        post: operations["run_job_api_v1_recaps_jobs__name__run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recaps/partners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Partners
+         * @description People who share their library with the primary account.
+         */
+        get: operations["read_partners_api_v1_recaps_partners_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recaps/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read People
+         * @description The primary, each extra account and each partner a job films, with where their key is.
+         */
+        get: operations["read_people_api_v1_recaps_people_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/render/capabilities": {
         parameters: {
             query?: never;
@@ -1521,6 +1726,29 @@ export interface components {
             /** Primary */
             primary: boolean;
         };
+        /** AccountEntry */
+        AccountEntry: {
+            /**
+             * Api Key
+             * @default
+             */
+            api_key: string;
+            /** Url */
+            url: string;
+        };
+        /** AccountHealth */
+        AccountHealth: {
+            /** Error */
+            error?: string | null;
+            /** Missing Read */
+            missing_read: string[];
+            /** Missing Upload */
+            missing_upload: string[];
+            /** Name */
+            name: string;
+            /** Reachable */
+            reachable: boolean;
+        };
         /** AccountOwner */
         AccountOwner: {
             /** Account */
@@ -1552,6 +1780,41 @@ export interface components {
             pictures: number | null;
             /** Suggested */
             suggested: boolean;
+        };
+        /** AccountTestEntry */
+        AccountTestEntry: {
+            /**
+             * Api Key
+             * @default
+             */
+            api_key: string;
+            /** Name */
+            name: string;
+            /** Url */
+            url: string;
+        };
+        /** AccountTestResult */
+        AccountTestResult: {
+            /** Error */
+            error?: string | null;
+            /** Missing Read */
+            missing_read: string[];
+            /** Missing Upload */
+            missing_upload: string[];
+            /** Reachable */
+            reachable: boolean;
+            /** User Name */
+            user_name: string | null;
+        };
+        /**
+         * AccountsStore
+         * @description Whether the page can save an account's key, and if not, which layer stands in the way.
+         */
+        AccountsStore: {
+            /** Reason */
+            reason?: ("no_secret_key" | "set_in_env" | "set_in_config") | null;
+            /** Writable */
+            writable: boolean;
         };
         /** AlbumChoice */
         AlbumChoice: {
@@ -1918,6 +2181,17 @@ export interface components {
              */
             level: "anyone" | "family" | "just-us";
         };
+        /** EncoderHealth */
+        EncoderHealth: {
+            /** Backend */
+            backend: string;
+            /** Device */
+            device: string;
+            /** H264 */
+            h264: boolean;
+            /** H265 */
+            h265: boolean;
+        };
         /** FamilyTree */
         FamilyTree: {
             /** Couples */
@@ -2150,7 +2424,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "cut" | "render" | "scan" | "music" | "ask" | "models";
+            kind: "cut" | "render" | "scan" | "music" | "ask" | "models" | "recap";
             /**
              * Meta
              * @default {}
@@ -2275,6 +2549,22 @@ export interface components {
             /** Plan Id */
             plan_id: string;
         };
+        /** MoodTracks */
+        MoodTracks: {
+            /** Bundled */
+            bundled: number;
+            /** Mood */
+            mood: string;
+            /** Own */
+            own: number;
+        };
+        /** MusicHealth */
+        MusicHealth: {
+            /** Moods */
+            moods: components["schemas"]["MoodTracks"][];
+            /** Own Dir Found */
+            own_dir_found: boolean;
+        };
         /** MusicTrack */
         MusicTrack: {
             /** Id */
@@ -2314,6 +2604,17 @@ export interface components {
             name: string;
             /** Person Id */
             person_id: string;
+        };
+        /** Partner */
+        Partner: {
+            /** Email */
+            email: string;
+            /** In Timeline */
+            in_timeline: boolean;
+            /** Name */
+            name: string;
+            /** User Id */
+            user_id: string;
         };
         /** PersonAnswers */
         PersonAnswers: {
@@ -2416,6 +2717,195 @@ export interface components {
              * @enum {string}
              */
             status: "ok" | "warning" | "error" | "skipped";
+        };
+        /** PrimaryHealth */
+        PrimaryHealth: {
+            /** Error */
+            error?: string | null;
+            /** Missing Read */
+            missing_read: string[];
+            /** Missing Share */
+            missing_share: string[];
+            /** Missing Upload */
+            missing_upload: string[];
+            /** Reachable */
+            reachable: boolean;
+            /** User Name */
+            user_name: string | null;
+        };
+        /** RecapHealth */
+        RecapHealth: {
+            /** Accounts */
+            accounts: components["schemas"]["AccountHealth"][];
+            accounts_store: components["schemas"]["AccountsStore"];
+            /** Can Store Secrets */
+            can_store_secrets: boolean;
+            encoder: components["schemas"]["EncoderHealth"];
+            immich: components["schemas"]["PrimaryHealth"];
+            music: components["schemas"]["MusicHealth"];
+        };
+        /** RecapHistoryEntry */
+        RecapHistoryEntry: {
+            /** Album */
+            album: string | null;
+            /** Album Url */
+            album_url: string | null;
+            /** Completed At */
+            completed_at: string | null;
+            /** Job */
+            job: string | null;
+            /** Orientation */
+            orientation: string | null;
+            /** Period */
+            period: string | null;
+            /** Person */
+            person: string;
+            /** Run Id */
+            run_id: string;
+            /** Status */
+            status: string;
+        };
+        /**
+         * RecapJobConfig
+         * @description One scheduled recap: last month or last year, as a film per orientation.
+         */
+        RecapJobConfig: {
+            /**
+             * Account
+             * @description Whose library the film is made from: 'primary', or a key of immich.accounts (read with that account's key and uploaded to that account's own album)
+             * @default primary
+             */
+            account: string;
+            /**
+             * Album
+             * @description Immich album the films go into. Placeholders: {year}, {month} (07), {month_name} (July), {period} (2025-07, or 2025 for a yearly recap)
+             * @default Recaps {year}
+             */
+            album: string;
+            /**
+             * Beat Sync
+             * @description Cut the film to the beat of its music; unset uses the config's audio.beat_sync
+             */
+            beat_sync?: boolean | null;
+            /**
+             * Duration
+             * @description Target film length in seconds (generate --duration)
+             */
+            duration?: number | null;
+            /**
+             * Enabled
+             * @description Skip the job entirely when false
+             * @default true
+             */
+            enabled: boolean;
+            /**
+             * Music
+             * @description Music passed to generate --music (a file path, or 'auto')
+             */
+            music?: string | null;
+            /**
+             * Name
+             * @description Unique name of the job (letters, digits, dash, underscore, dot)
+             */
+            name: string;
+            /**
+             * Orientations
+             * @description One film per orientation, each rendered once per period
+             * @default [
+             *       "landscape"
+             *     ]
+             */
+            orientations: ("landscape" | "portrait")[];
+            /**
+             * Partner User Id
+             * @description Immich user id of a partner who shares their library with the account: the film is made from that person's pictures only, uploaded to the account's album, and the album is shared with them
+             */
+            partner_user_id?: string | null;
+            /**
+             * Preset
+             * @description monthly-recap films the previous month; yearly-recap the previous year (in January)
+             * @enum {string}
+             */
+            preset: "monthly-recap" | "yearly-recap";
+            /**
+             * Recap Cards
+             * @description Add the animated stats cards after the title
+             * @default true
+             */
+            recap_cards: boolean;
+            /**
+             * Timezone
+             * @description IANA timezone (Europe/London) that decides what today is; unset uses the host's
+             */
+            timezone?: string | null;
+            /**
+             * Upload
+             * @description Upload each film to Immich into the album
+             * @default true
+             */
+            upload: boolean;
+        };
+        /**
+         * RecapJobView
+         * @description A job as saved, with what the schedule says about it today.
+         */
+        RecapJobView: {
+            /** Due Now */
+            due_now: boolean;
+            job: components["schemas"]["RecapJobConfig"];
+            /** Next Run */
+            next_run: string | null;
+            /** Period */
+            period: string | null;
+            /**
+             * Route
+             * @enum {string}
+             */
+            route: "primary" | "own_key" | "partner";
+        };
+        /**
+         * RecapPerson
+         * @description Whose library a film can be made from: id is `primary`, an account name or `partner:<id>`.
+         */
+        RecapPerson: {
+            /** Has Key */
+            has_key: boolean;
+            /** Id */
+            id: string;
+            /** Jobs */
+            jobs: string[];
+            /** Key Source */
+            key_source: ("env" | "config" | "store") | null;
+            /** Label */
+            label: string;
+            /**
+             * Route
+             * @enum {string}
+             */
+            route: "primary" | "own_key" | "partner";
+        };
+        /** RecapPreview */
+        RecapPreview: {
+            /** Album */
+            album: string | null;
+            /** Already Made */
+            already_made: string[];
+            /** Memory Keys */
+            memory_keys: string[];
+            /** Next Run */
+            next_run: string | null;
+            /** Period */
+            period: string | null;
+        };
+        /** RecapRunRequest */
+        RecapRunRequest: {
+            /** Period */
+            period?: string | null;
+            /**
+             * Remake
+             * @default false
+             */
+            remake: boolean;
         };
         /**
          * RelabelAnswer
@@ -4141,6 +4631,349 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PreflightCheck"][];
+                };
+            };
+        };
+    };
+    test_account_api_v1_recaps_accounts_test_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountTestEntry"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountTestResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_account_api_v1_recaps_accounts__name__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountEntry"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_account_api_v1_recaps_accounts__name__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_health_api_v1_recaps_health_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecapHealth"];
+                };
+            };
+        };
+    };
+    read_history_api_v1_recaps_history_get: {
+        parameters: {
+            query?: {
+                person?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecapHistoryEntry"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_jobs_api_v1_recaps_jobs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecapJobView"][];
+                };
+            };
+        };
+    };
+    save_job_api_v1_recaps_jobs__name__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecapJobConfig"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecapJobView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_job_api_v1_recaps_jobs__name__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_job_api_v1_recaps_jobs__name__preview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecapPreview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_job_api_v1_recaps_jobs__name__run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecapRunRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobView"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_partners_api_v1_recaps_partners_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Partner"][];
+                };
+            };
+        };
+    };
+    read_people_api_v1_recaps_people_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecapPerson"][];
                 };
             };
         };

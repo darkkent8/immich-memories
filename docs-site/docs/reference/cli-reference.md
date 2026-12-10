@@ -87,6 +87,7 @@ immich-memories auto recap [OPTIONS]
 | `--as-of` | datetime | - | Act as of this day |
 | `--job` | text | - | Run only the recap job with this name |
 | `--dry-run` | boolean | false | Show what is due without rendering |
+| `--remake` | boolean | false | Make the films again even when already made |
 | `--json` | boolean | false | Machine-readable output |
 
 ### `auto run`

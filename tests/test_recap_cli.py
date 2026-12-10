@@ -6,6 +6,7 @@ import json
 from datetime import UTC, datetime, timedelta
 from unittest.mock import patch
 
+import pytest
 from click.testing import CliRunner
 
 from immich_memories.api.models import Asset, AssetType, ExifInfo, Person
@@ -86,6 +87,7 @@ def _invoke(client, *args: str):
         return CliRunner().invoke(main, ["recap", "stats", *args], catch_exceptions=False)
 
 
+@pytest.mark.feature("recap.stats")
 def test_recap_stats_prints_json_for_a_month():
     kit = Person(id="p-kit", name="Kit")
     client = _client(
@@ -108,6 +110,7 @@ def test_recap_stats_prints_json_for_a_month():
     assert data["busiest_day"] == {"date": "2025-07-02", "count": 2}
 
 
+@pytest.mark.feature("recap.stats")
 def test_recap_stats_prints_a_table_by_default():
     client = _client([_asset("a", datetime(2025, 3, 31, 9), city="Bergen", country="Norway")])
 

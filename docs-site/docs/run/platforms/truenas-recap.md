@@ -31,6 +31,14 @@ To use a private registry instead, push the image there, set `image:` to that ta
 
 In **Datasets → Add Dataset**, with the preset **Apps**, create `immich-memories` and five children: `config`, `cache`, `models`, `music`, `output`. Use **Edit Permissions** on each child to give UID and GID 1000 modify access. Do not change permissions on the whole pool.
 
+The **Apps** preset puts an ACL on each dataset that grants access to the group and to others. The app refuses its scratch folder then, with `is not a private directory (group/other access)`. Either create the datasets with the **Generic** preset, or strip the ACL from `config`, `cache`, `models` and `output` and make them private to UID and GID 1000. In **System → Shell**, once per dataset:
+
+```bash
+sudo midclt call -job filesystem.setperm '{"path": "/mnt/tank/immich-memories/config", "mode": "700", "uid": 1000, "gid": 1000, "options": {"stripacl": true, "recursive": true}}'
+```
+
+The `music` dataset stays as it is. UID 1000 only needs to read it.
+
 ## 3. Add music
 
 Copy tracks into the `music` dataset over an SMB share or by copying. Loose files work, or one subfolder per mood. Beat sync needs your own tracks.
@@ -45,6 +53,8 @@ The file is read with your API key in the environment, so keep it private to the
 sudo chown 1000:1000 /mnt/tank/immich-memories/config/config.yaml
 sudo chmod 600 /mnt/tank/immich-memories/config/config.yaml
 ```
+
+People and schedules can also be set up on the app's **Recaps** page instead of in the YAML file.
 
 ## 5. Enable the NVIDIA driver
 

@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 from immich_memories.automation.candidates import make_memory_key
 from immich_memories.config.models.automation import RecapJobConfig
+from immich_memories.config.models.resources import PRIMARY_ACCOUNT
 from immich_memories.self_command import self_command
 
 # WHY "scheduled" and not "auto": the cooldown reads the last completed `source == auto` film,
@@ -85,10 +86,24 @@ def album_name(template: str, period: RecapPeriod) -> str:
     ).strip()
 
 
-def recap_memory_key(period: RecapPeriod, orientation: str) -> str:
-    """The memory key a recap film is recorded under, one per period and orientation."""
+def recap_memory_key(
+    period: RecapPeriod,
+    orientation: str,
+    account: str = PRIMARY_ACCOUNT,
+    partner: str | None = None,
+) -> str:
+    """The memory key a recap film is recorded under: one per period, orientation and person.
+
+    The primary's own film keeps the key it always had; another account or a partner's
+    library adds `@account` and `>partner`, so two people's films never share a key.
+    """
+    discriminator = f"recap-{orientation}"
+    if account != PRIMARY_ACCOUNT or partner:
+        discriminator += f"@{account}"
+    if partner:
+        discriminator += f">{partner}"
     return make_memory_key(
-        period.memory_type, period.start, period.end, discriminator=f"recap-{orientation}"
+        period.memory_type, period.start, period.end, discriminator=discriminator
     )
 
 
@@ -105,6 +120,15 @@ class RecapRender:
     duration: int | None = None
     music: str | None = None
     beat_sync: bool | None = None
+    account: str = PRIMARY_ACCOUNT
+    partner_user_id: str | None = None
+
+    @property
+    def owner_id(self) -> str | None:
+        """The `--owner-id` the film's library is filtered to: a partner, `self`, or no filter."""
+        if self.partner_user_id:
+            return self.partner_user_id
+        return None if self.account == PRIMARY_ACCOUNT else "self"
 
 
 def _job_today(job: RecapJobConfig, today: date | None, now: datetime | None) -> date:
@@ -130,7 +154,7 @@ def plan_recaps(
             continue
         album = album_name(job.album, period) if job.upload else None
         for orientation in job.orientations:
-            key = recap_memory_key(period, orientation)
+            key = recap_memory_key(period, orientation, job.account, job.partner_user_id)
             render = RecapRender(
                 job.name,
                 period,
@@ -141,6 +165,8 @@ def plan_recaps(
                 job.duration if job.duration is not None else PRESET_DURATION_SECONDS[job.preset],
                 job.music,
                 job.beat_sync,
+                job.account,
+                job.partner_user_id,
             )
             plan.append((render, key in done))
     return plan
@@ -153,6 +179,8 @@ _FLAG_BUILDERS: tuple[Callable[[RecapRender], list[str]], ...] = (
     lambda r: ["--music", r.music] if r.music is not None else [],
     lambda r: [] if r.beat_sync is None else ["--beat-sync" if r.beat_sync else "--no-beat-sync"],
     lambda r: ["--upload-to-immich", "--album", r.album] if r.album else [],
+    lambda r: ["--immich-account", r.account] if r.account != PRIMARY_ACCOUNT else [],
+    lambda r: ["--owner-id", r.owner_id] if r.owner_id else [],
 )
 
 
@@ -170,3 +198,30 @@ def recap_argv(render: RecapRender, *, config_path: Path | None) -> list[str]:
         argv.extend(build(render))
     argv.extend([f"--source={RECAP_SOURCE}", f"--memory-key={render.memory_key}"])
     return argv
+
+
+def next_run_date(job: RecapJobConfig, today: date, done_keys: Iterable[str]) -> date:
+    """The first day, today or later, the job owes a film that is not made yet.
+
+    A monthly job owes last month's film every day of the month; a yearly job only in
+    January. Once every orientation of the due period is made, the answer moves to the
+    next period's first day (for a yearly job, the next January 1st).
+    """
+    done = set(done_keys)
+    day = today
+    for _ in range(25):
+        period = due_period(job.preset, day)
+        if period is not None and any(
+            recap_memory_key(period, o, job.account, job.partner_user_id) not in done
+            for o in job.orientations
+        ):
+            return day
+        day = _next_period_start(job.preset, day)
+    return day
+
+
+def _next_period_start(preset: str, day: date) -> date:
+    """The first day of the next month, or for a yearly job the next January 1st."""
+    if preset == "monthly-recap":
+        return date(day.year + (day.month == 12), day.month % 12 + 1, 1)
+    return date(day.year + 1, 1, 1)

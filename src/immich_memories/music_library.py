@@ -88,6 +88,20 @@ def install_music_v3(
     return "downloaded"
 
 
+def mood_track_counts(root: Path) -> dict[str, int]:
+    """How many tracks each mood folder under `root` holds; a missing folder counts zero."""
+    counts: dict[str, int] = {}
+    for mood in MUSIC_V3_MOODS:
+        folder = root / mood
+        try:
+            counts[mood] = sum(
+                1 for p in folder.iterdir() if p.is_file() and p.suffix.lower() in _SUFFIXES
+            )
+        except OSError:
+            counts[mood] = 0
+    return counts
+
+
 def _has_tracks(folder: Path) -> bool:
     return folder.is_dir() and any(p.suffix.lower() in _SUFFIXES for p in folder.iterdir())
 

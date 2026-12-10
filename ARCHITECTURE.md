@@ -646,6 +646,7 @@ src/immich_memories/
 │   ├── asset_service.py        # AssetService: asset/video download
 │   ├── person_service.py       # PersonService: person/face operations
 │   ├── album_service.py        # AlbumService: album operations
+│   ├── album_sharing.py        # Partner listing and album sharing (a recap shared with a partner as viewer)
 │   ├── film_relabel.py         # FilmRelabeler: re-write a delivered film's label, drop stale app tags
 │   ├── permissions.py          # API-key read/upload capabilities; missing read rights stop a cut
 │   ├── sync_client.py          # Sync wrapper for async client
@@ -1183,6 +1184,7 @@ src/immich_memories/
 │   ├── trigger.py              # POST /api/trigger: runs what `auto run` decides, 202 + status URL
 │   ├── reverse_proxy.py        # Secure cookie + trusted X-Forwarded-* settings for uvicorn
 │   ├── request_checks.py       # Host allow-list, cross-site writes, body caps and CSP with built-client hashes
+│   ├── recaps.py               # /api/v1/recaps: the Recaps wizard API (people, schedules)
 │   ├── runs.py                 # GET /api/v1/runs[/{id}[/child-output]]: RunDatabase, run index, transcripts
 │   ├── run_upload.py           # POST /api/v1/runs/{id}/upload: a finished film to Immich, capability-checked
 │   ├── run_album.py            # POST /api/v1/runs/{id}/album: the run page's Make an album
@@ -1208,6 +1210,11 @@ src/immich_memories/
 │   ├── roster.py               # /roster: the store's people registry (roles, relationships, alias link/unlink) for People;
 │   │                           #   /roster/tree, the family tree the page draws in the browser
 │   ├── people_accounts.py      # /roster/owners (who owns each account) and /accounts/{name}/people (pick a person to link)
+│   ├── recaps.py               # /recaps: wizard health, partners, recap jobs (save, preview, run as a web job)
+│   ├── recap_people.py         # /recaps/people and /recaps/accounts: whose libraries, stored account keys
+│   ├── recap_history.py        # /recaps/history: scheduled films per person, with album links
+│   ├── recap_probe.py          # Immich/encoder/music probes behind the wizard; keys and addresses never leave
+│   ├── recap_schemas.py        # the /recaps contract
 │   ├── settings.py             # /settings: every setting + its source, saved to the database; /caches
 │   ├── setting_inputs.py       # What each setting accepts (choices, bounds, secret) read from the config schema
 │   ├── schemas.py              # Pydantic response models = the contract (openapi.json)

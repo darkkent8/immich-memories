@@ -128,3 +128,19 @@ close_shared_clients  # unused function (src/immich_memories/analysis/preparatio
 # Renders the settled frame of each recap card to a PNG, for reviewing the design by eye;
 # the unit tests call it, nothing in the app does.
 save_card_stills  # unused function (src/immich_memories/recap/cards_render.py)
+
+# The Recaps wizard's /api/v1/recaps contract (web/recap_schemas.py): fields the Svelte client
+# reads across JSON, which vulture cannot follow (web/schemas.py is excluded for the same reason).
+h264  # unused variable (src/immich_memories/web/recap_schemas.py)
+h265  # unused variable (src/immich_memories/web/recap_schemas.py)
+own_dir_found  # unused variable (src/immich_memories/web/recap_schemas.py)
+moods  # unused variable (src/immich_memories/web/recap_schemas.py)
+can_store_secrets  # unused variable (src/immich_memories/web/recap_schemas.py)
+in_timeline  # unused variable (src/immich_memories/web/recap_schemas.py)
+has_key  # unused variable (src/immich_memories/web/recap_schemas.py)
+key_source  # unused variable (src/immich_memories/web/recap_schemas.py)
+due_now  # unused variable (src/immich_memories/web/recap_schemas.py)
+writable  # unused variable (src/immich_memories/web/recap_schemas.py)
+accounts_store  # unused variable (src/immich_memories/web/recap_schemas.py)
+memory_keys  # unused variable (src/immich_memories/web/recap_schemas.py)
+already_made  # unused variable (src/immich_memories/web/recap_schemas.py)

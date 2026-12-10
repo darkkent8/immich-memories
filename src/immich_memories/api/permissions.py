@@ -21,6 +21,7 @@ UPLOAD_PERMISSIONS = (
     "album.create",
     "albumAsset.create",
 )
+SHARE_PERMISSIONS = ("partner.read", "albumUser.create")
 DELETE_PERMISSION = "asset.delete"
 
 
@@ -53,6 +54,11 @@ class ApiKeyCapabilities:
     @property
     def missing_upload(self) -> tuple[str, ...]:
         return tuple(permission for permission in UPLOAD_PERMISSIONS if not self.allows(permission))
+
+    @property
+    def missing_share(self) -> tuple[str, ...]:
+        """What the key lacks to list its partners and share an album with one."""
+        return tuple(permission for permission in SHARE_PERMISSIONS if not self.allows(permission))
 
     def require_read(self) -> None:
         """Refuse an incomplete source read, naming every permission the owner must add."""

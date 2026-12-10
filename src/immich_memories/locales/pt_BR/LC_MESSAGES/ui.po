@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Immich Memories UI VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 14:53+0000\n"
+"POT-Creation-Date: 2026-12-10 20:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -31,6 +31,10 @@ msgstr "Dê um nome a este filtro de pessoas para encontrá-lo em Nova memória 
 msgid "A monthly review already finished this month."
 msgstr "Um resumo mensal já foi criado neste mês."
 
+#: web/lib/recaps/HealthStep.svelte:57
+msgid "A mood with no tracks of your own falls back to the bundled library."
+msgstr "Um clima sem faixas próprias usa a biblioteca incluída."
+
 #: web/lib/settingLabels.ts:22
 msgid "ACE-Step music"
 msgstr "Música ACE-Step"
@@ -43,8 +47,8 @@ msgstr "Chave de API"
 msgid "API URL"
 msgstr "URL da API"
 
-#: web/lib/settingLabels.ts:49 web/lib/settingLabels.ts:104 web/lib/settingLabels.ts:126
-#: web/lib/settingLabels.ts:131
+#: web/lib/recaps/OwnKeyForm.svelte:64 web/lib/settingLabels.ts:49 web/lib/settingLabels.ts:104
+#: web/lib/settingLabels.ts:126 web/lib/settingLabels.ts:131
 msgid "API key"
 msgstr "Chave de API"
 
@@ -89,13 +93,25 @@ msgstr "Aceitar mídia encaminhada e baixada"
 msgid "Account owner"
 msgstr "Dono da conta"
 
-#: web/lib/people/AccountLinks.svelte:46 web/lib/settingLabels.ts:52 web/lib/settingLabels.ts:186
+#: web/lib/people/AccountLinks.svelte:46 web/lib/settingLabels.ts:52 web/lib/settingLabels.ts:187
 msgid "Accounts"
 msgstr "Contas"
 
 #: web/lib/people/RelationshipRows.svelte:92
 msgid "Add"
 msgstr "Adicionar"
+
+#: web/lib/recaps/PeopleStep.svelte:51
+msgid "Add a partner who shares their library"
+msgstr "Adicionar um parceiro que compartilha a biblioteca"
+
+#: web/lib/recaps/PeopleStep.svelte:49 web/lib/recaps/PeopleStep.svelte:54
+msgid "Add a person"
+msgstr "Adicionar uma pessoa"
+
+#: web/lib/recaps/PeopleStep.svelte:50
+msgid "Add a person with their own Immich key"
+msgstr "Adicionar uma pessoa com a própria chave do Immich"
 
 #: web/lib/people/RelationshipRows.svelte:85
 msgid "Add a relationship"
@@ -104,6 +120,14 @@ msgstr "Adicionar uma relação"
 #: web/lib/RenderPanel.svelte:252
 msgid "Add date overlay"
 msgstr "Mostrar a data"
+
+#: web/lib/recaps/PartnerForm.svelte:62
+msgid "Add partner"
+msgstr "Adicionar parceiro"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Add recap cards"
+msgstr "Adicionar cartões de resumo"
 
 #: web/routes/settings/people/+page.svelte:184
 msgid "Add someone not in Immich"
@@ -152,11 +176,13 @@ msgstr "Avançado: digite a expressão"
 msgid "After a period"
 msgstr "Após um período"
 
-#: web/lib/labels.ts:11 web/routes/create/+page.svelte:381 web/routes/create/+page.svelte:382
+#: web/lib/labels.ts:11 web/lib/recaps/HistoryStep.svelte:40 web/routes/create/+page.svelte:381
+#: web/routes/create/+page.svelte:382
 msgid "Album"
 msgstr "Álbum"
 
-#: web/lib/RenderPanel.svelte:297 web/lib/UploadFilm.svelte:46 web/lib/settingLabels.ts:146
+#: web/lib/RenderPanel.svelte:297 web/lib/UploadFilm.svelte:46 web/lib/recaps/JobEditor.svelte:71
+#: web/lib/settingLabels.ts:146
 msgid "Album name"
 msgstr "Nome do álbum"
 
@@ -177,7 +203,7 @@ msgstr "Todas estas pessoas"
 msgid "All pictures"
 msgstr "Todas as imagens"
 
-#: web/lib/settingLabels.ts:215
+#: web/lib/settingLabels.ts:216
 msgid "Allow model downloads"
 msgstr "Permitir downloads de modelos"
 
@@ -226,13 +252,17 @@ msgstr ""
 "Primeiro os aniversários, depois o resto. Uma execução agendada só propõe um dia em seu "
 "aniversário; aqui você pode escolher qualquer dia que o catálogo tenha."
 
-#: web/lib/settingLabels.ts:218
+#: web/lib/settingLabels.ts:219
 msgid "Annotation database"
 msgstr "Banco de dados de anotações"
 
 #: web/routes/create/+page.svelte:368
 msgid "Another day (MM-DD)"
 msgstr "Outro dia (MM-DD)"
+
+#: web/routes/recaps/+page.svelte:56
+msgid "Another run or the nightly automation is running. Try again when it has finished."
+msgstr "Outra execução ou a automação noturna está em andamento. Tente de novo quando terminar."
 
 #: web/lib/people/GroupsSection.svelte:74
 msgid "Any of them"
@@ -265,7 +295,7 @@ msgstr ""
 "Consulta o GitHub pela lista pública de versões. Nada sai antes do seu clique, e nada sobre "
 "esta instalação vai junto com a requisição."
 
-#: web/lib/settingLabels.ts:199
+#: web/lib/settingLabels.ts:200
 msgid "Attach a thumbnail"
 msgstr "Anexar uma miniatura"
 
@@ -285,7 +315,7 @@ msgstr "Automática"
 msgid "Automatic (as configured)"
 msgstr "Automático (conforme configurado)"
 
-#: web/routes/+layout.svelte:60
+#: web/routes/+layout.svelte:61
 msgid "Automatic (browser)"
 msgstr "Automático (navegador)"
 
@@ -369,6 +399,10 @@ msgstr "Cache"
 msgid "Caches"
 msgstr "Caches"
 
+#: web/lib/recaps/HealthStep.svelte:9
+msgid "Calm"
+msgstr "Calmo"
+
 #: web/lib/JobPanel.svelte:140 web/routes/runs/[run_id]/pool/+page.svelte:211
 msgid "Cancel"
 msgstr "Cancelar"
@@ -381,11 +415,11 @@ msgstr "Cancelada"
 msgid "Candidate key"
 msgstr "Chave do candidato"
 
-#: web/lib/settingLabels.ts:207
+#: web/lib/settingLabels.ts:208
 msgid "Caption API key"
 msgstr "Chave de API das legendas"
 
-#: web/lib/settingLabels.ts:205
+#: web/lib/settingLabels.ts:206
 msgid "Caption base URL"
 msgstr "URL base das legendas"
 
@@ -393,19 +427,19 @@ msgstr "URL base das legendas"
 msgid "Caption clips with their place"
 msgstr "Mostrar o local nos clipes"
 
-#: web/lib/settingLabels.ts:209
+#: web/lib/settingLabels.ts:210
 msgid "Caption concurrency"
 msgstr "Simultaneidade das legendas"
 
-#: web/lib/settingLabels.ts:206
+#: web/lib/settingLabels.ts:207
 msgid "Caption model"
 msgstr "Modelo de legendas"
 
-#: web/lib/settingLabels.ts:204
+#: web/lib/settingLabels.ts:205
 msgid "Caption provider"
 msgstr "Provedor de legendas"
 
-#: web/lib/settingLabels.ts:208
+#: web/lib/settingLabels.ts:209
 msgid "Caption timeout (seconds)"
 msgstr "Tempo limite das legendas (segundos)"
 
@@ -494,6 +528,10 @@ msgstr "Verificando os quadros de vídeo para o público familiar"
 #: web/lib/SettingsChecks.svelte:41 web/lib/SettingsChecks.svelte:43
 msgid "Checks"
 msgstr "Verificações"
+
+#: web/lib/recaps/PartnerForm.svelte:53
+msgid "Choose a partner"
+msgstr "Escolha um parceiro"
 
 #: web/routes/create/+page.svelte:383
 msgid "Choose an album"
@@ -604,7 +642,7 @@ msgstr "Fator de taxa constante (CRF)"
 msgid "Contact sheet"
 msgstr "Folha de contatos"
 
-#: web/lib/settingLabels.ts:178 web/lib/settingLabels.ts:200
+#: web/lib/settingLabels.ts:178 web/lib/settingLabels.ts:201
 msgid "Cooldown (hours)"
 msgstr "Intervalo de espera (horas)"
 
@@ -665,7 +703,7 @@ msgstr "Montar"
 msgid "Cut contact sheet"
 msgstr "Folha de contato da montagem"
 
-#: web/lib/settingLabels.ts:123
+#: web/lib/recaps/JobEditor.svelte:61 web/lib/settingLabels.ts:123
 msgid "Cut to the beat"
 msgstr "Cortar no ritmo"
 
@@ -685,6 +723,10 @@ msgstr "URL do banco de dados"
 msgid "Database file"
 msgstr "Arquivo do banco de dados"
 
+#: web/lib/recaps/HistoryStep.svelte:40
+msgid "Date"
+msgstr "Data"
+
 #: web/routes/create/+page.svelte:348
 msgid "Day"
 msgstr "Dia"
@@ -701,7 +743,7 @@ msgstr "Decidido durante a montagem"
 msgid "Decode on the GPU"
 msgstr "Decodificar na GPU"
 
-#: web/lib/SettingsEditor.svelte:42
+#: web/lib/SettingsEditor.svelte:42 web/lib/recaps/JobEditor.svelte:66
 msgid "Default"
 msgstr "Padrão"
 
@@ -709,7 +751,7 @@ msgstr "Padrão"
 msgid "Delivered to Immich. The local file was removed to save disk space."
 msgstr "Entregue ao Immich. O arquivo local foi removido para economizar espaço em disco."
 
-#: web/lib/settingLabels.ts:43 web/routes/+layout.svelte:64 web/routes/+layout.svelte:65
+#: web/lib/settingLabels.ts:43 web/routes/+layout.svelte:65 web/routes/+layout.svelte:66
 msgid "Demo mode"
 msgstr "Modo de demonstração"
 
@@ -729,11 +771,11 @@ msgstr "Descrevendo as imagens"
 msgid "Descriptions not requested"
 msgstr "Descrições não solicitadas"
 
-#: web/lib/settingLabels.ts:191
+#: web/lib/settingLabels.ts:192
 msgid "Detect a person's month"
 msgstr "Detectar o mês de uma pessoa"
 
-#: web/lib/settingLabels.ts:190
+#: web/lib/settingLabels.ts:191
 msgid "Detect albums"
 msgstr "Detectar álbuns"
 
@@ -741,11 +783,11 @@ msgstr "Detectar álbuns"
 msgid "Detect bursts of activity"
 msgstr "Detectar picos de atividade"
 
-#: web/lib/settingLabels.ts:187
+#: web/lib/settingLabels.ts:188
 msgid "Detect groups"
 msgstr "Detectar grupos"
 
-#: web/lib/settingLabels.ts:189
+#: web/lib/settingLabels.ts:190
 msgid "Detect holidays"
 msgstr "Detectar feriados"
 
@@ -757,7 +799,7 @@ msgstr "Detectar meses"
 msgid "Detect person spotlights"
 msgstr "Detectar destaques de pessoas"
 
-#: web/lib/settingLabels.ts:188
+#: web/lib/settingLabels.ts:189
 msgid "Detect seasons"
 msgstr "Detectar estações do ano"
 
@@ -773,11 +815,11 @@ msgstr "Detectar anos"
 msgid "Detecting trips from GPS data..."
 msgstr "Detectando viagens a partir dos dados de GPS…"
 
-#: web/lib/settingLabels.ts:211
+#: web/lib/settingLabels.ts:212
 msgid "Detector Python"
 msgstr "Python do detector"
 
-#: web/lib/settingLabels.ts:212
+#: web/lib/settingLabels.ts:213
 msgid "Detector cache folder"
 msgstr "Pasta de cache do detector"
 
@@ -954,15 +996,15 @@ msgstr "Cabeçalho do e-mail"
 #: web/lib/settingLabels.ts:68 web/lib/settingLabels.ts:93 web/lib/settingLabels.ts:97
 #: web/lib/settingLabels.ts:124 web/lib/settingLabels.ts:128 web/lib/settingLabels.ts:137
 #: web/lib/settingLabels.ts:145 web/lib/settingLabels.ts:148 web/lib/settingLabels.ts:159
-#: web/lib/settingLabels.ts:176 web/lib/settingLabels.ts:195
+#: web/lib/settingLabels.ts:176 web/lib/settingLabels.ts:196
 msgid "Enabled"
 msgstr "Ativado"
 
-#: web/lib/settingLabels.ts:201
+#: web/lib/settingLabels.ts:202
 msgid "Encoder"
 msgstr "Codificador"
 
-#: web/lib/settingLabels.ts:202
+#: web/lib/settingLabels.ts:203
 msgid "Encoder URL"
 msgstr "URL do codificador"
 
@@ -996,6 +1038,10 @@ msgstr "Terminar aqui"
 #: web/routes/create/+page.svelte:358
 msgid "Ends"
 msgstr "Termina"
+
+#: web/lib/recaps/HealthStep.svelte:9
+msgid "Energetic"
+msgstr "Enérgico"
 
 #: web/routes/settings/+page.svelte:122
 #, python-brace-format
@@ -1032,6 +1078,10 @@ msgstr ""
 msgid "Every trip of the year"
 msgstr "Todas as viagens do ano"
 
+#: web/lib/recaps/HistoryStep.svelte:27
+msgid "Everyone"
+msgstr "Todos"
+
 #: web/lib/settingLabels.ts:63
 msgid "Excluded file name patterns"
 msgstr "Padrões de nome de arquivo excluídos"
@@ -1044,7 +1094,7 @@ msgstr "Experimental"
 msgid "Expression"
 msgstr "Expressão"
 
-#: web/lib/settingLabels.ts:193
+#: web/lib/settingLabels.ts:194
 msgid "Extra holidays"
 msgstr "Feriados extras"
 
@@ -1067,11 +1117,11 @@ msgstr ""
 "as fotos e o outro quase nenhuma. Nenhuma das duas contagens significa algo sozinha. Una-os "
 "no Immich ou mantenha-os separados."
 
-#: web/lib/settingLabels.ts:221
+#: web/lib/settingLabels.ts:222
 msgid "Facts base URL"
 msgstr "URL base dos fatos"
 
-#: web/lib/settingLabels.ts:223
+#: web/lib/settingLabels.ts:224
 msgid "Facts concurrency"
 msgstr "Simultaneidade dos fatos"
 
@@ -1083,7 +1133,7 @@ msgstr "Cor do esmaecimento"
 msgid "Failed"
 msgstr "Falhou"
 
-#: web/lib/settingLabels.ts:82 web/lib/settingLabels.ts:225
+#: web/lib/settingLabels.ts:82 web/lib/settingLabels.ts:226
 msgid "Fall back to this machine"
 msgstr "Usar esta máquina como alternativa"
 
@@ -1210,6 +1260,10 @@ msgstr "Condição agrupada"
 msgid "HDR mode"
 msgstr "Modo HDR"
 
+#: web/lib/recaps/HealthStep.svelte:9
+msgid "Happy"
+msgstr "Alegre"
+
 #: web/lib/RenderPanel.svelte:192
 msgid "Hard cut"
 msgstr "Corte seco"
@@ -1218,9 +1272,13 @@ msgstr "Corte seco"
 msgid "Hardware"
 msgstr "Hardware"
 
-#: web/lib/settingLabels.ts:210
+#: web/lib/settingLabels.ts:211
 msgid "Head bundle"
 msgstr "Pacote do head"
+
+#: web/lib/recaps/recapsApi.ts:17
+msgid "Health"
+msgstr "Saúde"
 
 #: web/routes/runs/[run_id]/pool/+page.svelte:135
 #, python-brace-format
@@ -1238,6 +1296,10 @@ msgstr "Ocultar a árvore genealógica"
 #: web/lib/RenderPanel.svelte:241
 msgid "High"
 msgstr "Alta"
+
+#: web/lib/recaps/recapsApi.ts:21
+msgid "History"
+msgstr "Histórico"
 
 #: web/lib/labels.ts:13 web/routes/create/+page.svelte:365
 msgid "Holiday"
@@ -1275,7 +1337,7 @@ msgstr "Como atualizar"
 msgid "How to update this install"
 msgstr "Como atualizar esta instalação"
 
-#: web/lib/settingLabels.ts:10
+#: web/lib/recaps/HealthStep.svelte:18 web/lib/settingLabels.ts:10
 msgid "Immich"
 msgstr "Immich"
 
@@ -1300,6 +1362,15 @@ msgstr "Entrega ao Immich incompleta; o filme local foi mantido"
 msgid "Immich delivery: {value}"
 msgstr "Envio para o Immich: {value}"
 
+#: web/lib/recaps/HealthStep.svelte:22
+msgid "Immich is not reachable."
+msgstr "O Immich não está acessível."
+
+#: web/lib/recaps/HealthStep.svelte:20
+#, python-brace-format
+msgid "Immich is reachable as {name}."
+msgstr "O Immich está acessível como {name}."
+
 #: web/routes/settings/people/+page.svelte:94
 msgid ""
 "Immich no longer has the face this person was linked to, and more than one person, or nobody,"
@@ -1309,6 +1380,10 @@ msgstr ""
 "O Immich não tem mais o rosto ao qual esta pessoa estava vinculada, e agora várias pessoas, "
 "ou nenhuma, têm esse nome lá. Dê esse nome a exatamente uma pessoa no Immich: esta página vai"
 " segui-la na próxima vez que você abri-la."
+
+#: web/lib/recaps/OwnKeyForm.svelte:63
+msgid "Immich server URL"
+msgstr "URL do servidor Immich"
 
 #: web/routes/create/+page.svelte:315
 msgid "Immich unreachable"
@@ -1342,7 +1417,7 @@ msgstr "Incluir descrições das fotos sinalizadas"
 msgid "Include photos"
 msgstr "Incluir fotos"
 
-#: web/lib/settingLabels.ts:194
+#: web/lib/settingLabels.ts:195
 msgid "Include shared albums"
 msgstr "Incluir álbuns compartilhados"
 
@@ -1350,7 +1425,7 @@ msgstr "Incluir álbuns compartilhados"
 msgid "Inference"
 msgstr "Inferência"
 
-#: web/routes/+layout.svelte:58
+#: web/routes/+layout.svelte:59
 msgid "Interface language"
 msgstr "Idioma da interface"
 
@@ -1404,7 +1479,8 @@ msgstr "Mantida porque"
 msgid "Label"
 msgstr "Rótulo"
 
-#: web/lib/RenderPanel.svelte:223
+#: web/lib/RenderPanel.svelte:223 web/lib/recaps/HistoryStep.svelte:21
+#: web/lib/recaps/JobEditor.svelte:19
 msgid "Landscape"
 msgstr "Horizontal"
 
@@ -1421,11 +1497,11 @@ msgstr "Tamanho do modelo de linguagem"
 msgid "Last measured progress: {amount} ago."
 msgstr "Último progresso medido: há {amount}."
 
-#: web/lib/settingLabels.ts:219
+#: web/lib/settingLabels.ts:220
 msgid "Laya checkpoint"
 msgstr "Checkpoint do Laya"
 
-#: web/lib/settingLabels.ts:220
+#: web/lib/settingLabels.ts:221
 msgid "Laya checkpoint URL"
 msgstr "URL do checkpoint do Laya"
 
@@ -1499,7 +1575,7 @@ msgstr "Parece vinculada a"
 msgid "Low"
 msgstr "Baixa"
 
-#: web/routes/+layout.svelte:82 web/routes/+layout.svelte:94
+#: web/routes/+layout.svelte:83 web/routes/+layout.svelte:95
 msgid "Main navigation"
 msgstr "Navegação principal"
 
@@ -1514,6 +1590,10 @@ msgstr "Criar um álbum"
 #: web/lib/AskPanel.svelte:147
 msgid "Make the film"
 msgstr "Criar o filme"
+
+#: web/lib/recaps/JobEditor.svelte:51
+msgid "Make this recap automatically"
+msgstr "Criar este resumo automaticamente"
 
 #: web/lib/AskPanel.svelte:171
 msgid "Making the film prepares them first."
@@ -1537,11 +1617,11 @@ msgstr "Blocos de mapa"
 msgid "Marked Never use. Tick it to include it in this revision."
 msgstr "Marcada como “Nunca usar”. Marque para incluí-la nesta revisão."
 
-#: web/lib/settingLabels.ts:214
+#: web/lib/settingLabels.ts:215
 msgid "Marqo ONNX URL"
 msgstr "URL do Marqo ONNX"
 
-#: web/lib/settingLabels.ts:213
+#: web/lib/settingLabels.ts:214
 msgid "Marqo ONNX model"
 msgstr "Modelo Marqo ONNX"
 
@@ -1605,6 +1685,23 @@ msgstr "Espaço livre mínimo (GB)"
 msgid "Missed month"
 msgstr "Mês perdido"
 
+#: web/lib/recaps/HealthStep.svelte:25 web/lib/recaps/HealthStep.svelte:41
+#: web/lib/recaps/OwnKeyForm.svelte:76
+#, python-brace-format
+msgid "Missing read permissions: {list}"
+msgstr "Permissões de leitura ausentes: {list}"
+
+#: web/lib/recaps/HealthStep.svelte:31
+#, python-brace-format
+msgid "Missing sharing permissions (needed only for partner recaps): {list}"
+msgstr "Permissões de compartilhamento ausentes (necessárias só para resumos de parceiros): {list}"
+
+#: web/lib/recaps/HealthStep.svelte:28 web/lib/recaps/HealthStep.svelte:42
+#: web/lib/recaps/OwnKeyForm.svelte:77
+#, python-brace-format
+msgid "Missing upload permissions: {list}"
+msgstr "Permissões de envio ausentes: {list}"
+
 #: web/lib/stages.ts:55
 msgid "Mixing audio..."
 msgstr "Mixando o áudio…"
@@ -1658,11 +1755,21 @@ msgstr "Mês"
 msgid "Month divider {index} of {count}"
 msgstr "Divisor de mês {index} de {count}"
 
+#: web/lib/recaps/recapsApi.ts:78
+msgid "Monthly"
+msgstr "Mensal"
+
 #: web/lib/labels.ts:9
 msgid "Monthly Highlights"
 msgstr "Destaques do mês"
 
-#: web/lib/settingLabels.ts:192
+#: web/routes/recaps/+page.svelte:71
+msgid "Monthly and yearly films, made on a schedule for you and the people you share with."
+msgstr ""
+"Filmes mensais e anuais, feitos em uma programação para você e para as pessoas com quem você "
+"compartilha."
+
+#: web/lib/settingLabels.ts:193
 msgid "Months to backfill"
 msgstr "Meses para preencher"
 
@@ -1675,6 +1782,7 @@ msgid "Multi-Person"
 msgstr "Várias pessoas"
 
 #: web/lib/PhaseTimeline.svelte:9 web/lib/RenderPanel.svelte:263
+#: web/lib/recaps/HealthStep.svelte:50
 msgid "Music"
 msgstr "Música"
 
@@ -1714,7 +1822,7 @@ msgstr "Silenciando o áudio original…"
 msgid "Muxing final output..."
 msgstr "Juntando o arquivo final…"
 
-#: web/routes/create/+page.svelte:378
+#: web/lib/recaps/OwnKeyForm.svelte:62 web/routes/create/+page.svelte:378
 msgid "Name"
 msgstr "Nome"
 
@@ -1737,6 +1845,11 @@ msgstr "Nunca usar"
 #: web/routes/create/+page.svelte:306 web/routes/create/+page.svelte:310
 msgid "New memory"
 msgstr "Nova memória"
+
+#: web/lib/recaps/JobEditor.svelte:78
+#, python-brace-format
+msgid "Next film: {date} for {period}"
+msgstr "Próximo filme: {date} para {period}"
 
 #: web/lib/JobPanel.svelte:87
 msgid "Next: select pictures and save the cut. More checks may be needed during selection."
@@ -1784,6 +1897,10 @@ msgstr "Esta montagem foi criada apenas com as regras de seleção, sem análise
 msgid "No music"
 msgstr "Sem música"
 
+#: web/lib/recaps/HealthStep.svelte:51
+msgid "No music folder was found."
+msgstr "Nenhuma pasta de música foi encontrada."
+
 #: web/routes/create/+page.svelte:462
 msgid "No name matches."
 msgstr "Nenhum nome corresponde."
@@ -1808,6 +1925,10 @@ msgstr "Nenhuma imagem corresponde a este filtro."
 #: web/lib/ShotInspector.svelte:104
 msgid "No reason recorded for this picture."
 msgstr "Nenhum motivo registrado para esta imagem."
+
+#: web/lib/recaps/HistoryStep.svelte:33
+msgid "No recaps made yet."
+msgstr "Nenhum resumo criado ainda."
 
 #: web/lib/AskPanel.svelte:211
 msgid "No rule the preview can check would drop a picture."
@@ -1842,6 +1963,10 @@ msgstr "Não, não são"
 msgid "Nobody in this library"
 msgstr "Ninguém nesta biblioteca"
 
+#: web/lib/recaps/PartnerForm.svelte:49
+msgid "Nobody shares their library with you yet."
+msgstr "Ninguém compartilha a biblioteca com você ainda."
+
 #: web/routes/settings/people/+page.svelte:190
 msgid ""
 "Nobody yet. This list is filled the first time a library is prepared, or when you rescan it. "
@@ -1860,6 +1985,10 @@ msgstr "Nenhuma"
 msgid "North"
 msgstr "Norte"
 
+#: web/lib/recaps/HealthStep.svelte:9
+msgid "Nostalgic"
+msgstr "Nostálgico"
+
 #: web/lib/AskPanel.svelte:214
 msgid "Not applied to a film you asked for"
 msgstr "Não se aplica a um filme que você pediu"
@@ -1867,6 +1996,10 @@ msgstr "Não se aplica a um filme que você pediu"
 #: web/lib/AskPanel.svelte:33
 msgid "Not possible"
 msgstr "Não é possível"
+
+#: web/lib/recaps/HealthStep.svelte:39 web/lib/recaps/OwnKeyForm.svelte:74
+msgid "Not reachable."
+msgstr "Inacessível."
 
 #: web/lib/people/RelationshipRows.svelte:58
 msgid "Not related to"
@@ -1880,11 +2013,15 @@ msgstr "Não é a mesma pessoa"
 msgid "Notes"
 msgstr "Notas"
 
+#: web/routes/recaps/+page.svelte:57
+msgid "Nothing is due for this schedule."
+msgstr "Não há nada a fazer nesta programação."
+
 #: web/lib/people/RelationshipRows.svelte:80
 msgid "Nothing recorded yet."
 msgstr "Ainda não há nada registrado."
 
-#: web/lib/settingLabels.ts:196
+#: web/lib/settingLabels.ts:197
 msgid "Notification URLs"
 msgstr "URLs de notificação"
 
@@ -1892,11 +2029,11 @@ msgstr "URLs de notificação"
 msgid "Notifications"
 msgstr "Notificações"
 
-#: web/lib/settingLabels.ts:198
+#: web/lib/settingLabels.ts:199
 msgid "Notify on failure"
 msgstr "Notificar em caso de falha"
 
-#: web/lib/settingLabels.ts:197
+#: web/lib/settingLabels.ts:198
 msgid "Notify on success"
 msgstr "Notificar em caso de sucesso"
 
@@ -1904,9 +2041,17 @@ msgstr "Notificar em caso de sucesso"
 msgid "OK"
 msgstr "OK"
 
+#: web/lib/recaps/JobEditor.svelte:68
+msgid "Off"
+msgstr "Desligado"
+
 #: web/lib/settingLabels.ts:135
 msgid "Offload to the CPU"
 msgstr "Transferir para a CPU"
+
+#: web/lib/recaps/JobEditor.svelte:67
+msgid "On"
+msgstr "Ligado"
 
 #: web/lib/labels.ts:10
 msgid "On This Day"
@@ -1932,7 +2077,7 @@ msgstr "Só os aniversários, tantos anos para trás (vazio: o ano inteiro)"
 msgid "Only with (optional)"
 msgstr "Somente com (opcional)"
 
-#: web/routes/runs/[run_id]/+page.svelte:342
+#: web/lib/recaps/HistoryStep.svelte:53 web/routes/runs/[run_id]/+page.svelte:342
 msgid "Open"
 msgstr "Abrir"
 
@@ -1944,7 +2089,7 @@ msgstr "Abrir no Immich"
 msgid "Open run"
 msgstr "Abrir execução"
 
-#: web/lib/MakeAlbum.svelte:48
+#: web/lib/MakeAlbum.svelte:48 web/lib/recaps/RunStep.svelte:55
 msgid "Open the album in Immich"
 msgstr "Abrir o álbum no Immich"
 
@@ -1965,9 +2110,13 @@ msgstr "Fade de entrada e saída"
 msgid "Order and timecodes from the saved cut."
 msgstr "Ordem e códigos de tempo da montagem salva."
 
-#: web/lib/RenderPanel.svelte:221
+#: web/lib/RenderPanel.svelte:221 web/lib/recaps/HistoryStep.svelte:39
 msgid "Orientation"
 msgstr "Orientação"
+
+#: web/lib/recaps/JobEditor.svelte:53
+msgid "Orientations"
+msgstr "Orientações"
 
 #: web/lib/ShotInspector.svelte:135 web/lib/ShotInspector.svelte:147
 msgid "Other picture of this moment"
@@ -1998,6 +2147,14 @@ msgstr "Parâmetros a descartar"
 msgid "Parameters without thinking"
 msgstr "Parâmetros sem raciocínio"
 
+#: web/lib/recaps/PartnerForm.svelte:51
+msgid "Partner"
+msgstr "Parceiro"
+
+#: web/lib/recaps/PeopleStep.svelte:14 web/lib/recaps/PeopleStep.svelte:59
+msgid "Partner sharing"
+msgstr "Compartilhamento com parceiro"
+
 #: web/lib/ShotInspector.svelte:118
 #, python-brace-format
 msgid "Passed {stages}"
@@ -2011,7 +2168,7 @@ msgstr "Senha"
 msgid "Pending"
 msgstr "Pendente"
 
-#: web/routes/+layout.svelte:37 web/routes/create/+page.svelte:450
+#: web/lib/recaps/recapsApi.ts:18 web/routes/+layout.svelte:38 web/routes/create/+page.svelte:450
 #: web/routes/settings/+page.svelte:108 web/routes/settings/people/+page.svelte:130
 #: web/routes/settings/people/+page.svelte:136
 msgid "People"
@@ -2021,9 +2178,21 @@ msgstr "Pessoas"
 msgid "People condition"
 msgstr "Filtro de pessoas"
 
+#: web/lib/recaps/HistoryStep.svelte:39
+msgid "Period"
+msgstr "Período"
+
 #: web/routes/create/+page.svelte:363
 msgid "Period (6m, 1y, 2w)"
 msgstr "Período (6m, 1y, 2w)"
+
+#: web/lib/recaps/RunStep.svelte:42
+msgid "Period (optional)"
+msgstr "Período (opcional)"
+
+#: web/lib/recaps/HistoryStep.svelte:25 web/lib/recaps/HistoryStep.svelte:39
+msgid "Person"
+msgstr "Pessoa"
 
 #: web/lib/labels.ts:7
 msgid "Person Spotlight"
@@ -2110,7 +2279,8 @@ msgstr "Conteúdos disponíveis"
 msgid "Port"
 msgstr "Porta"
 
-#: web/lib/RenderPanel.svelte:224
+#: web/lib/RenderPanel.svelte:224 web/lib/recaps/HistoryStep.svelte:21
+#: web/lib/recaps/JobEditor.svelte:20
 msgid "Portrait"
 msgstr "Vertical"
 
@@ -2191,7 +2361,7 @@ msgstr "Modo de privacidade: borra todas as imagens e embaralha os nomes"
 msgid "Processed"
 msgstr "Processado"
 
-#: web/lib/settingLabels.ts:224
+#: web/lib/settingLabels.ts:225
 msgid "Producers"
 msgstr "Produtores"
 
@@ -2199,7 +2369,7 @@ msgstr "Produtores"
 msgid "Progress"
 msgstr "Progresso"
 
-#: web/lib/settingLabels.ts:98 web/lib/settingLabels.ts:160 web/lib/settingLabels.ts:203
+#: web/lib/settingLabels.ts:98 web/lib/settingLabels.ts:160 web/lib/settingLabels.ts:204
 msgid "Provider"
 msgstr "Provedor"
 
@@ -2218,6 +2388,15 @@ msgstr "Qualidade"
 #: web/lib/RenderPanel.svelte:198
 msgid "Random"
 msgstr "Aleatório"
+
+#: web/lib/recaps/OwnKeyForm.svelte:72
+#, python-brace-format
+msgid "Reachable as {name}."
+msgstr "Acessível como {name}."
+
+#: web/lib/recaps/HealthStep.svelte:37
+msgid "Reachable."
+msgstr "Acessível."
 
 #: web/lib/settingLabels.ts:116
 msgid "Reader concurrency"
@@ -2264,6 +2443,27 @@ msgstr "Analisando o conteúdo de cada vídeo"
 msgid "Reading your sentence"
 msgstr "Lendo sua frase"
 
+#: web/lib/recaps/HistoryStep.svelte:39
+msgid "Recap"
+msgstr "Resumo"
+
+#: web/lib/settingLabels.ts:186
+msgid "Recap jobs"
+msgstr "Tarefas de resumo"
+
+#: web/routes/recaps/+page.svelte:74
+msgid "Recap steps"
+msgstr "Etapas dos resumos"
+
+#: web/routes/+layout.svelte:36 web/routes/recaps/+page.svelte:66 web/routes/recaps/+page.svelte:70
+msgid "Recaps"
+msgstr "Resumos"
+
+#: web/lib/recaps/recapsApi.ts:105
+#, python-brace-format
+msgid "Recaps {period}"
+msgstr "Resumos {period}"
+
 #: web/lib/ShotInspector.svelte:178
 msgid "Recorded alternative"
 msgstr "Alternativa registrada"
@@ -2296,7 +2496,16 @@ msgstr "Notas da versão"
 msgid "Reload from Disk"
 msgstr "Recarregar do disco"
 
-#: web/lib/people/GroupsSection.svelte:57
+#: web/lib/recaps/HistoryStep.svelte:57 web/lib/recaps/RunStep.svelte:45
+msgid "Remake"
+msgstr "Refazer"
+
+#: web/lib/recaps/HistoryStep.svelte:57
+#, python-brace-format
+msgid "Remake {period}"
+msgstr "Refazer {period}"
+
+#: web/lib/people/GroupsSection.svelte:57 web/lib/recaps/PeopleStep.svelte:42
 msgid "Remove"
 msgstr "Remover"
 
@@ -2307,6 +2516,11 @@ msgstr "Remover desta montagem"
 #: web/lib/people/RelationshipRows.svelte:49
 msgid "Remove this relationship"
 msgstr "Remover esta relação"
+
+#: web/lib/recaps/PeopleStep.svelte:42
+#, python-brace-format
+msgid "Remove {name}"
+msgstr "Remover {name}"
 
 #: web/routes/runs/[run_id]/+page.svelte:278
 msgid "Removed"
@@ -2378,6 +2592,10 @@ msgstr "Papel (sugestões ou texto livre)"
 msgid "Ruled out: {statement}"
 msgstr "Descartado: {statement}"
 
+#: web/lib/recaps/RunStep.svelte:47
+msgid "Run"
+msgstr "Executar"
+
 #: web/routes/runs/[run_id]/+page.svelte:357
 msgid "Run details"
 msgstr "Detalhes da execução"
@@ -2385,6 +2603,10 @@ msgstr "Detalhes da execução"
 #: web/routes/runs/[run_id]/+page.ts:12
 msgid "Run not found. It may have been removed."
 msgstr "Execução não encontrada. Ela pode ter sido removida."
+
+#: web/lib/recaps/recapsApi.ts:20
+msgid "Run now"
+msgstr "Executar agora"
 
 #: web/lib/SettingsChecks.svelte:44
 msgid "Run the checks again"
@@ -2415,7 +2637,7 @@ msgstr "Verificando a adequação para exibição em família"
 msgid "Running the preflight checks..."
 msgstr "Executando as verificações prévias..."
 
-#: web/routes/+layout.svelte:36 web/routes/runs/+page.svelte:76 web/routes/runs/+page.svelte:80
+#: web/routes/+layout.svelte:37 web/routes/runs/+page.svelte:76 web/routes/runs/+page.svelte:80
 #: web/routes/runs/+page.svelte:93 web/routes/runs/[run_id]/+page.svelte:151
 msgid "Runs"
 msgstr "Execuções"
@@ -2433,7 +2655,8 @@ msgstr "Amostrando quadros de Live Photo"
 msgid "Sampling video frames"
 msgstr "Amostrando quadros de vídeo"
 
-#: web/lib/SettingsEditor.svelte:122
+#: web/lib/SettingsEditor.svelte:122 web/lib/recaps/JobEditor.svelte:84
+#: web/lib/recaps/OwnKeyForm.svelte:67
 msgid "Save"
 msgstr "Salvar"
 
@@ -2493,6 +2716,10 @@ msgstr "Salvo no banco de dados"
 msgid "Saved to: {output_path}"
 msgstr "Salvo em: {output_path}"
 
+#: web/lib/recaps/JobEditor.svelte:85
+msgid "Saved."
+msgstr "Salvo."
+
 #: web/lib/settingLabels.ts:54
 msgid "Scale mode"
 msgstr "Modo de escala"
@@ -2504,6 +2731,10 @@ msgstr "Modo de escala"
 #: web/lib/labels.ts:39
 msgid "Scheduled"
 msgstr "Agendada"
+
+#: web/lib/recaps/recapsApi.ts:19
+msgid "Schedules"
+msgstr "Programações"
 
 #: web/lib/settingLabels.ts:91
 msgid "Schema"
@@ -2568,7 +2799,11 @@ msgstr "Definido por {name} (ambiente)"
 msgid "Set in config.yaml as {key}"
 msgstr "Definido em config.yaml como {key}"
 
-#: web/routes/+layout.svelte:38 web/routes/settings/+page.svelte:79
+#: web/lib/recaps/RunStep.svelte:37
+msgid "Set up a schedule first."
+msgstr "Crie uma programação primeiro."
+
+#: web/routes/+layout.svelte:39 web/routes/settings/+page.svelte:79
 #: web/routes/settings/+page.svelte:83 web/routes/settings/people/+page.svelte:135
 msgid "Settings"
 msgstr "Configurações"
@@ -2606,7 +2841,7 @@ msgstr "Entrar automaticamente"
 msgid "Sign in through the proxy in front of this server."
 msgstr "Entre pelo proxy que fica na frente deste servidor."
 
-#: web/routes/+layout.svelte:73
+#: web/routes/+layout.svelte:74
 msgid "Sign out"
 msgstr "Sair"
 
@@ -2646,6 +2881,10 @@ msgstr "Algumas das imagens"
 msgid "Some pictures were edited without descriptions."
 msgstr "Algumas imagens entraram na montagem sem descrições."
 
+#: web/routes/recaps/+page.svelte:86
+msgid "Some recap information could not be loaded."
+msgstr "Algumas informações dos resumos não puderam ser carregadas."
+
 #: web/routes/create/+page.svelte:375 web/routes/create/+page.svelte:376
 msgid "Sort albums by"
 msgstr "Ordenar álbuns por"
@@ -2672,10 +2911,6 @@ msgstr "Dia especial"
 msgid "Special days per year"
 msgstr "Dias especiais por ano"
 
-#: web/lib/settingLabels.ts:186
-msgid "Recap jobs"
-msgstr "Tarefas de resumo"
-
 #: web/lib/settingLabels.ts:13
 msgid "Speech"
 msgstr "Fala"
@@ -2696,7 +2931,7 @@ msgstr "Começar aqui"
 msgid "Starting"
 msgstr "Iniciando"
 
-#: web/routes/runs/+page.svelte:84
+#: web/lib/recaps/HistoryStep.svelte:40 web/routes/runs/+page.svelte:84
 msgid "Status"
 msgstr "Estado"
 
@@ -2726,7 +2961,7 @@ msgstr "Histórias"
 msgid "Streaming video assembly..."
 msgstr "Montando o vídeo em fluxo contínuo…"
 
-#: web/lib/settingLabels.ts:217
+#: web/lib/settingLabels.ts:218
 msgid "Strict sharing"
 msgstr "Compartilhamento restrito"
 
@@ -2771,6 +3006,14 @@ msgstr "Trocada"
 msgid "Take out"
 msgstr "Remover"
 
+#: web/lib/recaps/HealthStep.svelte:9
+msgid "Tender"
+msgstr "Terno"
+
+#: web/lib/recaps/OwnKeyForm.svelte:66
+msgid "Test"
+msgstr "Testar"
+
 #: web/routes/settings/+page.svelte:98
 msgid "Test Connection"
 msgstr "Testar conexão"
@@ -2810,6 +3053,22 @@ msgstr "O rótulo no Immich já estava atualizado."
 #: web/lib/RelabelFilm.svelte:33
 msgid "The Immich label was updated."
 msgstr "O rótulo no Immich foi atualizado."
+
+#: web/lib/recaps/OwnKeyForm.svelte:56
+msgid ""
+"The accounts are set in config.yaml, so they cannot be changed here. Set them in the TrueNAS "
+"app instead."
+msgstr ""
+"As contas são definidas no config.yaml e não podem ser alteradas aqui. Defina-as no app do "
+"TrueNAS."
+
+#: web/lib/recaps/OwnKeyForm.svelte:55
+msgid ""
+"The accounts are set in the environment of this app, so they cannot be changed here. Set them"
+" in the TrueNAS app instead."
+msgstr ""
+"As contas são definidas no ambiente deste app e não podem ser alteradas aqui. Defina-as no "
+"app do TrueNAS."
 
 #: web/lib/MakeAlbum.svelte:27
 msgid "The album could not be made."
@@ -2861,6 +3120,16 @@ msgstr "O filme"
 msgid "The film file is gone, so there is nothing to upload."
 msgstr "O arquivo do filme não existe mais, então não há nada para enviar."
 
+#: web/lib/recaps/OwnKeyForm.svelte:45
+msgid ""
+"The film is made from their library and lands in their own Immich. Their key is kept on this "
+"server and is never shown again. Ask them to create it in their own Immich (Account settings,"
+" API keys) and paste it here themselves."
+msgstr ""
+"O filme é feito a partir da biblioteca da pessoa e vai para o Immich dela. A chave dela fica "
+"guardada neste servidor e nunca é exibida de novo. Peça que ela a crie no próprio Immich "
+"(Configurações da conta, Chaves de API) e cole aqui por conta própria."
+
 #: web/lib/JobPanel.svelte:71
 msgid "The film is ready."
 msgstr "O filme está pronto."
@@ -2869,9 +3138,17 @@ msgstr "O filme está pronto."
 msgid "The film still needs its playback check before it is ready."
 msgstr "A reprodução do filme ainda precisa ser verificada antes de ele ficar pronto."
 
+#: web/lib/recaps/HistoryStep.svelte:31
+msgid "The history could not be loaded."
+msgstr "Não foi possível carregar o histórico."
+
 #: web/routes/create/+page.svelte:36
 msgid "The household. Private moments a caption names, like a bath, play too."
 msgstr "As pessoas de casa. Inclui também momentos privados citados por uma descrição, como um banho."
+
+#: web/lib/recaps/OwnKeyForm.svelte:48
+msgid "The key is stored encrypted in this app."
+msgstr "A chave é guardada criptografada neste app."
 
 #: web/lib/RelabelFilm.svelte:22
 msgid "The label could not be updated."
@@ -2967,15 +3244,30 @@ msgstr "O envio falhou."
 msgid "The words changed since this preview: preview again before making the film."
 msgstr "As palavras mudaram desde esta prévia: gere a prévia de novo antes de fazer o filme."
 
+#: web/lib/recaps/PeopleStep.svelte:14 web/lib/recaps/PeopleStep.svelte:56
+msgid "Their own Immich key"
+msgstr "A própria chave do Immich"
+
 #: web/lib/labels.ts:64
 msgid "These people appear in the last two people memories."
 msgstr "Essas pessoas aparecem nas duas últimas memórias de pessoas."
+
+#: web/lib/recaps/PartnerForm.svelte:43
+msgid ""
+"They need no key. They share their whole library with you in Immich (Account settings, "
+"Partner sharing) and you turn on \"Show in timeline\" for them. The film is made on your "
+"account from their photos only, and the album is shared with them as a viewer."
+msgstr ""
+"Não precisa de chave. A pessoa compartilha toda a biblioteca com você no Immich "
+"(Configurações da conta, Compartilhamento com parceiros) e você ativa \"Mostrar na linha do "
+"tempo\" para ela. O filme é feito na sua conta só com as fotos dela, e o álbum é "
+"compartilhado com ela como visualizadora."
 
 #: web/lib/AskPanel.svelte:32
 msgid "Thin"
 msgstr "Pouco material disponível"
 
-#: web/lib/settingLabels.ts:216
+#: web/lib/settingLabels.ts:217
 msgid "Thin model layer"
 msgstr "Camada fina do modelo"
 
@@ -2986,6 +3278,12 @@ msgstr "Raciocínio"
 #: web/lib/settingLabels.ts:107
 msgid "Thinking parameters"
 msgstr "Parâmetros de raciocínio"
+
+#: web/lib/recaps/OwnKeyForm.svelte:53
+msgid "This app cannot store keys because no secret key is set. Set them in the TrueNAS app instead."
+msgstr ""
+"Este app não pode guardar chaves porque nenhuma chave secreta foi definida. Defina-as no app "
+"do TrueNAS."
 
 #: web/lib/labels.ts:62
 msgid "This category already appears twice in the last six memories."
@@ -3022,7 +3320,7 @@ msgid "Time not known yet"
 msgstr "Tempo ainda desconhecido"
 
 #: web/lib/settingLabels.ts:81 web/lib/settingLabels.ts:105 web/lib/settingLabels.ts:127
-#: web/lib/settingLabels.ts:136 web/lib/settingLabels.ts:222
+#: web/lib/settingLabels.ts:136 web/lib/settingLabels.ts:223
 msgid "Timeout (seconds)"
 msgstr "Tempo limite (segundos)"
 
@@ -3101,6 +3399,11 @@ msgstr "Proxies confiáveis"
 #: web/routes/runs/+page.svelte:128 web/routes/settings/people/+page.svelte:147
 msgid "Try again"
 msgstr "Tentar novamente"
+
+#: web/lib/recaps/PartnerForm.svelte:59
+#, python-brace-format
+msgid "Turn on \"Show in timeline\" for {name} in Immich, or the film will come out empty."
+msgstr "Ative \"Mostrar na linha do tempo\" para {name} no Immich, ou o filme sairá vazio."
 
 #: web/routes/runs/[run_id]/+page.svelte:323 web/routes/runs/[run_id]/pool/+page.svelte:176
 msgid "Undo"
@@ -3182,6 +3485,11 @@ msgstr "Usar o modelo de linguagem"
 msgid "Use this picture instead"
 msgstr "Usar esta imagem no lugar"
 
+#: web/lib/recaps/JobEditor.svelte:73
+#, python-brace-format
+msgid "Use {period}, {year}, {month} and {month_name} in the name."
+msgstr "Use {period}, {year}, {month} e {month_name} no nome."
+
 #: web/lib/settingLabels.ts:173
 msgid "User header"
 msgstr "Cabeçalho de usuário"
@@ -3214,6 +3522,10 @@ msgstr "Idade do cache de vídeos (dias)"
 #: web/lib/settingLabels.ts:86
 msgid "Video cache size (GB)"
 msgstr "Tamanho do cache de vídeos (GB)"
+
+#: web/lib/recaps/HealthStep.svelte:47
+msgid "Video encoder"
+msgstr "Codificador de vídeo"
 
 #: web/routes/runs/[run_id]/+page.svelte:146
 msgid "Videos"
@@ -3344,11 +3656,11 @@ msgstr "Inverno"
 msgid "With"
 msgstr "Com"
 
-#: web/lib/settingLabels.ts:226
+#: web/lib/settingLabels.ts:227
 msgid "WordNet"
 msgstr "WordNet"
 
-#: web/lib/settingLabels.ts:227
+#: web/lib/settingLabels.ts:228
 msgid "WordNet URL"
 msgstr "URL do WordNet"
 
@@ -3372,6 +3684,10 @@ msgstr "Divisor de ano {index} de {count}"
 #: web/lib/labels.ts:5
 msgid "Year in Review"
 msgstr "Resumo do ano"
+
+#: web/lib/recaps/recapsApi.ts:78
+msgid "Yearly"
+msgstr "Anual"
 
 #: web/routes/create/+page.svelte:354
 msgid "Years back (all when empty)"
@@ -3404,6 +3720,11 @@ msgstr ""
 "Seu primeiro filme precisa destes arquivos de modelos. Nada é baixado até você pressionar o "
 "botão."
 
+#: web/lib/recaps/PartnerForm.svelte:46
+#, python-brace-format
+msgid "Your key is missing sharing permissions: {list}"
+msgstr "À sua chave faltam permissões de compartilhamento: {list}"
+
 #: web/lib/RenderPanel.svelte:301
 msgid ""
 "Your latest changes are in no revision yet. Rendering saves them as a new revision first, so "
@@ -3415,6 +3736,14 @@ msgstr ""
 #: web/lib/JobPanel.svelte:95
 msgid "Your login expired. Sign in again to see the job’s status."
 msgstr "Sua sessão expirou. Entre novamente para ver o estado da tarefa."
+
+#: web/lib/recaps/HealthStep.svelte:51
+msgid "Your music folder was found."
+msgstr "Sua pasta de música foi encontrada."
+
+#: web/lib/recaps/PeopleStep.svelte:14
+msgid "Your own library"
+msgstr "Sua própria biblioteca"
 
 #: web/lib/people/OwnerSection.svelte:27
 msgid "a guess: the longest span and the most pictures"
@@ -3440,6 +3769,10 @@ msgstr "tia de"
 #: web/lib/people/relationshipLabels.ts:27
 msgid "aunt or uncle of"
 msgstr "tio ou tia de"
+
+#: web/lib/recaps/HealthStep.svelte:49
+msgid "available"
+msgstr "disponível"
 
 #: web/lib/people/relationshipLabels.ts:23
 msgid "best friend of"
@@ -3505,6 +3838,10 @@ msgstr "avô ou avó de"
 msgid "it matches the Immich account name"
 msgstr "corresponde ao nome da conta do Immich"
 
+#: web/lib/recaps/PeopleStep.svelte:37
+msgid "key present"
+msgstr "chave presente"
+
 #: web/lib/people/relationshipLabels.ts:8
 msgid "married to"
 msgstr "casado ou casada com"
@@ -3516,6 +3853,18 @@ msgstr "mãe de"
 #: web/lib/people/relationshipLabels.ts:28
 msgid "niece or nephew of"
 msgstr "sobrinho ou sobrinha de"
+
+#: web/lib/recaps/PeopleStep.svelte:37
+msgid "no key yet"
+msgstr "ainda sem chave"
+
+#: web/lib/recaps/PeopleStep.svelte:38
+msgid "no schedule yet"
+msgstr "ainda sem programação"
+
+#: web/lib/recaps/HealthStep.svelte:49
+msgid "not available"
+msgstr "indisponível"
 
 #: web/lib/people/OwnerSection.svelte:28 web/lib/people/OwnerSection.svelte:56
 msgid "not known yet"
@@ -3553,6 +3902,14 @@ msgstr "mesma data de nascimento"
 msgid "same name"
 msgstr "mesmo nome"
 
+#: web/lib/recaps/PeopleStep.svelte:16
+msgid "set in the app environment"
+msgstr "definida no ambiente do app"
+
+#: web/lib/recaps/PeopleStep.svelte:16
+msgid "set in the config file"
+msgstr "definida no arquivo de configuração"
+
 #: web/lib/people/relationshipLabels.ts:15
 msgid "sibling of"
 msgstr "irmão ou irmã de"
@@ -3572,6 +3929,10 @@ msgstr "filho de"
 #: web/routes/suggestions/+page.svelte:86
 msgid "starting"
 msgstr "iniciando"
+
+#: web/lib/recaps/PeopleStep.svelte:16
+msgid "stored encrypted in the app"
+msgstr "guardada criptografada no app"
 
 #: web/lib/people/relationshipLabels.ts:18
 msgid "twin of"
@@ -3746,6 +4107,11 @@ msgstr "{a} é gêmeo ou gêmea de {b}"
 msgid "{a} is {b}'s uncle"
 msgstr "{a} é tio de {b}"
 
+#: web/lib/recaps/HealthStep.svelte:48
+#, python-brace-format
+msgid "{backend} on {device}"
+msgstr "{backend} em {device}"
+
 #: web/routes/runs/[run_id]/+page.svelte:169
 #, python-brace-format
 msgid "{content} of pictures and video"
@@ -3810,6 +4176,16 @@ msgstr "{done} de {total} imagens"
 msgid "{first}; {second}"
 msgstr "{first}; {second}"
 
+#: web/lib/recaps/HealthStep.svelte:54
+#, python-brace-format
+msgid "{mood}: {own} of your own, {bundled} bundled"
+msgstr "{mood}: {own} próprias, {bundled} incluídas"
+
+#: web/lib/recaps/PartnerForm.svelte:29 web/lib/recaps/recapsApi.ts:105
+#, python-brace-format
+msgid "{name}'s Recaps {period}"
+msgstr "Resumos de {name} {period}"
+
 #: web/lib/people/FamilyTree.svelte:72
 #, python-brace-format
 msgid "{n} person with no family link is left out."
@@ -3837,6 +4213,13 @@ msgid "{n} picture in this period isn't prepared yet; preparing it first takes a
 msgid_plural "{n} pictures in this period aren't prepared yet; preparing them first takes about {amount}"
 msgstr[0] "{n} imagem deste período ainda não foi preparada; isso levará cerca de {amount}"
 msgstr[1] "{n} imagens deste período ainda não foram preparadas; isso levará cerca de {amount}"
+
+#: web/lib/recaps/JobEditor.svelte:80
+#, python-brace-format
+msgid "{n} recap already made"
+msgid_plural "{n} recaps already made"
+msgstr[0] "{n} resumo já criado"
+msgstr[1] "{n} resumos já criados"
 
 #: web/lib/AskPanel.svelte:163
 #, python-brace-format

@@ -73,17 +73,50 @@ def accounts_record(accounts: Sequence[str]) -> dict[str, list[str]]:
     return {"accounts": list(accounts)} if accounts else {}
 
 
-def run_client(immich: ImmichConfig, accounts: Sequence[str]) -> SyncImmichClient:
+def run_immich(immich: ImmichConfig, account: str | None) -> ImmichConfig:
+    """The connection a run uses: the primary's, or `--immich-account` standing in as the primary."""
+    if not account or account == PRIMARY_ACCOUNT:
+        return immich
+    try:
+        return immich.as_account(account)
+    except KeyError:
+        raise click.BadParameter(
+            "is not an account in the config", param_hint="'--immich-account'"
+        ) from None
+
+
+def _plain_client(immich: ImmichConfig, owner_id: str | None = None) -> SyncImmichClient:
+    return immich_api.SyncImmichClient(
+        base_url=immich.url,
+        api_key=immich.api_key,
+        api_version=immich.api_version,
+        # WHY only when set: an ordinary run builds the client exactly as it always has.
+        **({"owner_id": owner_id} if owner_id else {}),
+    )
+
+
+def _owner_filter(immich: ImmichConfig, owner_id: str) -> str:
+    """The user id a run keeps pictures of: `self` is the key's own user."""
+    if owner_id != "self":
+        return owner_id
+    with _plain_client(immich) as probe:
+        return probe.get_current_user().id
+
+
+def run_client(
+    immich: ImmichConfig, accounts: Sequence[str], owner_id: str | None = None
+) -> SyncImmichClient:
     """The run's Immich client: the primary's, or one that reads each picture through its owner.
 
-    A one-account run keeps the plain primary client it always had.
+    A one-account run keeps the plain primary client it always had. `owner_id` (a user id,
+    or `self`) keeps only that person's pictures, for a partner's shared library.
     """
+    if owner_id and (accounts or immich.native_sharing):
+        raise click.UsageError("--owner-id reads one account; it cannot combine with --accounts")
     client = (
         AccessBoundClient(immich)
         if accounts or immich.native_sharing
-        else immich_api.SyncImmichClient(
-            base_url=immich.url, api_key=immich.api_key, api_version=immich.api_version
-        )
+        else _plain_client(immich, _owner_filter(immich, owner_id) if owner_id else None)
     )
     try:
         client.require_read_permissions()

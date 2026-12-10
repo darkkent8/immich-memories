@@ -60,6 +60,7 @@ from immich_memories.cli.run_people import (
     resolve_run_people,
     run_accounts,
     run_client,
+    run_immich,
     run_windows,
 )
 from immich_memories.filename_builder import build_memory_output_path, normalize_output_path
@@ -244,6 +245,8 @@ def register_generate_commands(main: click.Group) -> None:
         memory_key: str | None,
         memory_category: str | None,
         automation_attempt_id: str | None,
+        immich_account: str | None,
+        owner_id: str | None,
         quiet: bool,
     ) -> None:
         """Generate a video compilation.
@@ -274,6 +277,7 @@ def register_generate_commands(main: click.Group) -> None:
 
         # WHY: choices for one film must not change subsequent runs in this process.
         config = ctx.obj["config"].model_copy(deep=True)
+        config.immich = run_immich(config.immich, immich_account)
         from immich_memories.generate_captions import resolve_caption_overlays
 
         # One rule for every surface: a flag decides for this film, else defaults.add_*.
@@ -562,7 +566,7 @@ def register_generate_commands(main: click.Group) -> None:
                 # Connect to Immich
                 task = progress.add_task("Connecting to Immich...", total=None)
 
-                with run_client(config.immich, household) as client:
+                with run_client(config.immich, household, owner_id=owner_id) as client:
                     progress.update(task, completed=True)
                     record_connected_system()
                     # Discovery and the editor read the same windows; this client serves
@@ -827,6 +831,7 @@ def register_generate_commands(main: click.Group) -> None:
                             "person_match": person_match,
                             **window_record,
                             **accounts_record(household),
+                            **({"immich_account": immich_account} if immich_account else {}),
                             **(
                                 {"person_expression": people_condition.to_dict()}
                                 if people_condition is not None

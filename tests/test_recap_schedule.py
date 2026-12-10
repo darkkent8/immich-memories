@@ -17,6 +17,7 @@ from immich_memories.recap.schedule import (
     album_name,
     due_period,
     local_today,
+    next_run_date,
     plan_recaps,
     recap_argv,
     recap_memory_key,
@@ -187,6 +188,7 @@ class TestArgv:
             f"--memory-key={recap_memory_key(render.period, 'portrait')}",
         ]
 
+    @pytest.mark.feature("recap.generate-recap-cards")
     def test_optional_flags_follow_the_job(self) -> None:
         off = recap_argv(self._render(recap_cards=False, upload=False), config_path=None)
         assert "--recap-cards" not in off
@@ -196,6 +198,7 @@ class TestArgv:
         assert on[on.index("--duration") + 1] == "90"
         assert on[on.index("--music") + 1] == "auto"
 
+    @pytest.mark.feature("recap.generate-beat-sync")
     def test_beat_sync_flag_follows_the_job(self) -> None:
         on = recap_argv(self._render(beat_sync=True), config_path=None)
         off = recap_argv(self._render(beat_sync=False), config_path=None)
@@ -259,6 +262,7 @@ def _statuses(outcomes) -> list[tuple[str, str]]:
 
 
 class TestRunRecapJobs:
+    @pytest.mark.feature("recap.auto-recap")
     def test_second_run_renders_nothing(self, config: Config) -> None:
         runner = _runner(config)
         child = _Child(runner)
@@ -360,6 +364,7 @@ class TestRunnerHook:
 
 
 class TestRecapCommand:
+    @pytest.mark.feature("recap.auto-recap")
     def test_dry_run_lists_each_film_and_json_is_parseable(self, config: Config) -> None:
         import json
 
@@ -377,3 +382,76 @@ class TestRecapCommand:
         assert [o["status"] for o in json.loads(data.output)] == ["dry-run", "dry-run"]
         bad = runner.invoke(recap_cmd, ["--job", "nope"], obj=obj)
         assert bad.exit_code != 0
+
+
+PARTNER = "0b6d3f0e-3c1a-4c53-9a53-5f1f4a6f2a11"
+
+
+class TestRecapsForAnotherPerson:
+    def test_primary_key_is_unchanged_and_others_are_told_apart(self) -> None:
+        period = due_period("monthly-recap", date(2025, 8, 1))
+        assert period is not None
+        assert recap_memory_key(period, "landscape").endswith(":recap-landscape")
+        assert recap_memory_key(period, "landscape", "sam").endswith(":recap-landscape@sam")
+        assert recap_memory_key(period, "landscape", "primary", PARTNER).endswith(
+            f":recap-landscape@primary>{PARTNER}"
+        )
+
+    def test_the_route_follows_the_fields(self) -> None:
+        assert _job().route == "primary"
+        assert _job(account="sam").route == "own_key"
+        assert _job(partner_user_id=PARTNER).route == "partner"
+        assert _job(account="sam", partner_user_id=PARTNER).route == "partner"
+
+    @pytest.mark.parametrize(
+        "fields", [{"account": "Sam Jones"}, {"account": "a__b"}, {"partner_user_id": "sam"}]
+    )
+    def test_a_bad_account_or_partner_is_refused(self, fields: dict[str, str]) -> None:
+        with pytest.raises(ValidationError):
+            _job(**fields)
+
+    def _argv(self, **job: object) -> list[str]:
+        (render, _), *_ = plan_recaps([_job(**job)], set(), today=date(2025, 8, 1))
+        return recap_argv(render, config_path=None)
+
+    def test_primary_job_passes_no_account_flags(self) -> None:
+        argv = self._argv()
+        assert "--immich-account" not in argv
+        assert "--owner-id" not in argv
+
+    def test_own_key_job_reads_as_that_account_and_keeps_its_own_pictures(self) -> None:
+        argv = self._argv(account="sam")
+        assert argv[argv.index("--immich-account") + 1] == "sam"
+        assert argv[argv.index("--owner-id") + 1] == "self"
+        assert (
+            f"--memory-key={plan_recaps([_job(account='sam')], set(), today=date(2025, 8, 1))[0][0].memory_key}"
+            in argv
+        )
+
+    def test_partner_job_filters_to_the_partner_on_the_primary_key(self) -> None:
+        argv = self._argv(partner_user_id=PARTNER)
+        assert "--immich-account" not in argv
+        assert argv[argv.index("--owner-id") + 1] == PARTNER
+
+
+class TestNextRunDate:
+    def test_a_monthly_job_with_its_films_made_waits_for_next_month(self) -> None:
+        job = _job()
+        today = date(2025, 8, 10)
+        assert next_run_date(job, today, set()) == today
+        done = {r.memory_key for r, _ in plan_recaps([job], set(), today=today)}
+        assert next_run_date(job, today, done) == date(2025, 9, 1)
+
+    def test_a_yearly_job_runs_in_january(self) -> None:
+        job = _job(preset="yearly-recap")
+        assert next_run_date(job, date(2025, 8, 10), set()) == date(2026, 1, 1)
+        assert next_run_date(job, date(2026, 1, 5), set()) == date(2026, 1, 5)
+        done = {r.memory_key for r, _ in plan_recaps([job], set(), today=date(2026, 1, 5))}
+        assert next_run_date(job, date(2026, 1, 5), done) == date(2027, 1, 1)
+
+    def test_it_counts_only_the_jobs_own_films(self) -> None:
+        mine = _job(account="sam")
+        primary_done = {
+            r.memory_key for r, _ in plan_recaps([_job()], set(), today=date(2025, 8, 1))
+        }
+        assert next_run_date(mine, date(2025, 8, 1), primary_done) == date(2025, 8, 1)

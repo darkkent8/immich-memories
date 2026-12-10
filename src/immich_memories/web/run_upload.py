@@ -16,6 +16,7 @@ from immich_memories.db import open_store
 from immich_memories.operational_warnings import worded_for
 from immich_memories.operations.film_labelling import label_for_run
 from immich_memories.operations.local_output_cleanup import remove_after_confirmed_upload
+from immich_memories.operations.run_account import RunAccountUnavailable, config_for_run
 from immich_memories.tracking import RunDatabase
 from immich_memories.web.dependencies import current_config
 from immich_memories.web.film_files import local_film
@@ -103,16 +104,23 @@ def upload_finished_film(
 ClientOpener = Callable[[], AbstractContextManager[Any]]
 
 
-def immich_opener(config: Annotated[Config, Depends(current_config)]) -> ClientOpener:
-    """Open the Immich client only inside the handler, after the body has been validated."""
+def immich_opener(run_id: str, config: Annotated[Config, Depends(current_config)]) -> ClientOpener:
+    """Open the Immich client only inside the handler, after the body has been validated.
+
+    The client is the run's own account's: a film made for another account goes back there.
+    """
 
     def open_client() -> AbstractContextManager[Any]:
         from immich_memories.api.sync_client import SyncImmichClient
 
+        try:
+            account = config_for_run(config, run_id)
+        except RunAccountUnavailable as error:
+            raise UploadRefused(str(error)) from error
         return SyncImmichClient(
-            base_url=config.immich.url,
-            api_key=config.immich.api_key,
-            api_version=config.immich.api_version,
+            base_url=account.immich.url,
+            api_key=account.immich.api_key,
+            api_version=account.immich.api_version,
         )
 
     return open_client
@@ -129,8 +137,15 @@ def upload_run_film(
     """Upload this run's existing film, optionally into an album, under the render-time key check."""
     try:
         with open_client() as client:
+            account = config_for_run(config, run_id)
+            # The render-time capabilities are the primary key's; another account has its own.
+            missing = (
+                read_missing()
+                if account is config
+                else client.get_key_capabilities().missing_upload
+            )
             return upload_finished_film(
-                config, run_id, request.album, missing_upload=read_missing(), client=client
+                account, run_id, request.album, missing_upload=missing, client=client
             )
     except UploadRefused as refusal:
         raise HTTPException(refusal.status, str(refusal)) from refusal

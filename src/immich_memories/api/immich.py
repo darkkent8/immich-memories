@@ -15,6 +15,7 @@ import httpx
 from pydantic import ValidationError
 
 from immich_memories.api.album_service import AlbumRef, AlbumService, FilmScope, UploadWaits
+from immich_memories.api.album_sharing import AlbumSharing
 from immich_memories.api.all_assets_service import AllAssetsService
 from immich_memories.api.asset_service import READ_RETRY_DELAYS, TRANSIENT_STATUS, AssetService
 from immich_memories.api.compatibility import (
@@ -155,7 +156,9 @@ class ImmichClient:
         api_key: str,
         timeout: float = 30.0,
         api_version: ApiVersionPolicy | str = "auto",
+        owner_id: str | None = None,
     ):
+        self.owner_id = owner_id
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.timeout = timeout
@@ -184,7 +187,8 @@ class ImmichClient:
         self._key_capabilities_lock = asyncio.Lock()
 
         # Wire composed services
-        self.search = SearchService(self._request)
+        self.search = SearchService(self._request, owner_id)
+        self.sharing = AlbumSharing(self._request)
         self.all_assets = AllAssetsService(self.search)
         self.assets = AssetService(self._request, self.base_url, lambda: self.client)
         self.people = PersonService(self._request)

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Immich Memories UI VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 14:53+0000\n"
+"POT-Creation-Date: 2026-12-10 20:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -34,6 +34,10 @@ msgstr ""
 msgid "A monthly review already finished this month."
 msgstr "В этом месяце уже создан ежемесячный обзор."
 
+#: web/lib/recaps/HealthStep.svelte:57
+msgid "A mood with no tracks of your own falls back to the bundled library."
+msgstr "Настроение без ваших треков использует встроенную библиотеку."
+
 #: web/lib/settingLabels.ts:22
 msgid "ACE-Step music"
 msgstr "Музыка ACE-Step"
@@ -46,8 +50,8 @@ msgstr "Ключ API"
 msgid "API URL"
 msgstr "API URL"
 
-#: web/lib/settingLabels.ts:49 web/lib/settingLabels.ts:104 web/lib/settingLabels.ts:126
-#: web/lib/settingLabels.ts:131
+#: web/lib/recaps/OwnKeyForm.svelte:64 web/lib/settingLabels.ts:49 web/lib/settingLabels.ts:104
+#: web/lib/settingLabels.ts:126 web/lib/settingLabels.ts:131
 msgid "API key"
 msgstr "Ключ API"
 
@@ -92,13 +96,25 @@ msgstr "Принимать пересланные и скачанные меди
 msgid "Account owner"
 msgstr "Владелец аккаунта"
 
-#: web/lib/people/AccountLinks.svelte:46 web/lib/settingLabels.ts:52 web/lib/settingLabels.ts:186
+#: web/lib/people/AccountLinks.svelte:46 web/lib/settingLabels.ts:52 web/lib/settingLabels.ts:187
 msgid "Accounts"
 msgstr "Аккаунты"
 
 #: web/lib/people/RelationshipRows.svelte:92
 msgid "Add"
 msgstr "Добавить"
+
+#: web/lib/recaps/PeopleStep.svelte:51
+msgid "Add a partner who shares their library"
+msgstr "Добавить партнёра, который делится своей библиотекой"
+
+#: web/lib/recaps/PeopleStep.svelte:49 web/lib/recaps/PeopleStep.svelte:54
+msgid "Add a person"
+msgstr "Добавить человека"
+
+#: web/lib/recaps/PeopleStep.svelte:50
+msgid "Add a person with their own Immich key"
+msgstr "Добавить человека с его собственным ключом Immich"
 
 #: web/lib/people/RelationshipRows.svelte:85
 msgid "Add a relationship"
@@ -107,6 +123,14 @@ msgstr "Добавить связь"
 #: web/lib/RenderPanel.svelte:252
 msgid "Add date overlay"
 msgstr "Показывать дату"
+
+#: web/lib/recaps/PartnerForm.svelte:62
+msgid "Add partner"
+msgstr "Добавить партнёра"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Add recap cards"
+msgstr "Добавить итоговые карточки"
 
 #: web/routes/settings/people/+page.svelte:184
 msgid "Add someone not in Immich"
@@ -155,11 +179,13 @@ msgstr "Дополнительно: ввести выражение"
 msgid "After a period"
 msgstr "После периода"
 
-#: web/lib/labels.ts:11 web/routes/create/+page.svelte:381 web/routes/create/+page.svelte:382
+#: web/lib/labels.ts:11 web/lib/recaps/HistoryStep.svelte:40 web/routes/create/+page.svelte:381
+#: web/routes/create/+page.svelte:382
 msgid "Album"
 msgstr "Альбом"
 
-#: web/lib/RenderPanel.svelte:297 web/lib/UploadFilm.svelte:46 web/lib/settingLabels.ts:146
+#: web/lib/RenderPanel.svelte:297 web/lib/UploadFilm.svelte:46 web/lib/recaps/JobEditor.svelte:71
+#: web/lib/settingLabels.ts:146
 msgid "Album name"
 msgstr "Название альбома"
 
@@ -180,7 +206,7 @@ msgstr "Все эти люди"
 msgid "All pictures"
 msgstr "Все изображения"
 
-#: web/lib/settingLabels.ts:215
+#: web/lib/settingLabels.ts:216
 msgid "Allow model downloads"
 msgstr "Разрешить загрузку моделей"
 
@@ -229,13 +255,17 @@ msgstr ""
 "Сначала годовщины, затем остальное. Запланированный запуск предлагает день только в его "
 "годовщину; здесь можно выбрать любой день из каталога."
 
-#: web/lib/settingLabels.ts:218
+#: web/lib/settingLabels.ts:219
 msgid "Annotation database"
 msgstr "База аннотаций"
 
 #: web/routes/create/+page.svelte:368
 msgid "Another day (MM-DD)"
 msgstr "Другой день (MM-DD)"
+
+#: web/routes/recaps/+page.svelte:56
+msgid "Another run or the nightly automation is running. Try again when it has finished."
+msgstr "Выполняется другой запуск или ночная автоматизация. Повторите попытку, когда она закончится."
 
 #: web/lib/people/GroupsSection.svelte:74
 msgid "Any of them"
@@ -268,7 +298,7 @@ msgstr ""
 "Запрашивает у GitHub публичный список релизов. Пока вы не нажмёте, ничего не отправляется, и "
 "ничего об этой установке в запрос не попадает."
 
-#: web/lib/settingLabels.ts:199
+#: web/lib/settingLabels.ts:200
 msgid "Attach a thumbnail"
 msgstr "Прикреплять миниатюру"
 
@@ -288,7 +318,7 @@ msgstr "Автоматический"
 msgid "Automatic (as configured)"
 msgstr "Автоматически (как настроено)"
 
-#: web/routes/+layout.svelte:60
+#: web/routes/+layout.svelte:61
 msgid "Automatic (browser)"
 msgstr "Автоматически (браузер)"
 
@@ -372,6 +402,10 @@ msgstr "Кэш"
 msgid "Caches"
 msgstr "Кэши"
 
+#: web/lib/recaps/HealthStep.svelte:9
+msgid "Calm"
+msgstr "Спокойное"
+
 #: web/lib/JobPanel.svelte:140 web/routes/runs/[run_id]/pool/+page.svelte:211
 msgid "Cancel"
 msgstr "Отмена"
@@ -384,11 +418,11 @@ msgstr "Отменён"
 msgid "Candidate key"
 msgstr "Ключ кандидата"
 
-#: web/lib/settingLabels.ts:207
+#: web/lib/settingLabels.ts:208
 msgid "Caption API key"
 msgstr "Ключ API для подписей"
 
-#: web/lib/settingLabels.ts:205
+#: web/lib/settingLabels.ts:206
 msgid "Caption base URL"
 msgstr "Базовый URL для подписей"
 
@@ -396,19 +430,19 @@ msgstr "Базовый URL для подписей"
 msgid "Caption clips with their place"
 msgstr "Показывать место на клипах"
 
-#: web/lib/settingLabels.ts:209
+#: web/lib/settingLabels.ts:210
 msgid "Caption concurrency"
 msgstr "Параллельность подписей"
 
-#: web/lib/settingLabels.ts:206
+#: web/lib/settingLabels.ts:207
 msgid "Caption model"
 msgstr "Модель подписей"
 
-#: web/lib/settingLabels.ts:204
+#: web/lib/settingLabels.ts:205
 msgid "Caption provider"
 msgstr "Провайдер подписей"
 
-#: web/lib/settingLabels.ts:208
+#: web/lib/settingLabels.ts:209
 msgid "Caption timeout (seconds)"
 msgstr "Тайм-аут подписей (секунды)"
 
@@ -497,6 +531,10 @@ msgstr "Проверка видеокадров для семейного про
 #: web/lib/SettingsChecks.svelte:41 web/lib/SettingsChecks.svelte:43
 msgid "Checks"
 msgstr "Проверки"
+
+#: web/lib/recaps/PartnerForm.svelte:53
+msgid "Choose a partner"
+msgstr "Выберите партнёра"
 
 #: web/routes/create/+page.svelte:383
 msgid "Choose an album"
@@ -607,7 +645,7 @@ msgstr "Коэффициент постоянной скорости (CRF)"
 msgid "Contact sheet"
 msgstr "Контактный лист"
 
-#: web/lib/settingLabels.ts:178 web/lib/settingLabels.ts:200
+#: web/lib/settingLabels.ts:178 web/lib/settingLabels.ts:201
 msgid "Cooldown (hours)"
 msgstr "Пауза (часы)"
 
@@ -668,7 +706,7 @@ msgstr "Смонтировать"
 msgid "Cut contact sheet"
 msgstr "Контактный лист монтажа"
 
-#: web/lib/settingLabels.ts:123
+#: web/lib/recaps/JobEditor.svelte:61 web/lib/settingLabels.ts:123
 msgid "Cut to the beat"
 msgstr "Монтаж под ритм"
 
@@ -688,6 +726,10 @@ msgstr "URL базы данных"
 msgid "Database file"
 msgstr "Файл базы данных"
 
+#: web/lib/recaps/HistoryStep.svelte:40
+msgid "Date"
+msgstr "Дата"
+
 #: web/routes/create/+page.svelte:348
 msgid "Day"
 msgstr "День"
@@ -704,7 +746,7 @@ msgstr "Решено во время монтажа"
 msgid "Decode on the GPU"
 msgstr "Декодировать на GPU"
 
-#: web/lib/SettingsEditor.svelte:42
+#: web/lib/SettingsEditor.svelte:42 web/lib/recaps/JobEditor.svelte:66
 msgid "Default"
 msgstr "По умолчанию"
 
@@ -712,7 +754,7 @@ msgstr "По умолчанию"
 msgid "Delivered to Immich. The local file was removed to save disk space."
 msgstr "Передано в Immich. Локальный файл удалён, чтобы освободить место на диске."
 
-#: web/lib/settingLabels.ts:43 web/routes/+layout.svelte:64 web/routes/+layout.svelte:65
+#: web/lib/settingLabels.ts:43 web/routes/+layout.svelte:65 web/routes/+layout.svelte:66
 msgid "Demo mode"
 msgstr "Деморежим"
 
@@ -732,11 +774,11 @@ msgstr "Описание изображений"
 msgid "Descriptions not requested"
 msgstr "Описания не запрошены"
 
-#: web/lib/settingLabels.ts:191
+#: web/lib/settingLabels.ts:192
 msgid "Detect a person's month"
 msgstr "Находить месяц человека"
 
-#: web/lib/settingLabels.ts:190
+#: web/lib/settingLabels.ts:191
 msgid "Detect albums"
 msgstr "Находить альбомы"
 
@@ -744,11 +786,11 @@ msgstr "Находить альбомы"
 msgid "Detect bursts of activity"
 msgstr "Находить всплески активности"
 
-#: web/lib/settingLabels.ts:187
+#: web/lib/settingLabels.ts:188
 msgid "Detect groups"
 msgstr "Находить группы"
 
-#: web/lib/settingLabels.ts:189
+#: web/lib/settingLabels.ts:190
 msgid "Detect holidays"
 msgstr "Находить праздники"
 
@@ -760,7 +802,7 @@ msgstr "Находить месяцы"
 msgid "Detect person spotlights"
 msgstr "Находить моменты в центре внимания человека"
 
-#: web/lib/settingLabels.ts:188
+#: web/lib/settingLabels.ts:189
 msgid "Detect seasons"
 msgstr "Находить сезоны"
 
@@ -776,11 +818,11 @@ msgstr "Находить годы"
 msgid "Detecting trips from GPS data..."
 msgstr "Определение поездок по данным GPS…"
 
-#: web/lib/settingLabels.ts:211
+#: web/lib/settingLabels.ts:212
 msgid "Detector Python"
 msgstr "Python для детектора"
 
-#: web/lib/settingLabels.ts:212
+#: web/lib/settingLabels.ts:213
 msgid "Detector cache folder"
 msgstr "Папка кэша детектора"
 
@@ -957,15 +999,15 @@ msgstr "Заголовок электронной почты"
 #: web/lib/settingLabels.ts:68 web/lib/settingLabels.ts:93 web/lib/settingLabels.ts:97
 #: web/lib/settingLabels.ts:124 web/lib/settingLabels.ts:128 web/lib/settingLabels.ts:137
 #: web/lib/settingLabels.ts:145 web/lib/settingLabels.ts:148 web/lib/settingLabels.ts:159
-#: web/lib/settingLabels.ts:176 web/lib/settingLabels.ts:195
+#: web/lib/settingLabels.ts:176 web/lib/settingLabels.ts:196
 msgid "Enabled"
 msgstr "Включено"
 
-#: web/lib/settingLabels.ts:201
+#: web/lib/settingLabels.ts:202
 msgid "Encoder"
 msgstr "Кодировщик"
 
-#: web/lib/settingLabels.ts:202
+#: web/lib/settingLabels.ts:203
 msgid "Encoder URL"
 msgstr "URL кодировщика"
 
@@ -999,6 +1041,10 @@ msgstr "Закончить здесь"
 #: web/routes/create/+page.svelte:358
 msgid "Ends"
 msgstr "Заканчивается"
+
+#: web/lib/recaps/HealthStep.svelte:9
+msgid "Energetic"
+msgstr "Энергичное"
 
 #: web/routes/settings/+page.svelte:122
 #, python-brace-format
@@ -1035,6 +1081,10 @@ msgstr ""
 msgid "Every trip of the year"
 msgstr "Все поездки за год"
 
+#: web/lib/recaps/HistoryStep.svelte:27
+msgid "Everyone"
+msgstr "Все"
+
 #: web/lib/settingLabels.ts:63
 msgid "Excluded file name patterns"
 msgstr "Исключённые шаблоны имён файлов"
@@ -1047,7 +1097,7 @@ msgstr "Экспериментально"
 msgid "Expression"
 msgstr "Выражение"
 
-#: web/lib/settingLabels.ts:193
+#: web/lib/settingLabels.ts:194
 msgid "Extra holidays"
 msgstr "Дополнительные праздники"
 
@@ -1070,11 +1120,11 @@ msgstr ""
 "изображения, а другая — почти ни одного. По отдельности эти числа не отражают реальную "
 "картину. Объедините записи в Immich или оставьте раздельно."
 
-#: web/lib/settingLabels.ts:221
+#: web/lib/settingLabels.ts:222
 msgid "Facts base URL"
 msgstr "Базовый URL для фактов"
 
-#: web/lib/settingLabels.ts:223
+#: web/lib/settingLabels.ts:224
 msgid "Facts concurrency"
 msgstr "Параллельность фактов"
 
@@ -1086,7 +1136,7 @@ msgstr "Цвет затемнения"
 msgid "Failed"
 msgstr "Ошибка"
 
-#: web/lib/settingLabels.ts:82 web/lib/settingLabels.ts:225
+#: web/lib/settingLabels.ts:82 web/lib/settingLabels.ts:226
 msgid "Fall back to this machine"
 msgstr "Переключаться на этот компьютер"
 
@@ -1213,6 +1263,10 @@ msgstr "Групповое условие"
 msgid "HDR mode"
 msgstr "Режим HDR"
 
+#: web/lib/recaps/HealthStep.svelte:9
+msgid "Happy"
+msgstr "Весёлое"
+
 #: web/lib/RenderPanel.svelte:192
 msgid "Hard cut"
 msgstr "Прямая склейка"
@@ -1221,9 +1275,13 @@ msgstr "Прямая склейка"
 msgid "Hardware"
 msgstr "Оборудование"
 
-#: web/lib/settingLabels.ts:210
+#: web/lib/settingLabels.ts:211
 msgid "Head bundle"
 msgstr "Головной пакет"
+
+#: web/lib/recaps/recapsApi.ts:17
+msgid "Health"
+msgstr "Состояние"
 
 #: web/routes/runs/[run_id]/pool/+page.svelte:135
 #, python-brace-format
@@ -1241,6 +1299,10 @@ msgstr "Скрыть семейное древо"
 #: web/lib/RenderPanel.svelte:241
 msgid "High"
 msgstr "Высокое"
+
+#: web/lib/recaps/recapsApi.ts:21
+msgid "History"
+msgstr "История"
 
 #: web/lib/labels.ts:13 web/routes/create/+page.svelte:365
 msgid "Holiday"
@@ -1278,7 +1340,7 @@ msgstr "Как обновить"
 msgid "How to update this install"
 msgstr "Как обновить эту установку"
 
-#: web/lib/settingLabels.ts:10
+#: web/lib/recaps/HealthStep.svelte:18 web/lib/settingLabels.ts:10
 msgid "Immich"
 msgstr "Immich"
 
@@ -1303,6 +1365,15 @@ msgstr "Передача в Immich не завершена; локальный �
 msgid "Immich delivery: {value}"
 msgstr "Передача в Immich: {value}"
 
+#: web/lib/recaps/HealthStep.svelte:22
+msgid "Immich is not reachable."
+msgstr "Immich недоступен."
+
+#: web/lib/recaps/HealthStep.svelte:20
+#, python-brace-format
+msgid "Immich is reachable as {name}."
+msgstr "Immich доступен как {name}."
+
 #: web/routes/settings/people/+page.svelte:94
 msgid ""
 "Immich no longer has the face this person was linked to, and more than one person, or nobody,"
@@ -1312,6 +1383,10 @@ msgstr ""
 "В Immich больше нет лица, с которым был связан этот человек, а теперь это имя носят там "
 "несколько людей или никто. Дайте это имя ровно одному человеку в Immich: эта страница найдёт "
 "его, когда вы откроете её в следующий раз."
+
+#: web/lib/recaps/OwnKeyForm.svelte:63
+msgid "Immich server URL"
+msgstr "URL сервера Immich"
 
 #: web/routes/create/+page.svelte:315
 msgid "Immich unreachable"
@@ -1345,7 +1420,7 @@ msgstr "Включить описания отмеченных фотограф�
 msgid "Include photos"
 msgstr "Включить фотографии"
 
-#: web/lib/settingLabels.ts:194
+#: web/lib/settingLabels.ts:195
 msgid "Include shared albums"
 msgstr "Включать общие альбомы"
 
@@ -1353,7 +1428,7 @@ msgstr "Включать общие альбомы"
 msgid "Inference"
 msgstr "Инференс"
 
-#: web/routes/+layout.svelte:58
+#: web/routes/+layout.svelte:59
 msgid "Interface language"
 msgstr "Язык интерфейса"
 
@@ -1407,7 +1482,8 @@ msgstr "Оставлено, потому что"
 msgid "Label"
 msgstr "Метка"
 
-#: web/lib/RenderPanel.svelte:223
+#: web/lib/RenderPanel.svelte:223 web/lib/recaps/HistoryStep.svelte:21
+#: web/lib/recaps/JobEditor.svelte:19
 msgid "Landscape"
 msgstr "Горизонтально"
 
@@ -1424,11 +1500,11 @@ msgstr "Размер языковой модели"
 msgid "Last measured progress: {amount} ago."
 msgstr "Последний измеренный прогресс: {amount} назад."
 
-#: web/lib/settingLabels.ts:219
+#: web/lib/settingLabels.ts:220
 msgid "Laya checkpoint"
 msgstr "Чекпойнт Laya"
 
-#: web/lib/settingLabels.ts:220
+#: web/lib/settingLabels.ts:221
 msgid "Laya checkpoint URL"
 msgstr "URL чекпойнта Laya"
 
@@ -1502,7 +1578,7 @@ msgstr "Похоже, связан с"
 msgid "Low"
 msgstr "Низкое"
 
-#: web/routes/+layout.svelte:82 web/routes/+layout.svelte:94
+#: web/routes/+layout.svelte:83 web/routes/+layout.svelte:95
 msgid "Main navigation"
 msgstr "Основная навигация"
 
@@ -1517,6 +1593,10 @@ msgstr "Создать альбом"
 #: web/lib/AskPanel.svelte:147
 msgid "Make the film"
 msgstr "Создать фильм"
+
+#: web/lib/recaps/JobEditor.svelte:51
+msgid "Make this recap automatically"
+msgstr "Создавать этот итог автоматически"
 
 #: web/lib/AskPanel.svelte:171
 msgid "Making the film prepares them first."
@@ -1540,11 +1620,11 @@ msgstr "Тайлы карты"
 msgid "Marked Never use. Tick it to include it in this revision."
 msgstr "Отмечено «Никогда не использовать». Установите флажок, чтобы включить в эту версию."
 
-#: web/lib/settingLabels.ts:214
+#: web/lib/settingLabels.ts:215
 msgid "Marqo ONNX URL"
 msgstr "URL Marqo ONNX"
 
-#: web/lib/settingLabels.ts:213
+#: web/lib/settingLabels.ts:214
 msgid "Marqo ONNX model"
 msgstr "Модель Marqo ONNX"
 
@@ -1608,6 +1688,23 @@ msgstr "Минимум свободного места (ГБ)"
 msgid "Missed month"
 msgstr "Пропущенный месяц"
 
+#: web/lib/recaps/HealthStep.svelte:25 web/lib/recaps/HealthStep.svelte:41
+#: web/lib/recaps/OwnKeyForm.svelte:76
+#, python-brace-format
+msgid "Missing read permissions: {list}"
+msgstr "Не хватает прав на чтение: {list}"
+
+#: web/lib/recaps/HealthStep.svelte:31
+#, python-brace-format
+msgid "Missing sharing permissions (needed only for partner recaps): {list}"
+msgstr "Не хватает прав на общий доступ (нужны только для итогов партнёров): {list}"
+
+#: web/lib/recaps/HealthStep.svelte:28 web/lib/recaps/HealthStep.svelte:42
+#: web/lib/recaps/OwnKeyForm.svelte:77
+#, python-brace-format
+msgid "Missing upload permissions: {list}"
+msgstr "Не хватает прав на загрузку: {list}"
+
 #: web/lib/stages.ts:55
 msgid "Mixing audio..."
 msgstr "Сведение звука…"
@@ -1661,11 +1758,19 @@ msgstr "Месяц"
 msgid "Month divider {index} of {count}"
 msgstr "Разделитель месяца {index} из {count}"
 
+#: web/lib/recaps/recapsApi.ts:78
+msgid "Monthly"
+msgstr "Ежемесячно"
+
 #: web/lib/labels.ts:9
 msgid "Monthly Highlights"
 msgstr "Главное за месяц"
 
-#: web/lib/settingLabels.ts:192
+#: web/routes/recaps/+page.svelte:71
+msgid "Monthly and yearly films, made on a schedule for you and the people you share with."
+msgstr "Фильмы за месяц и за год, которые создаются по расписанию для вас и тех, с кем вы делитесь."
+
+#: web/lib/settingLabels.ts:193
 msgid "Months to backfill"
 msgstr "Месяцев для обработки назад"
 
@@ -1678,6 +1783,7 @@ msgid "Multi-Person"
 msgstr "Несколько человек"
 
 #: web/lib/PhaseTimeline.svelte:9 web/lib/RenderPanel.svelte:263
+#: web/lib/recaps/HealthStep.svelte:50
 msgid "Music"
 msgstr "Музыка"
 
@@ -1717,7 +1823,7 @@ msgstr "Отключение исходного звука…"
 msgid "Muxing final output..."
 msgstr "Сборка итогового файла…"
 
-#: web/routes/create/+page.svelte:378
+#: web/lib/recaps/OwnKeyForm.svelte:62 web/routes/create/+page.svelte:378
 msgid "Name"
 msgstr "Название"
 
@@ -1740,6 +1846,11 @@ msgstr "Никогда не использовать"
 #: web/routes/create/+page.svelte:306 web/routes/create/+page.svelte:310
 msgid "New memory"
 msgstr "Новое воспоминание"
+
+#: web/lib/recaps/JobEditor.svelte:78
+#, python-brace-format
+msgid "Next film: {date} for {period}"
+msgstr "Следующий фильм: {date} за {period}"
 
 #: web/lib/JobPanel.svelte:87
 msgid "Next: select pictures and save the cut. More checks may be needed during selection."
@@ -1787,6 +1898,10 @@ msgstr "Этот монтаж создан только по правилам о
 msgid "No music"
 msgstr "Без музыки"
 
+#: web/lib/recaps/HealthStep.svelte:51
+msgid "No music folder was found."
+msgstr "Папка с музыкой не найдена."
+
 #: web/routes/create/+page.svelte:462
 msgid "No name matches."
 msgstr "Нет совпадений по имени."
@@ -1811,6 +1926,10 @@ msgstr "Нет изображений, соответствующих этому
 #: web/lib/ShotInspector.svelte:104
 msgid "No reason recorded for this picture."
 msgstr "Причина выбора этого изображения не записана."
+
+#: web/lib/recaps/HistoryStep.svelte:33
+msgid "No recaps made yet."
+msgstr "Итогов пока нет."
 
 #: web/lib/AskPanel.svelte:211
 msgid "No rule the preview can check would drop a picture."
@@ -1847,6 +1966,10 @@ msgstr "Нет, это не так"
 msgid "Nobody in this library"
 msgstr "В этой библиотеке никого нет"
 
+#: web/lib/recaps/PartnerForm.svelte:49
+msgid "Nobody shares their library with you yet."
+msgstr "Пока никто не делится с вами своей библиотекой."
+
 #: web/routes/settings/people/+page.svelte:190
 msgid ""
 "Nobody yet. This list is filled the first time a library is prepared, or when you rescan it. "
@@ -1865,6 +1988,10 @@ msgstr "Нет"
 msgid "North"
 msgstr "Север"
 
+#: web/lib/recaps/HealthStep.svelte:9
+msgid "Nostalgic"
+msgstr "Ностальгическое"
+
 #: web/lib/AskPanel.svelte:214
 msgid "Not applied to a film you asked for"
 msgstr "Не применяется к фильму, который вы попросили"
@@ -1872,6 +1999,10 @@ msgstr "Не применяется к фильму, который вы поп�
 #: web/lib/AskPanel.svelte:33
 msgid "Not possible"
 msgstr "Невозможно"
+
+#: web/lib/recaps/HealthStep.svelte:39 web/lib/recaps/OwnKeyForm.svelte:74
+msgid "Not reachable."
+msgstr "Недоступен."
 
 #: web/lib/people/RelationshipRows.svelte:58
 msgid "Not related to"
@@ -1885,11 +2016,15 @@ msgstr "Это другой человек"
 msgid "Notes"
 msgstr "Заметки"
 
+#: web/routes/recaps/+page.svelte:57
+msgid "Nothing is due for this schedule."
+msgstr "По этому расписанию ничего не требуется."
+
 #: web/lib/people/RelationshipRows.svelte:80
 msgid "Nothing recorded yet."
 msgstr "Пока ничего не записано."
 
-#: web/lib/settingLabels.ts:196
+#: web/lib/settingLabels.ts:197
 msgid "Notification URLs"
 msgstr "URL уведомлений"
 
@@ -1897,11 +2032,11 @@ msgstr "URL уведомлений"
 msgid "Notifications"
 msgstr "Уведомления"
 
-#: web/lib/settingLabels.ts:198
+#: web/lib/settingLabels.ts:199
 msgid "Notify on failure"
 msgstr "Уведомлять о сбое"
 
-#: web/lib/settingLabels.ts:197
+#: web/lib/settingLabels.ts:198
 msgid "Notify on success"
 msgstr "Уведомлять об успехе"
 
@@ -1909,9 +2044,17 @@ msgstr "Уведомлять об успехе"
 msgid "OK"
 msgstr "OK"
 
+#: web/lib/recaps/JobEditor.svelte:68
+msgid "Off"
+msgstr "Выкл."
+
 #: web/lib/settingLabels.ts:135
 msgid "Offload to the CPU"
 msgstr "Выгружать на CPU"
+
+#: web/lib/recaps/JobEditor.svelte:67
+msgid "On"
+msgstr "Вкл."
 
 #: web/lib/labels.ts:10
 msgid "On This Day"
@@ -1937,7 +2080,7 @@ msgstr "Только дни рождения, столько лет назад (
 msgid "Only with (optional)"
 msgstr "Только с (необязательно)"
 
-#: web/routes/runs/[run_id]/+page.svelte:342
+#: web/lib/recaps/HistoryStep.svelte:53 web/routes/runs/[run_id]/+page.svelte:342
 msgid "Open"
 msgstr "Открыть"
 
@@ -1949,7 +2092,7 @@ msgstr "Открыть в Immich"
 msgid "Open run"
 msgstr "Открыть запуск"
 
-#: web/lib/MakeAlbum.svelte:48
+#: web/lib/MakeAlbum.svelte:48 web/lib/recaps/RunStep.svelte:55
 msgid "Open the album in Immich"
 msgstr "Открыть альбом в Immich"
 
@@ -1970,9 +2113,13 @@ msgstr "Плавное появление и исчезновение"
 msgid "Order and timecodes from the saved cut."
 msgstr "Порядок и таймкоды сохранённого монтажа."
 
-#: web/lib/RenderPanel.svelte:221
+#: web/lib/RenderPanel.svelte:221 web/lib/recaps/HistoryStep.svelte:39
 msgid "Orientation"
 msgstr "Ориентация"
+
+#: web/lib/recaps/JobEditor.svelte:53
+msgid "Orientations"
+msgstr "Ориентации"
 
 #: web/lib/ShotInspector.svelte:135 web/lib/ShotInspector.svelte:147
 msgid "Other picture of this moment"
@@ -2003,6 +2150,14 @@ msgstr "Параметры для исключения"
 msgid "Parameters without thinking"
 msgstr "Параметры без рассуждения"
 
+#: web/lib/recaps/PartnerForm.svelte:51
+msgid "Partner"
+msgstr "Партнёр"
+
+#: web/lib/recaps/PeopleStep.svelte:14 web/lib/recaps/PeopleStep.svelte:59
+msgid "Partner sharing"
+msgstr "Общий доступ партнёра"
+
 #: web/lib/ShotInspector.svelte:118
 #, python-brace-format
 msgid "Passed {stages}"
@@ -2016,7 +2171,7 @@ msgstr "Пароль"
 msgid "Pending"
 msgstr "Ожидание"
 
-#: web/routes/+layout.svelte:37 web/routes/create/+page.svelte:450
+#: web/lib/recaps/recapsApi.ts:18 web/routes/+layout.svelte:38 web/routes/create/+page.svelte:450
 #: web/routes/settings/+page.svelte:108 web/routes/settings/people/+page.svelte:130
 #: web/routes/settings/people/+page.svelte:136
 msgid "People"
@@ -2026,9 +2181,21 @@ msgstr "Люди"
 msgid "People condition"
 msgstr "Фильтр по людям"
 
+#: web/lib/recaps/HistoryStep.svelte:39
+msgid "Period"
+msgstr "Период"
+
 #: web/routes/create/+page.svelte:363
 msgid "Period (6m, 1y, 2w)"
 msgstr "Период (6m, 1y, 2w)"
+
+#: web/lib/recaps/RunStep.svelte:42
+msgid "Period (optional)"
+msgstr "Период (необязательно)"
+
+#: web/lib/recaps/HistoryStep.svelte:25 web/lib/recaps/HistoryStep.svelte:39
+msgid "Person"
+msgstr "Человек"
 
 #: web/lib/labels.ts:7
 msgid "Person Spotlight"
@@ -2115,7 +2282,8 @@ msgstr "Доступные медиафайлы"
 msgid "Port"
 msgstr "Порт"
 
-#: web/lib/RenderPanel.svelte:224
+#: web/lib/RenderPanel.svelte:224 web/lib/recaps/HistoryStep.svelte:21
+#: web/lib/recaps/JobEditor.svelte:20
 msgid "Portrait"
 msgstr "Вертикально"
 
@@ -2196,7 +2364,7 @@ msgstr "Режим приватности: размывает каждое из�
 msgid "Processed"
 msgstr "Обработано"
 
-#: web/lib/settingLabels.ts:224
+#: web/lib/settingLabels.ts:225
 msgid "Producers"
 msgstr "Продюсеры"
 
@@ -2204,7 +2372,7 @@ msgstr "Продюсеры"
 msgid "Progress"
 msgstr "Прогресс"
 
-#: web/lib/settingLabels.ts:98 web/lib/settingLabels.ts:160 web/lib/settingLabels.ts:203
+#: web/lib/settingLabels.ts:98 web/lib/settingLabels.ts:160 web/lib/settingLabels.ts:204
 msgid "Provider"
 msgstr "Провайдер"
 
@@ -2223,6 +2391,15 @@ msgstr "Качество"
 #: web/lib/RenderPanel.svelte:198
 msgid "Random"
 msgstr "Случайный"
+
+#: web/lib/recaps/OwnKeyForm.svelte:72
+#, python-brace-format
+msgid "Reachable as {name}."
+msgstr "Доступен как {name}."
+
+#: web/lib/recaps/HealthStep.svelte:37
+msgid "Reachable."
+msgstr "Доступен."
 
 #: web/lib/settingLabels.ts:116
 msgid "Reader concurrency"
@@ -2269,6 +2446,27 @@ msgstr "Анализ содержимого каждого видео"
 msgid "Reading your sentence"
 msgstr "Чтение вашей фразы"
 
+#: web/lib/recaps/HistoryStep.svelte:39
+msgid "Recap"
+msgstr "Итог"
+
+#: web/lib/settingLabels.ts:186
+msgid "Recap jobs"
+msgstr "Задания обзоров"
+
+#: web/routes/recaps/+page.svelte:74
+msgid "Recap steps"
+msgstr "Шаги итогов"
+
+#: web/routes/+layout.svelte:36 web/routes/recaps/+page.svelte:66 web/routes/recaps/+page.svelte:70
+msgid "Recaps"
+msgstr "Итоги"
+
+#: web/lib/recaps/recapsApi.ts:105
+#, python-brace-format
+msgid "Recaps {period}"
+msgstr "Итоги {period}"
+
 #: web/lib/ShotInspector.svelte:178
 msgid "Recorded alternative"
 msgstr "Записанная альтернатива"
@@ -2301,7 +2499,16 @@ msgstr "Заметки о выпуске"
 msgid "Reload from Disk"
 msgstr "Перечитать с диска"
 
-#: web/lib/people/GroupsSection.svelte:57
+#: web/lib/recaps/HistoryStep.svelte:57 web/lib/recaps/RunStep.svelte:45
+msgid "Remake"
+msgstr "Переделать"
+
+#: web/lib/recaps/HistoryStep.svelte:57
+#, python-brace-format
+msgid "Remake {period}"
+msgstr "Переделать {period}"
+
+#: web/lib/people/GroupsSection.svelte:57 web/lib/recaps/PeopleStep.svelte:42
 msgid "Remove"
 msgstr "Удалить"
 
@@ -2312,6 +2519,11 @@ msgstr "Убрать из монтажа"
 #: web/lib/people/RelationshipRows.svelte:49
 msgid "Remove this relationship"
 msgstr "Удалить эту связь"
+
+#: web/lib/recaps/PeopleStep.svelte:42
+#, python-brace-format
+msgid "Remove {name}"
+msgstr "Удалить {name}"
 
 #: web/routes/runs/[run_id]/+page.svelte:278
 msgid "Removed"
@@ -2383,6 +2595,10 @@ msgstr "Роль (подсказки или свой текст)"
 msgid "Ruled out: {statement}"
 msgstr "Исключено: {statement}"
 
+#: web/lib/recaps/RunStep.svelte:47
+msgid "Run"
+msgstr "Запустить"
+
 #: web/routes/runs/[run_id]/+page.svelte:357
 msgid "Run details"
 msgstr "Подробности запуска"
@@ -2390,6 +2606,10 @@ msgstr "Подробности запуска"
 #: web/routes/runs/[run_id]/+page.ts:12
 msgid "Run not found. It may have been removed."
 msgstr "Запуск не найден. Возможно, он был удалён."
+
+#: web/lib/recaps/recapsApi.ts:20
+msgid "Run now"
+msgstr "Запустить сейчас"
 
 #: web/lib/SettingsChecks.svelte:44
 msgid "Run the checks again"
@@ -2420,7 +2640,7 @@ msgstr "Проверка для семейного просмотра"
 msgid "Running the preflight checks..."
 msgstr "Выполняются предварительные проверки..."
 
-#: web/routes/+layout.svelte:36 web/routes/runs/+page.svelte:76 web/routes/runs/+page.svelte:80
+#: web/routes/+layout.svelte:37 web/routes/runs/+page.svelte:76 web/routes/runs/+page.svelte:80
 #: web/routes/runs/+page.svelte:93 web/routes/runs/[run_id]/+page.svelte:151
 msgid "Runs"
 msgstr "Запуски"
@@ -2438,7 +2658,8 @@ msgstr "Выборка кадров Live Photo"
 msgid "Sampling video frames"
 msgstr "Выборка видеокадров"
 
-#: web/lib/SettingsEditor.svelte:122
+#: web/lib/SettingsEditor.svelte:122 web/lib/recaps/JobEditor.svelte:84
+#: web/lib/recaps/OwnKeyForm.svelte:67
 msgid "Save"
 msgstr "Сохранить"
 
@@ -2498,6 +2719,10 @@ msgstr "Сохранено в базе данных"
 msgid "Saved to: {output_path}"
 msgstr "Сохранено в: {output_path}"
 
+#: web/lib/recaps/JobEditor.svelte:85
+msgid "Saved."
+msgstr "Сохранено."
+
 #: web/lib/settingLabels.ts:54
 msgid "Scale mode"
 msgstr "Режим масштабирования"
@@ -2509,6 +2734,10 @@ msgstr "Режим масштабирования"
 #: web/lib/labels.ts:39
 msgid "Scheduled"
 msgstr "По расписанию"
+
+#: web/lib/recaps/recapsApi.ts:19
+msgid "Schedules"
+msgstr "Расписания"
 
 #: web/lib/settingLabels.ts:91
 msgid "Schema"
@@ -2573,7 +2802,11 @@ msgstr "Задано через {name} (окружение)"
 msgid "Set in config.yaml as {key}"
 msgstr "Задано в config.yaml как {key}"
 
-#: web/routes/+layout.svelte:38 web/routes/settings/+page.svelte:79
+#: web/lib/recaps/RunStep.svelte:37
+msgid "Set up a schedule first."
+msgstr "Сначала создайте расписание."
+
+#: web/routes/+layout.svelte:39 web/routes/settings/+page.svelte:79
 #: web/routes/settings/+page.svelte:83 web/routes/settings/people/+page.svelte:135
 msgid "Settings"
 msgstr "Настройки"
@@ -2611,7 +2844,7 @@ msgstr "Входить автоматически"
 msgid "Sign in through the proxy in front of this server."
 msgstr "Войдите через прокси перед этим сервером."
 
-#: web/routes/+layout.svelte:73
+#: web/routes/+layout.svelte:74
 msgid "Sign out"
 msgstr "Выйти"
 
@@ -2651,6 +2884,10 @@ msgstr "Некоторые из его изображений"
 msgid "Some pictures were edited without descriptions."
 msgstr "Некоторые изображения включены в монтаж без описаний."
 
+#: web/routes/recaps/+page.svelte:86
+msgid "Some recap information could not be loaded."
+msgstr "Часть сведений об итогах не удалось загрузить."
+
 #: web/routes/create/+page.svelte:375 web/routes/create/+page.svelte:376
 msgid "Sort albums by"
 msgstr "Сортировка альбомов"
@@ -2677,10 +2914,6 @@ msgstr "Особый день"
 msgid "Special days per year"
 msgstr "Особых дней в году"
 
-#: web/lib/settingLabels.ts:186
-msgid "Recap jobs"
-msgstr "Задания обзоров"
-
 #: web/lib/settingLabels.ts:13
 msgid "Speech"
 msgstr "Речь"
@@ -2701,7 +2934,7 @@ msgstr "Начать здесь"
 msgid "Starting"
 msgstr "Запуск"
 
-#: web/routes/runs/+page.svelte:84
+#: web/lib/recaps/HistoryStep.svelte:40 web/routes/runs/+page.svelte:84
 msgid "Status"
 msgstr "Состояние"
 
@@ -2731,7 +2964,7 @@ msgstr "Истории"
 msgid "Streaming video assembly..."
 msgstr "Потоковая сборка видео…"
 
-#: web/lib/settingLabels.ts:217
+#: web/lib/settingLabels.ts:218
 msgid "Strict sharing"
 msgstr "Строгий общий доступ"
 
@@ -2776,6 +3009,14 @@ msgstr "Заменено"
 msgid "Take out"
 msgstr "Убрать"
 
+#: web/lib/recaps/HealthStep.svelte:9
+msgid "Tender"
+msgstr "Нежное"
+
+#: web/lib/recaps/OwnKeyForm.svelte:66
+msgid "Test"
+msgstr "Проверить"
+
 #: web/routes/settings/+page.svelte:98
 msgid "Test Connection"
 msgstr "Проверить подключение"
@@ -2815,6 +3056,22 @@ msgstr "Метка в Immich уже актуальна."
 #: web/lib/RelabelFilm.svelte:33
 msgid "The Immich label was updated."
 msgstr "Метка в Immich обновлена."
+
+#: web/lib/recaps/OwnKeyForm.svelte:56
+msgid ""
+"The accounts are set in config.yaml, so they cannot be changed here. Set them in the TrueNAS "
+"app instead."
+msgstr ""
+"Аккаунты заданы в config.yaml, поэтому их нельзя изменить здесь. Задайте их в приложении "
+"TrueNAS."
+
+#: web/lib/recaps/OwnKeyForm.svelte:55
+msgid ""
+"The accounts are set in the environment of this app, so they cannot be changed here. Set them"
+" in the TrueNAS app instead."
+msgstr ""
+"Аккаунты заданы в окружении этого приложения, поэтому их нельзя изменить здесь. Задайте их в "
+"приложении TrueNAS."
 
 #: web/lib/MakeAlbum.svelte:27
 msgid "The album could not be made."
@@ -2866,6 +3123,16 @@ msgstr "Фильм"
 msgid "The film file is gone, so there is nothing to upload."
 msgstr "Файл фильма пропал, загружать нечего."
 
+#: web/lib/recaps/OwnKeyForm.svelte:45
+msgid ""
+"The film is made from their library and lands in their own Immich. Their key is kept on this "
+"server and is never shown again. Ask them to create it in their own Immich (Account settings,"
+" API keys) and paste it here themselves."
+msgstr ""
+"Фильм создаётся из их библиотеки и попадает в их собственный Immich. Их ключ хранится на этом"
+" сервере и больше не показывается. Попросите их создать его в своём Immich (Настройки "
+"аккаунта, API-ключи) и вставить сюда самостоятельно."
+
 #: web/lib/JobPanel.svelte:71
 msgid "The film is ready."
 msgstr "Фильм готов."
@@ -2874,9 +3141,17 @@ msgstr "Фильм готов."
 msgid "The film still needs its playback check before it is ready."
 msgstr "Перед готовностью фильма нужно ещё проверить его воспроизведение."
 
+#: web/lib/recaps/HistoryStep.svelte:31
+msgid "The history could not be loaded."
+msgstr "Не удалось загрузить историю."
+
 #: web/routes/create/+page.svelte:36
 msgid "The household. Private moments a caption names, like a bath, play too."
 msgstr "Домочадцы. Включаются и личные моменты из описания, например купание."
+
+#: web/lib/recaps/OwnKeyForm.svelte:48
+msgid "The key is stored encrypted in this app."
+msgstr "Ключ хранится в этом приложении в зашифрованном виде."
 
 #: web/lib/RelabelFilm.svelte:22
 msgid "The label could not be updated."
@@ -2972,15 +3247,29 @@ msgstr "Не удалось загрузить."
 msgid "The words changed since this preview: preview again before making the film."
 msgstr "Слова изменились после этого предпросмотра: запустите его снова, прежде чем делать фильм."
 
+#: web/lib/recaps/PeopleStep.svelte:14 web/lib/recaps/PeopleStep.svelte:56
+msgid "Their own Immich key"
+msgstr "Их собственный ключ Immich"
+
 #: web/lib/labels.ts:64
 msgid "These people appear in the last two people memories."
 msgstr "Эти люди встречаются в последних двух воспоминаниях о людях."
+
+#: web/lib/recaps/PartnerForm.svelte:43
+msgid ""
+"They need no key. They share their whole library with you in Immich (Account settings, "
+"Partner sharing) and you turn on \"Show in timeline\" for them. The film is made on your "
+"account from their photos only, and the album is shared with them as a viewer."
+msgstr ""
+"Ключ не нужен. Человек делится с вами всей своей библиотекой в Immich (Настройки аккаунта, "
+"Партнёрский доступ), а вы включаете для него «Показывать на временной шкале». Фильм создаётся"
+" в вашем аккаунте только из его фотографий, а альбом открывается ему для просмотра."
 
 #: web/lib/AskPanel.svelte:32
 msgid "Thin"
 msgstr "Мало подходящего материала"
 
-#: web/lib/settingLabels.ts:216
+#: web/lib/settingLabels.ts:217
 msgid "Thin model layer"
 msgstr "Тонкий слой модели"
 
@@ -2991,6 +3280,12 @@ msgstr "Рассуждение"
 #: web/lib/settingLabels.ts:107
 msgid "Thinking parameters"
 msgstr "Параметры рассуждения"
+
+#: web/lib/recaps/OwnKeyForm.svelte:53
+msgid "This app cannot store keys because no secret key is set. Set them in the TrueNAS app instead."
+msgstr ""
+"Это приложение не может хранить ключи, потому что секретный ключ не задан. Задайте их в "
+"приложении TrueNAS."
 
 #: web/lib/labels.ts:62
 msgid "This category already appears twice in the last six memories."
@@ -3027,7 +3322,7 @@ msgid "Time not known yet"
 msgstr "Время пока неизвестно"
 
 #: web/lib/settingLabels.ts:81 web/lib/settingLabels.ts:105 web/lib/settingLabels.ts:127
-#: web/lib/settingLabels.ts:136 web/lib/settingLabels.ts:222
+#: web/lib/settingLabels.ts:136 web/lib/settingLabels.ts:223
 msgid "Timeout (seconds)"
 msgstr "Тайм-аут (секунды)"
 
@@ -3106,6 +3401,11 @@ msgstr "Доверенные прокси"
 #: web/routes/runs/+page.svelte:128 web/routes/settings/people/+page.svelte:147
 msgid "Try again"
 msgstr "Повторить"
+
+#: web/lib/recaps/PartnerForm.svelte:59
+#, python-brace-format
+msgid "Turn on \"Show in timeline\" for {name} in Immich, or the film will come out empty."
+msgstr "Включите в Immich для {name} «Показывать на временной шкале», иначе фильм получится пустым."
 
 #: web/routes/runs/[run_id]/+page.svelte:323 web/routes/runs/[run_id]/pool/+page.svelte:176
 msgid "Undo"
@@ -3187,6 +3487,11 @@ msgstr "Использовать языковую модель"
 msgid "Use this picture instead"
 msgstr "Использовать это изображение"
 
+#: web/lib/recaps/JobEditor.svelte:73
+#, python-brace-format
+msgid "Use {period}, {year}, {month} and {month_name} in the name."
+msgstr "Используйте в названии {period}, {year}, {month} и {month_name}."
+
 #: web/lib/settingLabels.ts:173
 msgid "User header"
 msgstr "Заголовок пользователя"
@@ -3219,6 +3524,10 @@ msgstr "Срок хранения кэша видео (дни)"
 #: web/lib/settingLabels.ts:86
 msgid "Video cache size (GB)"
 msgstr "Размер кэша видео (ГБ)"
+
+#: web/lib/recaps/HealthStep.svelte:47
+msgid "Video encoder"
+msgstr "Видеокодер"
 
 #: web/routes/runs/[run_id]/+page.svelte:146
 msgid "Videos"
@@ -3349,11 +3658,11 @@ msgstr "Зима"
 msgid "With"
 msgstr "С"
 
-#: web/lib/settingLabels.ts:226
+#: web/lib/settingLabels.ts:227
 msgid "WordNet"
 msgstr "WordNet"
 
-#: web/lib/settingLabels.ts:227
+#: web/lib/settingLabels.ts:228
 msgid "WordNet URL"
 msgstr "URL WordNet"
 
@@ -3377,6 +3686,10 @@ msgstr "Разделитель года {index} из {count}"
 #: web/lib/labels.ts:5
 msgid "Year in Review"
 msgstr "Обзор года"
+
+#: web/lib/recaps/recapsApi.ts:78
+msgid "Yearly"
+msgstr "Ежегодно"
 
 #: web/routes/create/+page.svelte:354
 msgid "Years back (all when empty)"
@@ -3407,6 +3720,11 @@ msgstr "У вас последняя версия."
 msgid "Your first film needs these model files. Nothing downloads until you press the button."
 msgstr "Для первого фильма нужны эти файлы моделей. Загрузка начнётся только после нажатия кнопки."
 
+#: web/lib/recaps/PartnerForm.svelte:46
+#, python-brace-format
+msgid "Your key is missing sharing permissions: {list}"
+msgstr "У вашего ключа не хватает прав на общий доступ: {list}"
+
 #: web/lib/RenderPanel.svelte:301
 msgid ""
 "Your latest changes are in no revision yet. Rendering saves them as a new revision first, so "
@@ -3418,6 +3736,14 @@ msgstr ""
 #: web/lib/JobPanel.svelte:95
 msgid "Your login expired. Sign in again to see the job’s status."
 msgstr "Сеанс истёк. Войдите снова, чтобы увидеть состояние задачи."
+
+#: web/lib/recaps/HealthStep.svelte:51
+msgid "Your music folder was found."
+msgstr "Ваша папка с музыкой найдена."
+
+#: web/lib/recaps/PeopleStep.svelte:14
+msgid "Your own library"
+msgstr "Ваша собственная библиотека"
 
 #: web/lib/people/OwnerSection.svelte:27
 msgid "a guess: the longest span and the most pictures"
@@ -3443,6 +3769,10 @@ msgstr "тётя человека"
 #: web/lib/people/relationshipLabels.ts:27
 msgid "aunt or uncle of"
 msgstr "тётя или дядя человека"
+
+#: web/lib/recaps/HealthStep.svelte:49
+msgid "available"
+msgstr "доступно"
 
 #: web/lib/people/relationshipLabels.ts:23
 msgid "best friend of"
@@ -3508,6 +3838,10 @@ msgstr "бабушка или дедушка человека"
 msgid "it matches the Immich account name"
 msgstr "совпадает с именем аккаунта Immich"
 
+#: web/lib/recaps/PeopleStep.svelte:37
+msgid "key present"
+msgstr "ключ есть"
+
 #: web/lib/people/relationshipLabels.ts:8
 msgid "married to"
 msgstr "в браке с человеком"
@@ -3519,6 +3853,18 @@ msgstr "мать человека"
 #: web/lib/people/relationshipLabels.ts:28
 msgid "niece or nephew of"
 msgstr "племянник или племянница человека"
+
+#: web/lib/recaps/PeopleStep.svelte:37
+msgid "no key yet"
+msgstr "ключа ещё нет"
+
+#: web/lib/recaps/PeopleStep.svelte:38
+msgid "no schedule yet"
+msgstr "расписания ещё нет"
+
+#: web/lib/recaps/HealthStep.svelte:49
+msgid "not available"
+msgstr "недоступно"
 
 #: web/lib/people/OwnerSection.svelte:28 web/lib/people/OwnerSection.svelte:56
 msgid "not known yet"
@@ -3556,6 +3902,14 @@ msgstr "одна дата рождения"
 msgid "same name"
 msgstr "одинаковое имя"
 
+#: web/lib/recaps/PeopleStep.svelte:16
+msgid "set in the app environment"
+msgstr "задан в окружении приложения"
+
+#: web/lib/recaps/PeopleStep.svelte:16
+msgid "set in the config file"
+msgstr "задан в файле конфигурации"
+
 #: web/lib/people/relationshipLabels.ts:15
 msgid "sibling of"
 msgstr "брат или сестра человека"
@@ -3575,6 +3929,10 @@ msgstr "сын человека"
 #: web/routes/suggestions/+page.svelte:86
 msgid "starting"
 msgstr "запуск"
+
+#: web/lib/recaps/PeopleStep.svelte:16
+msgid "stored encrypted in the app"
+msgstr "хранится в приложении в зашифрованном виде"
 
 #: web/lib/people/relationshipLabels.ts:18
 msgid "twin of"
@@ -3749,6 +4107,11 @@ msgstr "{a} приходится близнецом человеку {b}"
 msgid "{a} is {b}'s uncle"
 msgstr "{a} приходится дядей человеку {b}"
 
+#: web/lib/recaps/HealthStep.svelte:48
+#, python-brace-format
+msgid "{backend} on {device}"
+msgstr "{backend} на {device}"
+
 #: web/routes/runs/[run_id]/+page.svelte:169
 #, python-brace-format
 msgid "{content} of pictures and video"
@@ -3813,6 +4176,16 @@ msgstr "{done} из {total} снимков"
 msgid "{first}; {second}"
 msgstr "{first}; {second}"
 
+#: web/lib/recaps/HealthStep.svelte:54
+#, python-brace-format
+msgid "{mood}: {own} of your own, {bundled} bundled"
+msgstr "{mood}: своих {own}, встроенных {bundled}"
+
+#: web/lib/recaps/PartnerForm.svelte:29 web/lib/recaps/recapsApi.ts:105
+#, python-brace-format
+msgid "{name}'s Recaps {period}"
+msgstr "Итоги {name} {period}"
+
 #: web/lib/people/FamilyTree.svelte:72
 #, python-brace-format
 msgid "{n} person with no family link is left out."
@@ -3844,6 +4217,14 @@ msgid_plural "{n} pictures in this period aren't prepared yet; preparing them fi
 msgstr[0] "{n} изображение за этот период ещё не подготовлено; подготовка займёт около {amount}"
 msgstr[1] "{n} изображения за этот период ещё не подготовлены; подготовка займёт около {amount}"
 msgstr[2] "{n} изображений за этот период ещё не подготовлены; подготовка займёт около {amount}"
+
+#: web/lib/recaps/JobEditor.svelte:80
+#, python-brace-format
+msgid "{n} recap already made"
+msgid_plural "{n} recaps already made"
+msgstr[0] "{n} итог уже создан"
+msgstr[1] "{n} итога уже создано"
+msgstr[2] "{n} итогов уже создано"
 
 #: web/lib/AskPanel.svelte:163
 #, python-brace-format

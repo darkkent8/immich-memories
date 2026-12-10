@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json as json_mod
 import logging
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -21,6 +22,7 @@ from immich_memories.memory_types.factory import list_memory_types
 
 if TYPE_CHECKING:
     from immich_memories.automation.system_scheduler import SchedulerInstallResult
+    from immich_memories.recap.schedule import RecapRender
 
 logger = logging.getLogger(__name__)
 
@@ -284,18 +286,40 @@ def run_cmd(
         ctx.exit(1)
 
 
+def _recap_progress(path: Path | None) -> Callable[[int, int, RecapRender], None] | None:
+    """Keep `Recap i/n: job period orientation` in the progress file, or None without one."""
+    if path is None:
+        return None
+    from immich_memories.cli.progress_file import write_progress
+
+    def report(index: int, total: int, render: RecapRender) -> None:
+        text = f"Recap {index}/{total}: {render.job} {render.period.label} {render.orientation}"
+        write_progress(path, {"phase": "recap", "message": text, "fraction": (index - 1) / total})
+
+    return report
+
+
 @auto.command("recap")
 @click.option("--as-of", type=click.DateTime(["%Y-%m-%d"]), default=None, help="Act as of this day")
 @click.option("--job", "only_job", default=None, help="Run only the recap job with this name")
 @click.option("--dry-run", is_flag=True, help="Show what is due without rendering")
+@click.option("--remake", is_flag=True, help="Make the films again even when already made")
 @click.option("--json", "as_json", is_flag=True, help="Machine-readable output")
+@click.option(
+    "--progress-file",
+    type=click.Path(path_type=Path, dir_okay=False),
+    default=None,
+    hidden=True,
+)
 @click.pass_context
 def recap_cmd(
     ctx: click.Context,
     as_of: datetime | None,
     only_job: str | None,
     dry_run: bool,
+    remake: bool,
     as_json: bool,
+    progress_file: Path | None,
 ) -> None:
     """Make the scheduled recap films that are due (`advanced.automation.recap_jobs`)."""
     from immich_memories.automation.recap_jobs import RecapStatus
@@ -308,7 +332,11 @@ def recap_cmd(
     runner = AutoRunner(config, config_path=ctx.obj["config_path"])
     try:
         outcomes = runner.run_recaps(
-            today=as_of.date() if as_of else None, only_job=only_job, dry_run=dry_run
+            today=as_of.date() if as_of else None,
+            only_job=only_job,
+            dry_run=dry_run,
+            remake=remake,
+            progress=_recap_progress(progress_file),
         )
     except AutomationAlreadyRunningError:
         click.echo("Automation is already running; try again when it finishes.", err=True)

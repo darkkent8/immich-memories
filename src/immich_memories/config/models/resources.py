@@ -193,6 +193,26 @@ class ImmichConfig(ImmichConnection):
                 raise ValueError(f"account name {name!r} must be {ACCOUNT_NAME_RULE}")
         return value
 
+    def as_account(self, name: str) -> ImmichConfig:
+        """This config with account `name` standing in as the primary: its url, key and API version.
+
+        Raises:
+            KeyError: `name` is not under `accounts`.
+        """
+        account = self.accounts[name]
+        # WHY: public_url names the primary's server; another server's links are its own url.
+        same_server = account.url.strip().rstrip("/") == self.url.strip().rstrip("/")
+        return self.model_copy(
+            update={
+                "url": account.url,
+                "api_key": account.api_key,
+                "api_version": account.api_version,
+                "accounts": {},
+                "native_sharing": False,
+                "public_url": self.public_url if same_server else "",
+            }
+        )
+
     @property
     def link_base(self) -> str:
         """The address links shown to a person start from: public_url, else the server's own."""

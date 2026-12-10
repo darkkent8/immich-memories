@@ -223,7 +223,7 @@ class Decision(BaseModel):
     level: Literal["anyone", "family", "just-us"] = "anyone"
 
 
-JobKind = Literal["cut", "render", "scan", "music", "ask", "models"]
+JobKind = Literal["cut", "render", "scan", "music", "ask", "models", "recap"]
 JobStatus = Literal["running", "succeeded", "failed", "cancelled", "interrupted"]
 
 

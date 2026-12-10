@@ -1780,3 +1780,32 @@ features:
       - tests/test_first_run_wording.py::test_preflight_help_lists_each_check_on_its_own_line
       - tests/test_first_run_wording.py::test_ui_help_says_dash_h_is_host
       - tests/test_read_only_commands_leave_no_scratch.py::test_reading_runs_creates_no_scratch_in_the_home
+
+  # ── Recaps ───────────────────────────────────────────────────────────────────────────────────
+  - id: recap.auto-recap
+    promise: "auto recap makes the monthly and yearly recap films that are due, one per orientation, skips any already made, --remake films a period again, and --dry-run, --job, --as-of and --json shape the run."
+    doc: reference/recap-schedule.md#run-it-by-hand
+    covers: ["cli:auto recap", "cli:auto recap --as-of", "cli:auto recap --dry-run", "cli:auto recap --job", "cli:auto recap --json", "cli:auto recap --remake"]
+    tests:
+      - tests/test_recap_schedule.py::TestRecapCommand::test_dry_run_lists_each_film_and_json_is_parseable
+      - tests/test_recap_schedule.py::TestRunRecapJobs::test_second_run_renders_nothing
+      - tests/test_recap_jobs_accounts.py::test_remake_films_again_what_the_store_holds
+  - id: recap.stats
+    promise: "recap stats prints a month or a year of the library in numbers: counts, top people and places, longest streak and busiest day, as a table or JSON."
+    doc: reference/recap-stats.md
+    covers: ["cli:recap", "cli:recap stats", "cli:recap stats --json", "cli:recap stats --month", "cli:recap stats --top", "cli:recap stats --year"]
+    tests:
+      - tests/test_recap_cli.py::test_recap_stats_prints_json_for_a_month
+      - tests/test_recap_cli.py::test_recap_stats_prints_a_table_by_default
+  - id: recap.generate-beat-sync
+    promise: "generate --beat-sync cuts the film to the beat of its music for one run and --no-beat-sync cuts as usual; a recap job passes the choice on."
+    doc: reference/recap-schedule.md#job-options
+    covers: ["cli:generate --beat-sync"]
+    tests:
+      - tests/test_recap_schedule.py::TestArgv::test_beat_sync_flag_follows_the_job
+  - id: recap.generate-recap-cards
+    promise: "generate --recap-cards adds the animated stats cards after the title; a recap job passes the choice on."
+    doc: reference/recap-cards.md
+    covers: ["cli:generate --recap-cards"]
+    tests:
+      - tests/test_recap_schedule.py::TestArgv::test_optional_flags_follow_the_job

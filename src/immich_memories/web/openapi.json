@@ -19,6 +19,69 @@
         "title": "AccountChoice",
         "type": "object"
       },
+      "AccountEntry": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "AccountEntry",
+        "type": "object"
+      },
+      "AccountHealth": {
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "missing_read": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Read",
+            "type": "array"
+          },
+          "missing_upload": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Upload",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "reachable": {
+            "title": "Reachable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "reachable",
+          "missing_read",
+          "missing_upload"
+        ],
+        "title": "AccountHealth",
+        "type": "object"
+      },
       "AccountOwner": {
         "properties": {
           "account": {
@@ -136,6 +199,111 @@
           "linked_to"
         ],
         "title": "AccountPerson",
+        "type": "object"
+      },
+      "AccountTestEntry": {
+        "properties": {
+          "api_key": {
+            "default": "",
+            "title": "Api Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ],
+        "title": "AccountTestEntry",
+        "type": "object"
+      },
+      "AccountTestResult": {
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "missing_read": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Read",
+            "type": "array"
+          },
+          "missing_upload": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Upload",
+            "type": "array"
+          },
+          "reachable": {
+            "title": "Reachable",
+            "type": "boolean"
+          },
+          "user_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Name"
+          }
+        },
+        "required": [
+          "reachable",
+          "user_name",
+          "missing_read",
+          "missing_upload"
+        ],
+        "title": "AccountTestResult",
+        "type": "object"
+      },
+      "AccountsStore": {
+        "description": "Whether the page can save an account's key, and if not, which layer stands in the way.",
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "no_secret_key",
+                  "set_in_env",
+                  "set_in_config"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "writable": {
+            "title": "Writable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "writable"
+        ],
+        "title": "AccountsStore",
         "type": "object"
       },
       "AlbumChoice": {
@@ -1185,6 +1353,34 @@
         "title": "Decision",
         "type": "object"
       },
+      "EncoderHealth": {
+        "properties": {
+          "backend": {
+            "title": "Backend",
+            "type": "string"
+          },
+          "device": {
+            "title": "Device",
+            "type": "string"
+          },
+          "h264": {
+            "title": "H264",
+            "type": "boolean"
+          },
+          "h265": {
+            "title": "H265",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "backend",
+          "device",
+          "h264",
+          "h265"
+        ],
+        "title": "EncoderHealth",
+        "type": "object"
+      },
       "FamilyTree": {
         "properties": {
           "couples": {
@@ -1738,7 +1934,8 @@
               "scan",
               "music",
               "ask",
-              "models"
+              "models",
+              "recap"
             ],
             "title": "Kind",
             "type": "string"
@@ -2116,6 +2313,50 @@
         "title": "ModelFetchRequest",
         "type": "object"
       },
+      "MoodTracks": {
+        "properties": {
+          "bundled": {
+            "title": "Bundled",
+            "type": "integer"
+          },
+          "mood": {
+            "title": "Mood",
+            "type": "string"
+          },
+          "own": {
+            "title": "Own",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "mood",
+          "own",
+          "bundled"
+        ],
+        "title": "MoodTracks",
+        "type": "object"
+      },
+      "MusicHealth": {
+        "properties": {
+          "moods": {
+            "items": {
+              "$ref": "#/components/schemas/MoodTracks"
+            },
+            "title": "Moods",
+            "type": "array"
+          },
+          "own_dir_found": {
+            "title": "Own Dir Found",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "own_dir_found",
+          "moods"
+        ],
+        "title": "MusicHealth",
+        "type": "object"
+      },
       "MusicTrack": {
         "properties": {
           "id": {
@@ -2230,6 +2471,34 @@
           "name"
         ],
         "title": "OwnerChoice",
+        "type": "object"
+      },
+      "Partner": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "in_timeline": {
+            "title": "In Timeline",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "name",
+          "email",
+          "in_timeline"
+        ],
+        "title": "Partner",
         "type": "object"
       },
       "PersonAnswers": {
@@ -2480,6 +2749,525 @@
           "details"
         ],
         "title": "PreflightCheck",
+        "type": "object"
+      },
+      "PrimaryHealth": {
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "missing_read": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Read",
+            "type": "array"
+          },
+          "missing_share": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Share",
+            "type": "array"
+          },
+          "missing_upload": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Upload",
+            "type": "array"
+          },
+          "reachable": {
+            "title": "Reachable",
+            "type": "boolean"
+          },
+          "user_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Name"
+          }
+        },
+        "required": [
+          "reachable",
+          "user_name",
+          "missing_read",
+          "missing_upload",
+          "missing_share"
+        ],
+        "title": "PrimaryHealth",
+        "type": "object"
+      },
+      "RecapHealth": {
+        "properties": {
+          "accounts": {
+            "items": {
+              "$ref": "#/components/schemas/AccountHealth"
+            },
+            "title": "Accounts",
+            "type": "array"
+          },
+          "accounts_store": {
+            "$ref": "#/components/schemas/AccountsStore"
+          },
+          "can_store_secrets": {
+            "title": "Can Store Secrets",
+            "type": "boolean"
+          },
+          "encoder": {
+            "$ref": "#/components/schemas/EncoderHealth"
+          },
+          "immich": {
+            "$ref": "#/components/schemas/PrimaryHealth"
+          },
+          "music": {
+            "$ref": "#/components/schemas/MusicHealth"
+          }
+        },
+        "required": [
+          "immich",
+          "accounts",
+          "encoder",
+          "music",
+          "can_store_secrets",
+          "accounts_store"
+        ],
+        "title": "RecapHealth",
+        "type": "object"
+      },
+      "RecapHistoryEntry": {
+        "properties": {
+          "album": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Album"
+          },
+          "album_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Album Url"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "job": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job"
+          },
+          "orientation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orientation"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period"
+          },
+          "person": {
+            "title": "Person",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "job",
+          "person",
+          "period",
+          "orientation",
+          "status",
+          "completed_at",
+          "album",
+          "album_url"
+        ],
+        "title": "RecapHistoryEntry",
+        "type": "object"
+      },
+      "RecapJobConfig": {
+        "description": "One scheduled recap: last month or last year, as a film per orientation.",
+        "properties": {
+          "account": {
+            "default": "primary",
+            "description": "Whose library the film is made from: 'primary', or a key of immich.accounts (read with that account's key and uploaded to that account's own album)",
+            "title": "Account",
+            "type": "string"
+          },
+          "album": {
+            "default": "Recaps {year}",
+            "description": "Immich album the films go into. Placeholders: {year}, {month} (07), {month_name} (July), {period} (2025-07, or 2025 for a yearly recap)",
+            "title": "Album",
+            "type": "string"
+          },
+          "beat_sync": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Cut the film to the beat of its music; unset uses the config's audio.beat_sync",
+            "title": "Beat Sync"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Target film length in seconds (generate --duration)",
+            "title": "Duration"
+          },
+          "enabled": {
+            "default": true,
+            "description": "Skip the job entirely when false",
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "music": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Music passed to generate --music (a file path, or 'auto')",
+            "title": "Music"
+          },
+          "name": {
+            "description": "Unique name of the job (letters, digits, dash, underscore, dot)",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+            "title": "Name",
+            "type": "string"
+          },
+          "orientations": {
+            "default": [
+              "landscape"
+            ],
+            "description": "One film per orientation, each rendered once per period",
+            "items": {
+              "enum": [
+                "landscape",
+                "portrait"
+              ],
+              "type": "string"
+            },
+            "title": "Orientations",
+            "type": "array"
+          },
+          "partner_user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Immich user id of a partner who shares their library with the account: the film is made from that person's pictures only, uploaded to the account's album, and the album is shared with them",
+            "title": "Partner User Id"
+          },
+          "preset": {
+            "description": "monthly-recap films the previous month; yearly-recap the previous year (in January)",
+            "enum": [
+              "monthly-recap",
+              "yearly-recap"
+            ],
+            "title": "Preset",
+            "type": "string"
+          },
+          "recap_cards": {
+            "default": true,
+            "description": "Add the animated stats cards after the title",
+            "title": "Recap Cards",
+            "type": "boolean"
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "IANA timezone (Europe/London) that decides what today is; unset uses the host's",
+            "title": "Timezone"
+          },
+          "upload": {
+            "default": true,
+            "description": "Upload each film to Immich into the album",
+            "title": "Upload",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "preset"
+        ],
+        "title": "RecapJobConfig",
+        "type": "object"
+      },
+      "RecapJobView": {
+        "description": "A job as saved, with what the schedule says about it today.",
+        "properties": {
+          "due_now": {
+            "title": "Due Now",
+            "type": "boolean"
+          },
+          "job": {
+            "$ref": "#/components/schemas/RecapJobConfig"
+          },
+          "next_run": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Run"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period"
+          },
+          "route": {
+            "enum": [
+              "primary",
+              "own_key",
+              "partner"
+            ],
+            "title": "Route",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job",
+          "route",
+          "next_run",
+          "period",
+          "due_now"
+        ],
+        "title": "RecapJobView",
+        "type": "object"
+      },
+      "RecapPerson": {
+        "description": "Whose library a film can be made from: id is `primary`, an account name or `partner:<id>`.",
+        "properties": {
+          "has_key": {
+            "title": "Has Key",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "jobs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Jobs",
+            "type": "array"
+          },
+          "key_source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "env",
+                  "config",
+                  "store"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key Source"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "route": {
+            "enum": [
+              "primary",
+              "own_key",
+              "partner"
+            ],
+            "title": "Route",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "route",
+          "has_key",
+          "key_source",
+          "jobs"
+        ],
+        "title": "RecapPerson",
+        "type": "object"
+      },
+      "RecapPreview": {
+        "properties": {
+          "album": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Album"
+          },
+          "already_made": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Already Made",
+            "type": "array"
+          },
+          "memory_keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Memory Keys",
+            "type": "array"
+          },
+          "next_run": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Run"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period"
+          }
+        },
+        "required": [
+          "next_run",
+          "period",
+          "album",
+          "memory_keys",
+          "already_made"
+        ],
+        "title": "RecapPreview",
+        "type": "object"
+      },
+      "RecapRunRequest": {
+        "properties": {
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period"
+          },
+          "remake": {
+            "default": false,
+            "title": "Remake",
+            "type": "boolean"
+          }
+        },
+        "title": "RecapRunRequest",
         "type": "object"
       },
       "RelabelAnswer": {
@@ -6020,6 +6808,467 @@
         "summary": "Read Preflight",
         "tags": [
           "settings"
+        ]
+      }
+    },
+    "/api/v1/recaps/accounts/test": {
+      "post": {
+        "description": "Try a server and key without saving; a stored key only ever goes to its own server.",
+        "operationId": "test_account_api_v1_recaps_accounts_test_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountTestEntry"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountTestResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Test Account",
+        "tags": [
+          "recaps"
+        ]
+      }
+    },
+    "/api/v1/recaps/accounts/{name}": {
+      "delete": {
+        "description": "Forget a stored account; refused while a recap job still films from it.",
+        "operationId": "delete_account_api_v1_recaps_accounts__name__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Account",
+        "tags": [
+          "recaps"
+        ]
+      },
+      "put": {
+        "description": "Store an account's server and key in the database (sealed with the secret key).",
+        "operationId": "save_account_api_v1_recaps_accounts__name__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountEntry"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Account",
+        "tags": [
+          "recaps"
+        ]
+      }
+    },
+    "/api/v1/recaps/health": {
+      "get": {
+        "description": "What the wizard needs to be true: Immich reachable, rights, an encoder, music.",
+        "operationId": "read_health_api_v1_recaps_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecapHealth"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Read Health",
+        "tags": [
+          "recaps"
+        ]
+      }
+    },
+    "/api/v1/recaps/history": {
+      "get": {
+        "description": "Scheduled recap runs, newest first; `person` is an id from /people.",
+        "operationId": "read_history_api_v1_recaps_history_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "person",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Person"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RecapHistoryEntry"
+                  },
+                  "title": "Response Read History Api V1 Recaps History Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read History",
+        "tags": [
+          "recaps"
+        ]
+      }
+    },
+    "/api/v1/recaps/jobs": {
+      "get": {
+        "description": "Every saved job with its route, its next run and the period that run films.",
+        "operationId": "read_jobs_api_v1_recaps_jobs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RecapJobView"
+                  },
+                  "title": "Response Read Jobs Api V1 Recaps Jobs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Read Jobs",
+        "tags": [
+          "recaps"
+        ]
+      }
+    },
+    "/api/v1/recaps/jobs/{name}": {
+      "delete": {
+        "operationId": "delete_job_api_v1_recaps_jobs__name__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Job",
+        "tags": [
+          "recaps"
+        ]
+      },
+      "put": {
+        "description": "Add the job, or replace the one of that name.",
+        "operationId": "save_job_api_v1_recaps_jobs__name__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecapJobConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecapJobView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Job",
+        "tags": [
+          "recaps"
+        ]
+      }
+    },
+    "/api/v1/recaps/jobs/{name}/preview": {
+      "get": {
+        "description": "What the next run would make: its period, album and which films already exist.",
+        "operationId": "preview_job_api_v1_recaps_jobs__name__preview_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecapPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview Job",
+        "tags": [
+          "recaps"
+        ]
+      }
+    },
+    "/api/v1/recaps/jobs/{name}/run": {
+      "post": {
+        "description": "Make a job's films for one period now, as a web job the page can follow.",
+        "operationId": "run_job_api_v1_recaps_jobs__name__run_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecapRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run Job",
+        "tags": [
+          "recaps"
+        ]
+      }
+    },
+    "/api/v1/recaps/partners": {
+      "get": {
+        "description": "People who share their library with the primary account.",
+        "operationId": "read_partners_api_v1_recaps_partners_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Partner"
+                  },
+                  "title": "Response Read Partners Api V1 Recaps Partners Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Read Partners",
+        "tags": [
+          "recaps"
+        ]
+      }
+    },
+    "/api/v1/recaps/people": {
+      "get": {
+        "description": "The primary, each extra account and each partner a job films, with where their key is.",
+        "operationId": "read_people_api_v1_recaps_people_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RecapPerson"
+                  },
+                  "title": "Response Read People Api V1 Recaps People Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Read People",
+        "tags": [
+          "recaps"
         ]
       }
     },

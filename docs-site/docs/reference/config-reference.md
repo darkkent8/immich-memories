@@ -1045,9 +1045,14 @@ advanced:
         timezone: Europe/London  # what "today" means; unset uses the host's
         duration: 90             # target seconds, optional
         music: auto              # generate --music, optional
+        account: primary         # an immich.accounts name: that library, that account's own album
+        partner_user_id: null    # a partner's Immich user id: only their photos, uploaded to the primary account
 ```
 
 `immich-memories auto recap --dry-run` prints what is due; `--as-of 2025-08-01` asks as of another day.
+`--remake` renders a film again even when it was already made.
+
+See [Recap schedule](recap-schedule.md#whose-library-a-recap-uses) for what `account` and `partner_user_id` need, and what each one shares.
 
 `accounts` and saved groups are the automation side of
 [a second Immich account](../run/multi-account.mdx): the daily scan reads the listed accounts the

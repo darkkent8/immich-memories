@@ -75,8 +75,11 @@ async def _assets_holding_every_person(
 class SearchService:
     """Search, video query, and time bucket operations against the Immich API."""
 
-    def __init__(self, request_fn: RequestFn) -> None:
+    def __init__(self, request_fn: RequestFn, owner_id: str | None = None) -> None:
         self._request = request_fn
+        # A partner's pictures are readable with the key but are not the key's own: with an
+        # owner, every search keeps only that person's assets (a page may come back short).
+        self._owner_id = owner_id
 
     async def search_metadata(
         self,
@@ -119,6 +122,7 @@ class SearchService:
 
         data = await self._request("POST", "/search/metadata", json=payload)
         result = MetadataSearchResult(**data)
+        self._keep_owner(result)
         if after_clock is not None or before_clock is not None:
             # The page keeps Immich's paging; only the margin's pictures leave it.
             result.assets.items = [
@@ -127,6 +131,11 @@ class SearchService:
                 if within(asset.local_taken_at, after_clock, before_clock)
             ]
         return result
+
+    def _keep_owner(self, result: MetadataSearchResult) -> None:
+        """Drop other people's assets from the page; its paging stays Immich's."""
+        if self._owner_id:
+            result.assets.items = [a for a in result.assets.items if a.owner_id == self._owner_id]
 
     async def count_assets_with_people(
         self,

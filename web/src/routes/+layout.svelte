@@ -5,7 +5,7 @@
   import { onMount } from 'svelte';
   import { navigating, startTracing } from '#lib/tracing.ts';
   import { AppShell, AppShellHeader, AppShellSidebar, NavbarItem, ThemeSwitcher, TooltipProvider } from '@immich/ui';
-  import { mdiAccountMultipleOutline, mdiCogOutline, mdiHistory, mdiLightbulbOutline, mdiMovieOpenStarOutline } from '@mdi/js';
+  import { mdiAccountMultipleOutline, mdiCogOutline, mdiHistory, mdiLightbulbOutline, mdiMovieOpenStarOutline, mdiCalendarRefreshOutline } from '@mdi/js';
   import { chooseLanguage, chosenLanguage, languages, t } from '#lib/i18n.svelte.ts';
   import { demoMode } from '#lib/demo-mode.svelte.ts';
   import UpdateBanner from '#lib/UpdateBanner.svelte';
@@ -33,6 +33,7 @@
   const navigation = $derived([
     { title: t('Memory'), href: '/app/create', icon: mdiMovieOpenStarOutline },
     { title: t('Suggestions'), href: '/app/suggestions', icon: mdiLightbulbOutline },
+    { title: t('Recaps'), href: '/app/recaps', icon: mdiCalendarRefreshOutline },
     { title: t('Runs'), href: '/app/runs', icon: mdiHistory },
     { title: t('People'), href: '/app/settings/people', icon: mdiAccountMultipleOutline },
     { title: t('Settings'), href: '/app/settings', icon: mdiCogOutline },

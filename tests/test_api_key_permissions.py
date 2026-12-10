@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 
 from immich_memories.api.immich import SyncImmichClient
-from immich_memories.api.permissions import READ_PERMISSIONS
+from immich_memories.api.permissions import READ_PERMISSIONS, ApiKeyCapabilities
 
 
 @contextmanager
@@ -297,3 +297,11 @@ async def test_generated_detail_failure_refuses_to_return_partial_exclusions():
 
     with pytest.raises(RuntimeError, match="asset detail refused"):
         await generated_asset_ids(request, can_read_tags=False)
+
+
+def test_the_share_permissions_are_named_when_missing():
+    assert ApiKeyCapabilities(frozenset({"user.read"})).missing_share == (
+        "partner.read",
+        "albumUser.create",
+    )
+    assert ApiKeyCapabilities(frozenset({"all"})).missing_share == ()

@@ -508,5 +508,8 @@ def automation_options(command: FC) -> FC:
         click.option("--memory-key", type=str, default=None, hidden=True),
         click.option("--memory-category", type=str, default=None, hidden=True),
         click.option("--automation-attempt-id", type=str, default=None, hidden=True),
+        # A scheduled recap for another person: their account, or a partner's pictures only.
+        click.option("--immich-account", type=str, default=None, hidden=True),
+        click.option("--owner-id", type=str, default=None, hidden=True),
     ]
     return _apply(command, options)
