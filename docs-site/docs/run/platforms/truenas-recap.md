@@ -13,7 +13,7 @@ The project has not tested NVENC on a Quadro P620. Pascal cards support NVENC fo
 The compose file uses `immich-memories-recap:local` and never pulls. Build it on another machine for `linux/amd64`, then load it on the NAS:
 
 ```bash
-docker buildx build --platform linux/amd64 --build-arg APP_VERSION=local \
+docker buildx build --platform linux/amd64 --build-arg APP_VERSION=0+local \
   -t immich-memories-recap:local -f docker/Dockerfile . --load
 docker save immich-memories-recap:local | gzip > immich-memories-recap.tar.gz
 scp immich-memories-recap.tar.gz admin@your-truenas-ip:/mnt/tank/
