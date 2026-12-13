@@ -390,6 +390,10 @@ msgstr "Посмотреть все доступные медиафайлы"
 msgid "Building editorial cards"
 msgstr "Создание монтажных карточек"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Busiest day or month"
+msgstr "Самый насыщенный день или месяц"
+
 #: web/lib/settingLabels.ts:170
 msgid "Button text"
 msgstr "Текст кнопки"
@@ -449,6 +453,10 @@ msgstr "Тайм-аут подписей (секунды)"
 #: web/lib/ShotInspector.svelte:162
 msgid "Captions were read; the rules chose this cut."
 msgstr "Описания прочитаны; кадры для этого монтажа выбраны по правилам."
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Cards to add"
+msgstr "Какие карточки добавить"
 
 #: web/routes/create/+page.svelte:392 web/routes/create/+page.svelte:397
 msgid "Catalogued days"
@@ -1150,6 +1158,10 @@ msgstr "Семья"
 msgid "Family tree"
 msgstr "Семейное древо"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Favourite places"
+msgstr "Любимые места"
+
 #: web/lib/stages.ts:99
 msgid "Fetching Live Photo clip previews"
 msgstr "Получение превью клипов Live Photo"
@@ -1566,6 +1578,10 @@ msgstr "Карточка места {index} из {count}"
 msgid "Longest source video (seconds)"
 msgstr "Самое длинное исходное видео (секунды)"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Longest streak"
+msgstr "Самая длинная серия"
+
 #: web/routes/suggestions/+page.svelte:98
 msgid "Looking through your library for memories to suggest..."
 msgstr "Ищем в вашей библиотеке воспоминания для новых фильмов…"
@@ -1773,6 +1789,10 @@ msgstr "Фильмы за месяц и за год, которые создаю
 #: web/lib/settingLabels.ts:193
 msgid "Months to backfill"
 msgstr "Месяцев для обработки назад"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Most photographed"
+msgstr "Чаще всего на фото"
 
 #: web/routes/create/+page.svelte:377
 msgid "Most pictures"
@@ -2213,6 +2233,10 @@ msgstr "Месяц человека"
 #: web/lib/PhaseTimeline.svelte:30
 msgid "Phases"
 msgstr "Фазы"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Photo count"
+msgstr "Количество фото"
 
 #: web/routes/create/+page.svelte:520
 msgid "Photo duration (seconds)"
@@ -4292,4 +4316,3 @@ msgstr "Осталось ~{amount}"
 #, python-brace-format
 msgid "~{amount} left in this stage"
 msgstr "~{amount} осталось на этом этапе"
-

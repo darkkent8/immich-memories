@@ -39,6 +39,15 @@ class RecapJobConfig(BaseModel):
     recap_cards: bool = Field(
         default=True, description="Add the animated stats cards after the title"
     )
+    recap_card_kinds: list[Literal["totals", "people", "places", "streak", "busiest"]] | None = (
+        Field(
+            default=None,
+            description=(
+                "Which stats cards to add (totals, people, places, streak, busiest); "
+                "unset or empty means all of them"
+            ),
+        )
+    )
     album: str = Field(
         default="Recaps {year}",
         description=(

@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from typing import Protocol
@@ -22,6 +23,8 @@ from immich_memories.recap.stats import (
 )
 
 logger = logging.getLogger(__name__)
+
+CARD_KINDS = ("totals", "people", "places", "streak", "busiest")
 
 _MONTHS = (
     "January", "February", "March", "April", "May", "June",
@@ -153,16 +156,35 @@ def cards_from_stats(stats: RecapStats) -> list[RecapCard]:
     return [card for build in builders if (card := build(stats)) is not None]
 
 
+def parse_card_kinds(value: str | None) -> list[str] | None:
+    """Parse a comma-separated card list; blank means every card, unknown names raise."""
+    names = [n.strip() for n in (value or "").split(",") if n.strip()]
+    unknown = [n for n in names if n not in CARD_KINDS]
+    if unknown:
+        raise ValueError(f"Unknown recap card kind(s): {', '.join(unknown)}")
+    return names or None
+
+
 def load_recap_deck(
-    client: RecapDeckSource, period: RecapPeriod, *, top: int = DEFAULT_TOP
+    client: RecapDeckSource,
+    period: RecapPeriod,
+    *,
+    top: int = DEFAULT_TOP,
+    kinds: Collection[str] | None = None,
 ) -> RecapCardDeck:
-    """Read the period's pictures, build the cards and fetch the top people's faces."""
+    """Read the period's pictures, build the cards and fetch the top people's faces.
+
+    `kinds` keeps only those cards (None or empty keeps all); faces are fetched only
+    when the people card is kept.
+    """
     stats = compute_stats(load_recap_assets(client, period), period, top=top)
+    wanted = set(kinds) if kinds else set(CARD_KINDS)
     faces: dict[str, bytes] = {}
-    for person in stats.top_people:
+    for person in stats.top_people if "people" in wanted else ():
         try:
             faces[person.id] = client.get_person_thumbnail(person.id)
         except Exception:
             # WHY broad: a missing face only means the card draws an initial instead.
             logger.warning("Could not fetch a face for a recap card; drawing an initial")
-    return RecapCardDeck(cards=cards_from_stats(stats), faces=faces)
+    cards = [c for c in cards_from_stats(stats) if c.kind in wanted]
+    return RecapCardDeck(cards=cards, faces=faces)

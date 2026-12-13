@@ -163,6 +163,19 @@ class TestArgv:
         plan = plan_recaps([_job(**kw)], set(), today=date(2025, 8, 1))
         return plan[0][0]
 
+    def test_card_subset_is_passed_to_generate(self) -> None:
+        argv = recap_argv(self._render(recap_card_kinds=["totals", "places"]), config_path=None)
+        assert argv[argv.index("--recap-card-kinds") + 1] == "totals,places"
+
+    @pytest.mark.parametrize("kw", [{}, {"recap_card_kinds": []}, {"recap_cards": False}])
+    def test_no_subset_flag_for_all_cards_or_no_cards(self, kw: dict) -> None:
+        kw = {"recap_card_kinds": ["totals"], **kw} if "recap_cards" in kw else kw
+        assert "--recap-card-kinds" not in recap_argv(self._render(**kw), config_path=None)
+
+    def test_unknown_card_kind_rejected(self) -> None:
+        with pytest.raises(ValidationError):
+            _job(recap_card_kinds=["weather"])
+
     def test_monthly_portrait_command(self) -> None:
         render = self._render(orientations=["portrait"], album="Recaps {year}")
         argv = recap_argv(render, config_path=Path("c.yaml"))

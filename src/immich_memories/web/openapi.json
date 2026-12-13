@@ -3043,6 +3043,28 @@
             "title": "Preset",
             "type": "string"
           },
+          "recap_card_kinds": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "totals",
+                    "people",
+                    "places",
+                    "streak",
+                    "busiest"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Which stats cards to add (totals, people, places, streak, busiest); unset or empty means all of them",
+            "title": "Recap Card Kinds"
+          },
           "recap_cards": {
             "default": true,
             "description": "Add the animated stats cards after the title",

@@ -2828,6 +2828,11 @@ export interface components {
              */
             preset: "monthly-recap" | "yearly-recap";
             /**
+             * Recap Card Kinds
+             * @description Which stats cards to add (totals, people, places, streak, busiest); unset or empty means all of them
+             */
+            recap_card_kinds?: ("totals" | "people" | "places" | "streak" | "busiest")[] | null;
+            /**
              * Recap Cards
              * @description Add the animated stats cards after the title
              * @default true

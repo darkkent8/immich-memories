@@ -387,6 +387,10 @@ msgstr "Ver todos os conteúdos disponíveis"
 msgid "Building editorial cards"
 msgstr "Montando as fichas de edição"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Busiest day or month"
+msgstr "Dia ou mês mais movimentado"
+
 #: web/lib/settingLabels.ts:170
 msgid "Button text"
 msgstr "Texto do botão"
@@ -446,6 +450,10 @@ msgstr "Tempo limite das legendas (segundos)"
 #: web/lib/ShotInspector.svelte:162
 msgid "Captions were read; the rules chose this cut."
 msgstr "As descrições foram lidas; as regras escolheram esta montagem."
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Cards to add"
+msgstr "Cartões a adicionar"
 
 #: web/routes/create/+page.svelte:392 web/routes/create/+page.svelte:397
 msgid "Catalogued days"
@@ -1147,6 +1155,10 @@ msgstr "Família"
 msgid "Family tree"
 msgstr "Árvore genealógica"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Favourite places"
+msgstr "Lugares favoritos"
+
 #: web/lib/stages.ts:99
 msgid "Fetching Live Photo clip previews"
 msgstr "Buscando prévias dos clipes de Live Photo"
@@ -1563,6 +1575,10 @@ msgstr "Cartão de local {index} de {count}"
 msgid "Longest source video (seconds)"
 msgstr "Maior vídeo de origem (segundos)"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Longest streak"
+msgstr "Maior sequência"
+
 #: web/routes/suggestions/+page.svelte:98
 msgid "Looking through your library for memories to suggest..."
 msgstr "Procurando memórias para sugerir na sua biblioteca..."
@@ -1772,6 +1788,10 @@ msgstr ""
 #: web/lib/settingLabels.ts:193
 msgid "Months to backfill"
 msgstr "Meses para preencher"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Most photographed"
+msgstr "Mais fotografados"
 
 #: web/routes/create/+page.svelte:377
 msgid "Most pictures"
@@ -2210,6 +2230,10 @@ msgstr "Mês de uma pessoa"
 #: web/lib/PhaseTimeline.svelte:30
 msgid "Phases"
 msgstr "Fases"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Photo count"
+msgstr "Número de fotos"
 
 #: web/routes/create/+page.svelte:520
 msgid "Photo duration (seconds)"
@@ -4286,4 +4310,3 @@ msgstr "~{amount} restantes"
 #, python-brace-format
 msgid "~{amount} left in this stage"
 msgstr "~{amount} restante nesta etapa"
-

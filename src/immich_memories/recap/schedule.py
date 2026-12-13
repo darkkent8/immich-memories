@@ -122,6 +122,7 @@ class RecapRender:
     beat_sync: bool | None = None
     account: str = PRIMARY_ACCOUNT
     partner_user_id: str | None = None
+    recap_card_kinds: tuple[str, ...] = ()
 
     @property
     def owner_id(self) -> str | None:
@@ -167,6 +168,7 @@ def plan_recaps(
                 job.beat_sync,
                 job.account,
                 job.partner_user_id,
+                tuple(job.recap_card_kinds or ()),
             )
             plan.append((render, key in done))
     return plan
@@ -175,6 +177,11 @@ def plan_recaps(
 # One entry per optional generate flag: adding a passthrough is one line here.
 _FLAG_BUILDERS: tuple[Callable[[RecapRender], list[str]], ...] = (
     lambda r: ["--recap-cards"] if r.recap_cards else [],
+    lambda r: (
+        ["--recap-card-kinds", ",".join(r.recap_card_kinds)]
+        if r.recap_cards and r.recap_card_kinds
+        else []
+    ),
     lambda r: ["--duration", str(r.duration)] if r.duration is not None else [],
     lambda r: ["--music", r.music] if r.music is not None else [],
     lambda r: [] if r.beat_sync is None else ["--beat-sync" if r.beat_sync else "--no-beat-sync"],

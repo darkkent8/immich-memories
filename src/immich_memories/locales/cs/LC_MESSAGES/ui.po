@@ -389,6 +389,10 @@ msgstr "Procházet všechny dostupné záběry"
 msgid "Building editorial cards"
 msgstr "Příprava podkladů pro střih"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Busiest day or month"
+msgstr "Nejrušnější den nebo měsíc"
+
 #: web/lib/settingLabels.ts:170
 msgid "Button text"
 msgstr "Text tlačítka"
@@ -448,6 +452,10 @@ msgstr "Časový limit pro popisky (sekundy)"
 #: web/lib/ShotInspector.svelte:162
 msgid "Captions were read; the rules chose this cut."
 msgstr "Popisky byly načteny. O střihu rozhodla pravidla."
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Cards to add"
+msgstr "Karty k přidání"
 
 #: web/routes/create/+page.svelte:392 web/routes/create/+page.svelte:397
 msgid "Catalogued days"
@@ -1146,6 +1154,10 @@ msgstr "Rodina"
 msgid "Family tree"
 msgstr "Rodokmen"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Favourite places"
+msgstr "Oblíbená místa"
+
 #: web/lib/stages.ts:99
 msgid "Fetching Live Photo clip previews"
 msgstr "Načítání náhledů klipů Live Photo"
@@ -1564,6 +1576,10 @@ msgstr "Karta místa {index} z {count}"
 msgid "Longest source video (seconds)"
 msgstr "Nejdelší zdrojové video (sekundy)"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Longest streak"
+msgstr "Nejdelší série"
+
 #: web/routes/suggestions/+page.svelte:98
 msgid "Looking through your library for memories to suggest..."
 msgstr "Hledání návrhů na vzpomínky ve vaší knihovně…"
@@ -1769,6 +1785,10 @@ msgstr "Měsíční a roční filmy vytvářené podle plánu pro vás a lidi, s
 #: web/lib/settingLabels.ts:193
 msgid "Months to backfill"
 msgstr "Počet měsíců ke zpětnému doplnění"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Most photographed"
+msgstr "Nejčastěji fotografovaní"
 
 #: web/routes/create/+page.svelte:377
 msgid "Most pictures"
@@ -2205,6 +2225,10 @@ msgstr "Měsíc jedné osoby"
 #: web/lib/PhaseTimeline.svelte:30
 msgid "Phases"
 msgstr "Fáze"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Photo count"
+msgstr "Počet fotek"
 
 #: web/routes/create/+page.svelte:520
 msgid "Photo duration (seconds)"
@@ -4278,4 +4302,3 @@ msgstr "zbývá asi {amount}"
 #, python-brace-format
 msgid "~{amount} left in this stage"
 msgstr "v této fázi zbývá asi {amount}"
-

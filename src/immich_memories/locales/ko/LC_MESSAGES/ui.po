@@ -381,6 +381,10 @@ msgstr "후보 소재 전체 보기"
 msgid "Building editorial cards"
 msgstr "편집 카드 만드는 중"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Busiest day or month"
+msgstr "가장 바쁜 날 또는 달"
+
 #: web/lib/settingLabels.ts:170
 msgid "Button text"
 msgstr "버튼 문구"
@@ -440,6 +444,10 @@ msgstr "캡션 제한 시간(초)"
 #: web/lib/ShotInspector.svelte:162
 msgid "Captions were read; the rules chose this cut."
 msgstr "설명을 읽은 뒤 규칙에 따라 이 컷을 선택했습니다."
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Cards to add"
+msgstr "추가할 카드"
 
 #: web/routes/create/+page.svelte:392 web/routes/create/+page.svelte:397
 msgid "Catalogued days"
@@ -1129,6 +1137,10 @@ msgstr "가족"
 msgid "Family tree"
 msgstr "가계도"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Favourite places"
+msgstr "즐겨 찾는 장소"
+
 #: web/lib/stages.ts:99
 msgid "Fetching Live Photo clip previews"
 msgstr "Live Photo 클립 미리보기 가져오는 중"
@@ -1544,6 +1556,10 @@ msgstr "장소 카드 {index}/{count}"
 msgid "Longest source video (seconds)"
 msgstr "원본 동영상 최대 길이(초)"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Longest streak"
+msgstr "최장 연속 기록"
+
 #: web/routes/suggestions/+page.svelte:98
 msgid "Looking through your library for memories to suggest..."
 msgstr "라이브러리에서 추천할 추억을 찾는 중..."
@@ -1749,6 +1765,10 @@ msgstr "나와 공유 상대를 위해 일정에 따라 만드는 월별·연별
 #: web/lib/settingLabels.ts:193
 msgid "Months to backfill"
 msgstr "소급 처리할 개월 수"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Most photographed"
+msgstr "가장 많이 찍힌 사람"
 
 #: web/routes/create/+page.svelte:377
 msgid "Most pictures"
@@ -2176,6 +2196,10 @@ msgstr "한 인물의 한 달"
 #: web/lib/PhaseTimeline.svelte:30
 msgid "Phases"
 msgstr "단계"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Photo count"
+msgstr "사진 수"
 
 #: web/routes/create/+page.svelte:520
 msgid "Photo duration (seconds)"
@@ -4211,4 +4235,3 @@ msgstr "약 {amount} 남음"
 #, python-brace-format
 msgid "~{amount} left in this stage"
 msgstr "이 단계에 약 {amount} 남음"
-

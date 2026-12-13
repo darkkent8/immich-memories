@@ -373,6 +373,15 @@ def run_options(command: FC) -> FC:
             ),
         ),
         click.option(
+            "--recap-card-kinds",
+            type=str,
+            default=None,
+            help=(
+                "With --recap-cards: comma-separated cards to keep "
+                "(totals,people,places,streak,busiest); default is all"
+            ),
+        ),
+        click.option(
             "--title",
             "title_override",
             type=str,

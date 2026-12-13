@@ -389,6 +389,10 @@ msgstr "Bläddra bland alla tillgängliga medier"
 msgid "Building editorial cards"
 msgstr "Bygger redigeringskort"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Busiest day or month"
+msgstr "Mest aktiva dag eller månad"
+
 #: web/lib/settingLabels.ts:170
 msgid "Button text"
 msgstr "Knapptext"
@@ -448,6 +452,10 @@ msgstr "Tidsgräns för bildtexter (sekunder)"
 #: web/lib/ShotInspector.svelte:162
 msgid "Captions were read; the rules chose this cut."
 msgstr "Beskrivningarna lästes; reglerna valde den här klippningen."
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Cards to add"
+msgstr "Kort att lägga till"
 
 #: web/routes/create/+page.svelte:392 web/routes/create/+page.svelte:397
 msgid "Catalogued days"
@@ -1147,6 +1155,10 @@ msgstr "Familj"
 msgid "Family tree"
 msgstr "Släktträd"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Favourite places"
+msgstr "Favoritplatser"
+
 #: web/lib/stages.ts:99
 msgid "Fetching Live Photo clip previews"
 msgstr "Hämtar förhandsvisningar av Live Photo-klipp"
@@ -1563,6 +1575,10 @@ msgstr "Platskort {index} av {count}"
 msgid "Longest source video (seconds)"
 msgstr "Längsta källvideo (sekunder)"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Longest streak"
+msgstr "Längsta svit"
+
 #: web/routes/suggestions/+page.svelte:98
 msgid "Looking through your library for memories to suggest..."
 msgstr "Söker igenom ditt bibliotek efter minnen att föreslå..."
@@ -1770,6 +1786,10 @@ msgstr "Månads- och årsfilmer, gjorda enligt schema åt dig och de du delar me
 #: web/lib/settingLabels.ts:193
 msgid "Months to backfill"
 msgstr "Månader att fylla på"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Most photographed"
+msgstr "Mest fotograferade"
 
 #: web/routes/create/+page.svelte:377
 msgid "Most pictures"
@@ -2206,6 +2226,10 @@ msgstr "En persons månad"
 #: web/lib/PhaseTimeline.svelte:30
 msgid "Phases"
 msgstr "Faser"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Photo count"
+msgstr "Antal foton"
 
 #: web/routes/create/+page.svelte:520
 msgid "Photo duration (seconds)"
@@ -4279,4 +4303,3 @@ msgstr "~{amount} kvar"
 #, python-brace-format
 msgid "~{amount} left in this stage"
 msgstr "~{amount} kvar i detta steg"
-

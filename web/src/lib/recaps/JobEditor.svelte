@@ -28,6 +28,21 @@
   };
   onMount(() => void loadPreview());
 
+  const CARD_KINDS = [
+    ['totals', () => t('Photo count')],
+    ['people', () => t('Most photographed')],
+    ['places', () => t('Favourite places')],
+    ['streak', () => t('Longest streak')],
+    ['busiest', () => t('Busiest day or month')],
+  ] as const;
+
+  // WHY: unset means every card, so ticking all of them is stored as unset.
+  function toggleCard(value: (typeof CARD_KINDS)[number][0], on: boolean) {
+    const chosen = draft.recap_card_kinds?.length ? draft.recap_card_kinds : CARD_KINDS.map(([kind]) => kind);
+    const next = CARD_KINDS.map(([kind]) => kind).filter((kind) => (kind === value ? on : chosen.includes(kind)));
+    draft.recap_card_kinds = next.length === CARD_KINDS.length || next.length === 0 ? null : next;
+  }
+
   function toggleOrientation(value: 'landscape' | 'portrait', on: boolean) {
     draft.orientations = on ? [...draft.orientations.filter((o) => o !== value), value] : draft.orientations.filter((o) => o !== value);
   }
@@ -58,6 +73,16 @@
     {/each}
   </fieldset>
   <label class="flex items-center gap-2 text-sm"><input type="checkbox" bind:checked={draft.recap_cards} />{t('Add recap cards')}</label>
+  {#if draft.recap_cards}
+    <fieldset class="flex flex-wrap gap-4 text-sm">
+      <legend class="mb-1 font-medium">{t('Cards to add')}</legend>
+      {#each CARD_KINDS as [value, name] (value)}
+        <label class="flex items-center gap-2">
+          <input type="checkbox" checked={!draft.recap_card_kinds?.length || draft.recap_card_kinds.includes(value)} onchange={(event) => toggleCard(value, event.currentTarget.checked)} />{name()}
+        </label>
+      {/each}
+    </fieldset>
+  {/if}
   <label class={label}>{t('Cut to the beat')}
     <select class={field} value={beat} onchange={(event) => {
       const value = event.currentTarget.value;

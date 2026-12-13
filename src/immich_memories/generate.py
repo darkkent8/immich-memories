@@ -130,6 +130,7 @@ class GenerationParams:
 
     # Stats cards (totals, people, places, streak, busiest) after the opening title
     recap_cards: bool = False
+    recap_card_kinds: str | None = None  # comma-separated subset; None = every card
 
     # Photo support
     include_photos: bool = False

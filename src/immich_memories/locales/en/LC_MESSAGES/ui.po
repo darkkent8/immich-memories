@@ -387,6 +387,10 @@ msgstr "Browse the whole pool"
 msgid "Building editorial cards"
 msgstr "Building editorial cards"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Busiest day or month"
+msgstr "Busiest day or month"
+
 #: web/lib/settingLabels.ts:170
 msgid "Button text"
 msgstr "Button text"
@@ -446,6 +450,10 @@ msgstr "Caption timeout (seconds)"
 #: web/lib/ShotInspector.svelte:162
 msgid "Captions were read; the rules chose this cut."
 msgstr "Captions were read; the rules chose this cut."
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Cards to add"
+msgstr "Cards to add"
 
 #: web/routes/create/+page.svelte:392 web/routes/create/+page.svelte:397
 msgid "Catalogued days"
@@ -1145,6 +1153,10 @@ msgstr "Family"
 msgid "Family tree"
 msgstr "Family tree"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Favourite places"
+msgstr "Favourite places"
+
 #: web/lib/stages.ts:99
 msgid "Fetching Live Photo clip previews"
 msgstr "Fetching Live Photo clip previews"
@@ -1561,6 +1573,10 @@ msgstr "Location card {index} of {count}"
 msgid "Longest source video (seconds)"
 msgstr "Longest source video (seconds)"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Longest streak"
+msgstr "Longest streak"
+
 #: web/routes/suggestions/+page.svelte:98
 msgid "Looking through your library for memories to suggest..."
 msgstr "Looking through your library for memories to suggest..."
@@ -1766,6 +1782,10 @@ msgstr "Monthly and yearly films, made on a schedule for you and the people you 
 #: web/lib/settingLabels.ts:193
 msgid "Months to backfill"
 msgstr "Months to backfill"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Most photographed"
+msgstr "Most photographed"
 
 #: web/routes/create/+page.svelte:377
 msgid "Most pictures"
@@ -2202,6 +2222,10 @@ msgstr "Person month"
 #: web/lib/PhaseTimeline.svelte:30
 msgid "Phases"
 msgstr "Phases"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Photo count"
+msgstr "Photo count"
 
 #: web/routes/create/+page.svelte:520
 msgid "Photo duration (seconds)"
@@ -4263,4 +4287,3 @@ msgstr "~{amount} left"
 #, python-brace-format
 msgid "~{amount} left in this stage"
 msgstr "~{amount} left in this stage"
-

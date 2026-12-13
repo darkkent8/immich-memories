@@ -391,6 +391,10 @@ msgstr "Alle verfügbaren Medien ansehen"
 msgid "Building editorial cards"
 msgstr "Schnittkarten werden erstellt"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Busiest day or month"
+msgstr "Aktivster Tag oder Monat"
+
 #: web/lib/settingLabels.ts:170
 msgid "Button text"
 msgstr "Schaltflächentext"
@@ -450,6 +454,10 @@ msgstr "Timeout für Bildunterschriften (Sekunden)"
 #: web/lib/ShotInspector.svelte:162
 msgid "Captions were read; the rules chose this cut."
 msgstr "Die Beschreibungen wurden gelesen; die Regeln haben diesen Schnitt ausgewählt."
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Cards to add"
+msgstr "Hinzuzufügende Karten"
 
 #: web/routes/create/+page.svelte:392 web/routes/create/+page.svelte:397
 msgid "Catalogued days"
@@ -1152,6 +1160,10 @@ msgstr "Familie"
 msgid "Family tree"
 msgstr "Stammbaum"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Favourite places"
+msgstr "Lieblingsorte"
+
 #: web/lib/stages.ts:99
 msgid "Fetching Live Photo clip previews"
 msgstr "Vorschauen der Live Photo-Clips abrufen"
@@ -1568,6 +1580,10 @@ msgstr "Ortskarte {index} von {count}"
 msgid "Longest source video (seconds)"
 msgstr "Längstes Quellvideo (Sekunden)"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Longest streak"
+msgstr "Längste Serie"
+
 #: web/routes/suggestions/+page.svelte:98
 msgid "Looking through your library for memories to suggest..."
 msgstr "Deine Mediathek wird nach passenden Erinnerungen durchsucht …"
@@ -1775,6 +1791,10 @@ msgstr "Monats- und Jahresfilme, nach Zeitplan für dich und die Menschen, mit d
 #: web/lib/settingLabels.ts:193
 msgid "Months to backfill"
 msgstr "Nachzuholende Monate"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Most photographed"
+msgstr "Am häufigsten fotografiert"
 
 #: web/routes/create/+page.svelte:377
 msgid "Most pictures"
@@ -2215,6 +2235,10 @@ msgstr "Monat einer Person"
 #: web/lib/PhaseTimeline.svelte:30
 msgid "Phases"
 msgstr "Phasen"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Photo count"
+msgstr "Fotoanzahl"
 
 #: web/routes/create/+page.svelte:520
 msgid "Photo duration (seconds)"
@@ -4305,4 +4329,3 @@ msgstr "Noch ~{amount}"
 #, python-brace-format
 msgid "~{amount} left in this stage"
 msgstr "~{amount} in dieser Phase verbleibend"
-

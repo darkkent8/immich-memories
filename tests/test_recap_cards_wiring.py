@@ -101,7 +101,7 @@ def test_with_the_flag_a_calendar_month_loads_its_deck(tmp_path, monkeypatch):
 
     assert settings is not None
     assert settings.recap_cards is deck
-    loader.assert_called_once_with(client, RecapPeriod(2025, 7))
+    loader.assert_called_once_with(client, RecapPeriod(2025, 7), kinds=None)
 
 
 def test_with_the_flag_an_odd_range_skips_the_cards_with_a_warning(tmp_path, monkeypatch, caplog):

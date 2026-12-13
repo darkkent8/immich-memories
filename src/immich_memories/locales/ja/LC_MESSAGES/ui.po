@@ -383,6 +383,10 @@ msgstr "候補の素材をすべて見る"
 msgid "Building editorial cards"
 msgstr "編集カードを作成中"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Busiest day or month"
+msgstr "最も撮影した日または月"
+
 #: web/lib/settingLabels.ts:170
 msgid "Button text"
 msgstr "ボタンの文言"
@@ -442,6 +446,10 @@ msgstr "キャプションのタイムアウト（秒）"
 #: web/lib/ShotInspector.svelte:162
 msgid "Captions were read; the rules chose this cut."
 msgstr "説明文を読み取り、ルールに基づいてこのカットを選びました。"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Cards to add"
+msgstr "追加するカード"
 
 #: web/routes/create/+page.svelte:392 web/routes/create/+page.svelte:397
 msgid "Catalogued days"
@@ -1125,6 +1133,10 @@ msgstr "家族"
 msgid "Family tree"
 msgstr "家系図"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Favourite places"
+msgstr "お気に入りの場所"
+
 #: web/lib/stages.ts:99
 msgid "Fetching Live Photo clip previews"
 msgstr "Live Photoクリップのプレビューを取得中"
@@ -1540,6 +1552,10 @@ msgstr "場所カード {index}/{count}"
 msgid "Longest source video (seconds)"
 msgstr "元動画の最大長（秒）"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Longest streak"
+msgstr "最長の連続日数"
+
 #: web/routes/suggestions/+page.svelte:98
 msgid "Looking through your library for memories to suggest..."
 msgstr "提案できる思い出をライブラリから探しています..."
@@ -1745,6 +1761,10 @@ msgstr "あなたと共有相手のために、スケジュールに沿って作
 #: web/lib/settingLabels.ts:193
 msgid "Months to backfill"
 msgstr "遡って処理する月数"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Most photographed"
+msgstr "よく撮られた人"
 
 #: web/routes/create/+page.svelte:377
 msgid "Most pictures"
@@ -2172,6 +2192,10 @@ msgstr "ある人のひと月"
 #: web/lib/PhaseTimeline.svelte:30
 msgid "Phases"
 msgstr "フェーズ"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Photo count"
+msgstr "写真の枚数"
 
 #: web/routes/create/+page.svelte:520
 msgid "Photo duration (seconds)"
@@ -4205,4 +4229,3 @@ msgstr "残り約{amount}"
 #, python-brace-format
 msgid "~{amount} left in this stage"
 msgstr "この段階、残り約 {amount}"
-

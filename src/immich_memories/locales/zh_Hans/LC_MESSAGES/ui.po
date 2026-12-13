@@ -381,6 +381,10 @@ msgstr "浏览全部候选素材"
 msgid "Building editorial cards"
 msgstr "正在建立剪辑卡片"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Busiest day or month"
+msgstr "最忙的一天或一个月"
+
 #: web/lib/settingLabels.ts:170
 msgid "Button text"
 msgstr "按钮文字"
@@ -440,6 +444,10 @@ msgstr "字幕描述超时（秒）"
 #: web/lib/ShotInspector.svelte:162
 msgid "Captions were read; the rules chose this cut."
 msgstr "已读取描述，并按规则选择此剪辑。"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Cards to add"
+msgstr "要添加的卡片"
 
 #: web/routes/create/+page.svelte:392 web/routes/create/+page.svelte:397
 msgid "Catalogued days"
@@ -1123,6 +1131,10 @@ msgstr "家人"
 msgid "Family tree"
 msgstr "家谱"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Favourite places"
+msgstr "最爱的地点"
+
 #: web/lib/stages.ts:99
 msgid "Fetching Live Photo clip previews"
 msgstr "正在获取 Live Photo 片段预览"
@@ -1536,6 +1548,10 @@ msgstr "地点卡片 {index}/{count}"
 msgid "Longest source video (seconds)"
 msgstr "源视频最长时长（秒）"
 
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Longest streak"
+msgstr "最长连续天数"
+
 #: web/routes/suggestions/+page.svelte:98
 msgid "Looking through your library for memories to suggest..."
 msgstr "正在浏览媒体库以推荐回忆..."
@@ -1741,6 +1757,10 @@ msgstr "按计划为你和与你共享的人制作的月度和年度影片。"
 #: web/lib/settingLabels.ts:193
 msgid "Months to backfill"
 msgstr "回填月数"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Most photographed"
+msgstr "拍得最多的人"
 
 #: web/routes/create/+page.svelte:377
 msgid "Most pictures"
@@ -2166,6 +2186,10 @@ msgstr "人物月度回顾"
 #: web/lib/PhaseTimeline.svelte:30
 msgid "Phases"
 msgstr "阶段"
+
+#: web/lib/recaps/JobEditor.svelte:60
+msgid "Photo count"
+msgstr "照片数量"
 
 #: web/routes/create/+page.svelte:520
 msgid "Photo duration (seconds)"
@@ -4191,4 +4215,3 @@ msgstr "剩余约 {amount}"
 #, python-brace-format
 msgid "~{amount} left in this stage"
 msgstr "此阶段约剩 {amount}"
-

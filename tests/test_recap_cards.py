@@ -149,3 +149,24 @@ def test_the_deck_keeps_the_faces_it_could_fetch_and_skips_the_rest(monkeypatch)
 
     assert deck.faces == {"p1": b"png-bytes"}
     assert "people" in {card.kind for card in deck.cards}
+
+
+def test_a_kinds_filter_keeps_only_those_cards_and_skips_the_faces(monkeypatch):
+    people = (RecapPerson("p1", "Alex"),)
+    assets = [RecapAsset("a1", date(2025, 7, 2), people=people)]
+    monkeypatch.setattr("immich_memories.recap.cards.load_recap_assets", lambda *_a: assets)
+
+    deck = load_recap_deck(_Source(), RecapPeriod(2025, 7), kinds=["totals"])
+
+    assert [card.kind for card in deck.cards] == ["totals"]
+    assert deck.faces == {}
+
+
+def test_card_kinds_parse_from_the_flag_value():
+    from immich_memories.recap.cards import parse_card_kinds
+
+    assert parse_card_kinds("totals, places") == ["totals", "places"]
+    assert parse_card_kinds(None) is None
+    assert parse_card_kinds("") is None
+    with pytest.raises(ValueError, match="weather"):
+        parse_card_kinds("totals,weather")
