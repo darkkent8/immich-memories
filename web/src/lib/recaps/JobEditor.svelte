@@ -72,8 +72,15 @@
       </label>
     {/each}
   </fieldset>
-  <label class="flex items-center gap-2 text-sm"><input type="checkbox" bind:checked={draft.recap_cards} />{t('Add recap cards')}</label>
-  {#if draft.recap_cards}
+  {#if draft.preset === 'on-this-day'}
+    <label class={label}>{t('Minimum pictures that day')}
+      <input class={field} type="number" min="1" bind:value={draft.min_pictures} />
+      <span class="text-xs font-normal text-gray-600 dark:text-gray-400">{t("A film is made when an earlier year has at least this many pictures on today's date.")}</span>
+    </label>
+  {:else}
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" bind:checked={draft.recap_cards} />{t('Add recap cards')}</label>
+  {/if}
+  {#if draft.preset !== 'on-this-day' && draft.recap_cards}
     <fieldset class="flex flex-wrap gap-4 text-sm">
       <legend class="mb-1 font-medium">{t('Cards to add')}</legend>
       {#each CARD_KINDS as [value, name] (value)}
@@ -95,7 +102,7 @@
   </label>
   <label class={label}>{t('Album name')}
     <input class={field} bind:value={draft.album} />
-    <span class="text-xs font-normal text-gray-600 dark:text-gray-400">{t('Use {period}, {year}, {month} and {month_name} in the name.')}</span>
+    <span class="text-xs font-normal text-gray-600 dark:text-gray-400">{draft.preset === 'monthly-recap' ? t('Use {period}, {year}, {month} and {month_name} in the name.') : t('Use {period} and {year} in the name.')}</span>
   </label>
   {#if preview}
     <div data-testid="job-preview">

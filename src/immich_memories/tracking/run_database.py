@@ -706,6 +706,17 @@ class RunDatabase:
         with self.store.connect() as conn:
             return set(conn.execute(query).scalars())
 
+    def get_completed_run_by_memory_key(self, memory_key: str) -> RunMetadata | None:
+        """The newest finished run that made this memory key, or None."""
+        query = (
+            sa.select(pipeline_runs)
+            .where(_RUNS.memory_key == memory_key, _RUNS.status == "completed")
+            .order_by(*_COMPLETION_ORDER)
+            .limit(1)
+        )
+        runs = self._select_runs(query, with_phases=False)
+        return runs[0] if runs else None
+
     def delivered_asset_ids(self) -> frozenset[str]:
         """Every Immich asset id this install recorded when it uploaded a finished film."""
         query = sa.select(_RUNS.immich_asset_id).where(

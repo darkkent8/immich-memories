@@ -5,7 +5,7 @@
 
   let { people, jobs, onChanged }: { people: RecapPerson[]; jobs: RecapJobView[]; onChanged: () => void } = $props();
 
-  const PRESETS = ['monthly-recap', 'yearly-recap'] as const;
+  const PRESETS = ['monthly-recap', 'yearly-recap', 'weekly-recap', 'on-this-day'] as const;
 </script>
 
 <div class="flex flex-col gap-6" data-testid="recap-schedules">

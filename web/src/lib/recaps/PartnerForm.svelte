@@ -26,6 +26,7 @@
       enabled: false,
       orientations: ['landscape'],
       recap_cards: true,
+      min_pictures: 30,
       album: t("{name}'s Recaps {period}", { name: partner.name, period: '{period}' }),
       upload: true,
       account: 'primary',

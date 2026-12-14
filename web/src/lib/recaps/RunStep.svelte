@@ -14,6 +14,7 @@
     onCancel: () => void;
   } = $props();
 
+  const PLACEHOLDERS = { 'monthly-recap': 'YYYY-MM', 'yearly-recap': 'YYYY', 'weekly-recap': 'YYYY-Www', 'on-this-day': 'YYYY-MM-DD' } as const;
   let periods = $state<Record<string, string>>({});
   let remakes = $state<Record<string, boolean>>({});
   let albumUrl = $state('');
@@ -40,11 +41,14 @@
       <section class={card} aria-label={jobTitle(view.job.name, people, jobs)} data-job={view.job.name}>
         <h2 class="font-semibold" title={view.job.name}>{jobTitle(view.job.name, people, jobs)}</h2>
         <label class={label}>{t('Period (optional)')}
-          <input class={field} placeholder={view.job.preset === 'monthly-recap' ? 'YYYY-MM' : 'YYYY'} bind:value={periods[view.job.name]} />
+          <input class={field} placeholder={PLACEHOLDERS[view.job.preset]} bind:value={periods[view.job.name]} />
         </label>
         <label class="flex items-center gap-2 text-sm"><input type="checkbox" bind:checked={remakes[view.job.name]} />{t('Remake')}</label>
-        <div>
+        <div class="flex flex-wrap gap-2">
           <Button disabled={running} onclick={() => onRun(view.job.name, periods[view.job.name]?.trim() || null, !!remakes[view.job.name])}>{t('Run')}</Button>
+          {#if view.job.preset === 'weekly-recap'}
+            <Button disabled={running} onclick={() => onRun(view.job.name, 'this-week', !!remakes[view.job.name])}>{t('Run this week')}</Button>
+          {/if}
         </div>
       </section>
     {/each}

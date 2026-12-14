@@ -2799,6 +2799,12 @@ export interface components {
              */
             enabled: boolean;
             /**
+             * Min Pictures
+             * @description on-this-day only: a film is made when an earlier year has at least this many pictures on today's date
+             * @default 30
+             */
+            min_pictures: number;
+            /**
              * Music
              * @description Music passed to generate --music (a file path, or 'auto')
              */
@@ -2823,10 +2829,10 @@ export interface components {
             partner_user_id?: string | null;
             /**
              * Preset
-             * @description monthly-recap films the previous month; yearly-recap the previous year (in January)
+             * @description monthly-recap films the previous month; yearly-recap the previous year (in January); weekly-recap the previous Monday to Sunday; on-this-day today's date in earlier years
              * @enum {string}
              */
-            preset: "monthly-recap" | "yearly-recap";
+            preset: "monthly-recap" | "yearly-recap" | "weekly-recap" | "on-this-day";
             /**
              * Recap Card Kinds
              * @description Which stats cards to add (totals, people, places, streak, busiest); unset or empty means all of them

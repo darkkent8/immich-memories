@@ -126,7 +126,8 @@ class RecapPreview(BaseModel):
 
 
 class RecapRunRequest(BaseModel):
-    # `YYYY-MM` for a monthly job, `YYYY` for a yearly one; unset films what is due today.
+    # `YYYY-MM` for a monthly job, `YYYY` for a yearly one, `YYYY-Www` (or `this-week` for the
+    # week so far) for a weekly one, `YYYY-MM-DD` for on-this-day; unset films what is due today.
     period: str | None = None
     remake: bool = False
 

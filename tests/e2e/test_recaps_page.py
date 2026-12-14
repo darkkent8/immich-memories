@@ -174,3 +174,31 @@ def test_a_partner_gets_a_job_named_after_them_and_leaves_the_dropdown(
     assert list(recap_api) == ["robin-monthly"]
     page.get_by_role("button", name="Add a partner who shares their library").click()
     expect(page.get_by_text("Nobody shares their library with you yet.")).to_be_visible()
+
+
+def test_weekly_and_on_this_day_editors_save_and_the_run_step_offers_this_week(
+    page: Page, launch_app_url: str, recap_api
+):
+    page.goto(f"{launch_app_url}/app/recaps")
+    page.get_by_role("tab", name="Schedules").click()
+    for person in ("Sam", "Robin"):
+        section = page.get_by_role("region", name=person, exact=True)
+        expect(section.get_by_role("region", name="Weekly")).to_be_visible()
+        expect(section.get_by_role("region", name="On this day")).to_be_visible()
+
+    on_this_day = page.get_by_role("region", name="On this day").first
+    expect(on_this_day.get_by_label("Minimum pictures that day")).to_have_value("30")
+    expect(on_this_day.get_by_label("Add recap cards")).to_have_count(0)
+    on_this_day.get_by_label("Minimum pictures that day").fill("12")
+    on_this_day.get_by_role("button", name="Save").click()
+    expect(on_this_day.get_by_text("Saved.")).to_be_visible()
+    assert recap_api["primary-on-this-day"]["min_pictures"] == 12
+
+    weekly = page.get_by_role("region", name="Weekly").first
+    weekly.get_by_label("Make this recap automatically").check()
+    weekly.get_by_role("button", name="Save").click()
+    expect(weekly.get_by_text("Saved.")).to_be_visible()
+    assert recap_api["primary-weekly"]["preset"] == "weekly-recap"
+
+    page.get_by_role("tab", name="Run").click()
+    expect(page.get_by_role("button", name="Run this week")).to_have_count(1)

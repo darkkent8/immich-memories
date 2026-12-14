@@ -27,7 +27,7 @@ def _unit(asset, *, taken, favourite=False):
     )
 
 
-def _run(unit_by_asset, score_of, quality_asset_id):
+def _run(unit_by_asset, score_of, quality_asset_id, choices=None):
     story = {
         "key": "S001",
         "title": "A quiet week",
@@ -49,7 +49,7 @@ def _run(unit_by_asset, score_of, quality_asset_id):
     admission = CarrierAdmission(
         None,
         stories=[story],
-        choices_of={"S001": [choice]},
+        choices_of={"S001": choices if choices is not None else [choice]},
         unit_by_asset=unit_by_asset,
         anchor_label={"F01": "A quiet week"},
         parts=PartitionedSlots(unit_by_asset),
@@ -103,3 +103,24 @@ def test_the_week_goes_short_when_the_quality_pick_fails_the_standing_gate():
     )
 
     assert carriers == []
+
+
+def test_a_quality_pick_outside_the_shortlist_is_still_the_carrier():
+    """A grant of one shortlists a handful of moments; the week's quality pick may sit in
+    none of them. It must still be weighed and admitted, or the week gets no picture."""
+    unit_by_asset = {}
+    choices = []
+    for i in range(10):
+        asset = f"a{i}"
+        taken = f"2024-06-01T10:{i:02d}:00"
+        unit_by_asset[asset] = _unit(asset, taken=taken, favourite=i < 5)
+        choices.append(DepictedChoice(f"m{i}:cg", "S001", taken, "capture group", primary=asset))
+
+    carriers = _run(
+        unit_by_asset,
+        score_of=lambda _a: 2,
+        quality_asset_id="a9",
+        choices=choices,
+    )
+
+    assert [c["asset_id"] for c in carriers] == ["a9"]

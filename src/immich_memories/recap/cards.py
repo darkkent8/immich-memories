@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 
 CARD_KINDS = ("totals", "people", "places", "streak", "busiest")
 
-_MONTHS = (
+MONTHS = (
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December",
 )  # fmt: skip
@@ -62,7 +62,7 @@ class RecapDeckSource(RecapSource, Protocol):
 
 
 def period_from_range(start: date | None, end: date | None) -> RecapPeriod | None:
-    """The calendar month or year a date range covers exactly, else None."""
+    """The calendar month or year a date range covers exactly, or a Monday-start week, else None."""
     if start is None or end is None:
         return None
     # The generation window arrives as datetimes, and a datetime never equals a date.
@@ -70,6 +70,8 @@ def period_from_range(start: date | None, end: date | None) -> RecapPeriod | Non
     for period in (RecapPeriod(start.year), RecapPeriod(start.year, start.month)):
         if period.start == start and period.end == end:
             return period
+    if start.weekday() == 0 and 0 <= (end - start).days <= 6:
+        return RecapPeriod(start.year, first=start, last=end)
     return None
 
 
@@ -94,11 +96,29 @@ def _place_label(place: PlaceCount) -> str:
     return ", ".join(part for part in (place.city, place.country) if part)
 
 
+def range_heading(start: date, end: date) -> str:
+    """`7–13 December 2026`, `30 November – 6 December 2026`, or across a new year in full."""
+    if start == end:
+        return f"{start.day} {MONTHS[start.month - 1]} {start.year}"
+    if start.year != end.year:
+        first = f"{start.day} {MONTHS[start.month - 1]} {start.year}"
+        return f"{first} – {end.day} {MONTHS[end.month - 1]} {end.year}"
+    if start.month != end.month:
+        first = f"{start.day} {MONTHS[start.month - 1]}"
+        return f"{first} – {end.day} {MONTHS[end.month - 1]} {end.year}"
+    return f"{start.day}–{end.day} {MONTHS[end.month - 1]} {end.year}"
+
+
 def _totals_card(stats: RecapStats) -> RecapCard | None:
     if stats.total == 0:
         return None
     period = stats.period
-    heading = f"{_MONTHS[period.month - 1]} {period.year}" if period.month else str(period.year)
+    if period.kind in ("week", "day"):
+        heading = range_heading(period.start, period.end)
+    elif period.month:
+        heading = f"{MONTHS[period.month - 1]} {period.year}"
+    else:
+        heading = str(period.year)
     rows = [
         CardRow(_pluralise(count, singular, plural), count)
         for count, singular, plural in (
@@ -128,22 +148,22 @@ def _streak_card(stats: RecapStats) -> RecapCard | None:
     streak = stats.longest_streak
     if streak is None or streak.days < 2:
         return None
-    caption = f"{streak.start.day} {_MONTHS[streak.start.month - 1][:3]} – "
-    caption += f"{streak.end.day} {_MONTHS[streak.end.month - 1][:3]}"
+    caption = f"{streak.start.day} {MONTHS[streak.start.month - 1][:3]} – "
+    caption += f"{streak.end.day} {MONTHS[streak.end.month - 1][:3]}"
     return RecapCard("streak", "Longest streak", (CardRow("days in a row", streak.days),), caption)
 
 
 def _busiest_card(stats: RecapStats) -> RecapCard | None:
-    if stats.period.month is None:
+    if stats.period.kind == "year":
         if stats.busiest_month is None:
             return None
-        heading = f"Busiest month: {_MONTHS[stats.busiest_month.month.month - 1]}"
+        heading = f"Busiest month: {MONTHS[stats.busiest_month.month.month - 1]}"
         count = stats.busiest_month.count
     else:
         if stats.busiest_day is None:
             return None
         day = stats.busiest_day.day
-        heading = f"Busiest day: {_WEEKDAYS[day.weekday()]} {day.day} {_MONTHS[day.month - 1]}"
+        heading = f"Busiest day: {_WEEKDAYS[day.weekday()]} {day.day} {MONTHS[day.month - 1]}"
         count = stats.busiest_day.count
     return RecapCard(
         "busiest", heading, (CardRow(_pluralise(count, "picture", "pictures"), count),)

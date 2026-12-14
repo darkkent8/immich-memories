@@ -304,6 +304,11 @@ def _recap_progress(path: Path | None) -> Callable[[int, int, RecapRender], None
 @click.option("--job", "only_job", default=None, help="Run only the recap job with this name")
 @click.option("--dry-run", is_flag=True, help="Show what is due without rendering")
 @click.option("--remake", is_flag=True, help="Make the films again even when already made")
+@click.option(
+    "--so-far",
+    is_flag=True,
+    help="Film the current week up to today (needs --job naming a weekly-recap job)",
+)
 @click.option("--json", "as_json", is_flag=True, help="Machine-readable output")
 @click.option(
     "--progress-file",
@@ -318,6 +323,7 @@ def recap_cmd(
     only_job: str | None,
     dry_run: bool,
     remake: bool,
+    so_far: bool,
     as_json: bool,
     progress_file: Path | None,
 ) -> None:
@@ -329,6 +335,10 @@ def recap_cmd(
     names = [job.name for job in config.automation.recap_jobs]
     if only_job is not None and only_job not in names:
         raise click.UsageError(f"No recap job named {only_job!r}; configured: {names or 'none'}")
+    if so_far:
+        chosen = next((j for j in config.automation.recap_jobs if j.name == only_job), None)
+        if chosen is None or chosen.preset != "weekly-recap":
+            raise click.UsageError("--so-far needs --job naming a weekly-recap job")
     runner = AutoRunner(config, config_path=ctx.obj["config_path"])
     try:
         outcomes = runner.run_recaps(
@@ -337,6 +347,7 @@ def recap_cmd(
             dry_run=dry_run,
             remake=remake,
             progress=_recap_progress(progress_file),
+            so_far=so_far,
         )
     except AutomationAlreadyRunningError:
         click.echo("Automation is already running; try again when it finishes.", err=True)

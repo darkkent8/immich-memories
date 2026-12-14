@@ -235,14 +235,14 @@ def _warn_about_tone_mapped_sources(
 
 
 def _attach_recap_cards(settings: TitleScreenSettings, params: GenerationParams) -> None:
-    """Load the stats cards when asked for and the film covers one month or year."""
+    """Load the stats cards when asked for and the film covers one week, month or year."""
     if not params.recap_cards:
         return
     from immich_memories.recap.cards import load_recap_deck, parse_card_kinds, period_from_range
 
     period = period_from_range(params.date_start, params.date_end)
     if period is None or params.client is None:
-        logger.warning("Recap cards skipped: the film must cover exactly one month or one year")
+        logger.warning("Recap cards skipped: the film must cover exactly one week, month or year")
         return
     kinds = parse_card_kinds(params.recap_card_kinds)
     settings.recap_cards = load_recap_deck(params.client, period, kinds=kinds)

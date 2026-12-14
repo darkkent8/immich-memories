@@ -49,7 +49,7 @@ export async function recaps<T>(method: string, path: string, body?: unknown): P
 export const accountPath = (name: string) => `/accounts/${encodeURIComponent(name)}`;
 export const jobPath = (name: string) => `/jobs/${encodeURIComponent(name)}`;
 
-const SUFFIX = { 'monthly-recap': 'monthly', 'yearly-recap': 'yearly' } as const;
+const SUFFIX = { 'monthly-recap': 'monthly', 'yearly-recap': 'yearly', 'weekly-recap': 'weekly', 'on-this-day': 'on-this-day' } as const;
 const slug = (text: string) => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /**
@@ -57,7 +57,7 @@ const slug = (text: string) => text.normalize('NFKD').toLowerCase().replace(/[^a
  * A person who already has a job keeps its base, so monthly and yearly stay a pair.
  */
 export function jobName(person: RecapPerson, preset: RecapJob['preset'], jobs: RecapJobView[]): string {
-  const own = jobsOf(person, jobs)[0]?.job.name.replace(/-(monthly|yearly)$/, '');
+  const own = jobsOf(person, jobs)[0]?.job.name.replace(/-(monthly|yearly|weekly|on-this-day)$/, '');
   const taken = new Set(jobs.map((view) => view.job.name));
   // Only a partner is named by their display name; the primary and an account already have a name.
   const named = person.id.startsWith('partner:') ? slug(person.label) : slug(person.id);
@@ -75,7 +75,8 @@ export function jobTitle(name: string, people: RecapPerson[], jobs: RecapJobView
   return `${owner?.label ?? name} · ${presetLabel(view.job.preset)}`;
 }
 
-export const presetLabel = (preset: RecapJob['preset']) => (preset === 'monthly-recap' ? t('Monthly') : t('Yearly'));
+export const presetLabel = (preset: RecapJob['preset']) =>
+  ({ 'monthly-recap': t('Monthly'), 'yearly-recap': t('Yearly'), 'weekly-recap': t('Weekly'), 'on-this-day': t('On this day') })[preset];
 
 export function day(value: string | null): string {
   if (!value) return '';
@@ -101,6 +102,7 @@ export function draftJob(person: RecapPerson, preset: RecapJob['preset'], jobs: 
     enabled: false,
     orientations: ['landscape'],
     recap_cards: true,
+    min_pictures: 30,
     beat_sync: null,
     album: partner ? t("{name}'s Recaps {period}", { name: person.label, period: '{period}' }) : t('Recaps {period}', { period: '{period}' }),
     upload: true,

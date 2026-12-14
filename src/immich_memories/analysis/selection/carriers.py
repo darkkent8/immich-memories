@@ -93,6 +93,13 @@ def _unit_reader(
     return lambda c: read(unit_by_asset[c.primary][1])
 
 
+def _quality_asset(story) -> str | None:
+    """The picture a quality-funded story was promoted for, if it has one."""
+    if story.get("funded_by") == "quality":
+        return story.get("quality_asset_id") or None
+    return None
+
+
 class CarrierAdmission:
     """Fund, shortlist, weigh and admit the pictures that carry each story's moments."""
 
@@ -274,7 +281,7 @@ class CarrierAdmission:
     # -- one pass ---------------------------------------------------------------------
 
     def _shortlists(self, funded, open_of, partition_grants) -> dict[str, list[DepictedChoice]]:
-        return {
+        out = {
             s["key"]: shortlist_by_partition(
                 open_of[s["key"]],
                 partition_grants[s["key"]],
@@ -287,6 +294,15 @@ class CarrierAdmission:
             )
             for s in funded
         }
+        for s in funded:
+            asset = _quality_asset(s)
+            if asset is None or any(asset in c.members for c in out[s["key"]]):
+                continue
+            # The story was promoted for this picture; a shortlist that skips its moment
+            # leaves the gate nothing to read and the story without a carrier.
+            extra = [c for c in open_of[s["key"]] if asset in c.members]
+            out[s["key"]] = sorted([*out[s["key"]], *extra], key=lambda c: c.taken)
+        return out
 
     def _nearby(self, funded, short_of, open_of) -> dict[str, list[DepictedChoice]]:
         return {
@@ -317,6 +333,7 @@ class CarrierAdmission:
                 if self.free(a)
             ]
             + [c.primary for s in funded for c in extra_of[s["key"]] if self.free(c.primary)]
+            + [a for s in funded if (a := _quality_asset(s)) and self.free(a)]
         )
         self.gate.ensure(
             self._alternatives_of_failed(funded, short_of)

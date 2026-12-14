@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import re
 import shlex
-from datetime import date
+from contextlib import suppress
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Annotated
 
@@ -208,10 +209,26 @@ def preview_job(name: str, config: ConfigDep) -> RecapPreview:
 
 _MONTH = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
 _YEAR = re.compile(r"^(\d{4})$")
+_WEEK = re.compile(r"^(\d{4})-W(0[1-9]|[1-4]\d|5[0-3])$")
+_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+THIS_WEEK = "this-week"
+_SHAPES = {
+    "monthly-recap": "YYYY-MM",
+    "yearly-recap": "YYYY",
+    "weekly-recap": "YYYY-Www or this-week",
+    "on-this-day": "YYYY-MM-DD",
+}
+
+
+def is_so_far(job: RecapJobConfig, period: str | None) -> bool:
+    """Whether the run films the weekly job's current week up to today."""
+    return job.preset == "weekly-recap" and period == THIS_WEEK
 
 
 def as_of_for(job: RecapJobConfig, period: str | None) -> date:
     """The `--as-of` day on which the job films `period`: the first day after it.
+
+    `this-week` (weekly jobs) films the current week so far, as of today.
 
     Raises:
         HTTPException: 422 when the period does not fit the job's preset, or none is due today.
@@ -226,8 +243,16 @@ def as_of_for(job: RecapJobConfig, period: str | None) -> date:
         return date(year + (month == 12), month % 12 + 1, 1)
     if job.preset == "yearly-recap" and (match := _YEAR.match(period)):
         return date(int(match[1]) + 1, 1, 1)
-    shape = "YYYY-MM" if job.preset == "monthly-recap" else "YYYY"
-    raise HTTPException(422, f"This job films one {shape} period at a time.")
+    if is_so_far(job, period):
+        return _job_today(job)
+    if job.preset == "weekly-recap" and period and (match := _WEEK.match(period)):
+        # A week 53 the year does not have falls through to the shape error.
+        with suppress(ValueError):
+            return date.fromisocalendar(int(match[1]), int(match[2]), 1) + timedelta(days=7)
+    if job.preset == "on-this-day" and period and _DAY.match(period):
+        with suppress(ValueError):
+            return date.fromisoformat(period)
+    raise HTTPException(422, f"This job films one {_SHAPES[job.preset]} period at a time.")
 
 
 @router.post("/jobs/{name}/run", response_model=JobView, status_code=202, responses={409: {}})
@@ -246,7 +271,14 @@ def run_job(
     job_id = uuid4().hex
     progress_file = runner.progress_path(job_id)
     config_flag = config_flag_path()
-    flags = ["--job", name, "--as-of", as_of.isoformat(), *(["--remake"] if options.remake else [])]
+    flags = [
+        "--job",
+        name,
+        "--as-of",
+        as_of.isoformat(),
+        *(["--so-far"] if is_so_far(job, options.period) else []),
+        *(["--remake"] if options.remake else []),
+    ]
     argv = [
         executable,
         *(["--config", str(config_flag)] if config_flag else []),

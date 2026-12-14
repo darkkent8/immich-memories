@@ -201,6 +201,9 @@ def test_preview_names_the_period_album_and_what_is_already_made(build):
         ("monthly-recap", "2025-07", date(2025, 8, 1)),
         ("monthly-recap", "2025-12", date(2026, 1, 1)),
         ("yearly-recap", "2025", date(2026, 1, 1)),
+        ("weekly-recap", "2026-W50", date(2026, 12, 14)),
+        ("weekly-recap", "2026-W53", date(2027, 1, 4)),
+        ("on-this-day", "2026-12-13", date(2026, 12, 13)),
     ],
 )
 def test_a_period_is_filmed_as_of_the_first_day_after_it(preset, period, expected):
@@ -211,7 +214,17 @@ def test_a_period_is_filmed_as_of_the_first_day_after_it(preset, period, expecte
 
 @pytest.mark.parametrize(
     ("preset", "period"),
-    [("monthly-recap", "2025"), ("monthly-recap", "2025-13"), ("yearly-recap", "2025-07")],
+    [
+        ("monthly-recap", "2025"),
+        ("monthly-recap", "2025-13"),
+        ("yearly-recap", "2025-07"),
+        ("monthly-recap", "this-week"),
+        ("weekly-recap", "2025-07"),
+        ("weekly-recap", "2025-W54"),
+        ("weekly-recap", "2025-W53"),  # 2025 has 52 ISO weeks
+        ("on-this-day", "2025-02-30"),
+        ("on-this-day", "this-week"),
+    ],
 )
 def test_a_period_of_the_wrong_shape_for_the_preset_is_refused(preset, period):
     from fastapi import HTTPException
@@ -264,6 +277,68 @@ def test_running_a_period_starts_auto_recap_as_of_the_day_after_it(recorded_clie
     ]  # fmt: skip
     assert "--remake" in job["command"]
     assert "--progress-file" not in job["command"]
+
+
+def _weekly_run(client, period):
+    client.put("/api/v1/recaps/jobs/weekly", json={"name": "weekly", "preset": "weekly-recap"})
+    answer = client.post("/api/v1/recaps/jobs/weekly/run", json={"period": period})
+    assert answer.status_code == 202
+    _finished(client, answer.json()["id"])
+    return json.loads(client.recorded.read_text())
+
+
+def test_this_week_films_the_weekly_job_so_far_as_of_today(recorded_client):
+    argv = _weekly_run(recorded_client, "this-week")
+
+    assert "--so-far" in argv
+    assert argv[argv.index("--as-of") + 1] == date.today().isoformat()
+
+
+def test_a_named_week_is_filmed_as_of_the_monday_after_it(recorded_client):
+    argv = _weekly_run(recorded_client, "2026-W50")
+
+    assert "--so-far" not in argv
+    assert argv[argv.index("--as-of") + 1] == "2026-12-14"
+
+
+def test_a_day_runs_the_on_this_day_job_as_of_that_day(recorded_client):
+    recorded_client.put(
+        "/api/v1/recaps/jobs/otd", json={"name": "otd", "preset": "on-this-day", "min_pictures": 12}
+    )
+    answer = recorded_client.post("/api/v1/recaps/jobs/otd/run", json={"period": "2026-12-13"})
+
+    _finished(recorded_client, answer.json()["id"])
+    argv = json.loads(recorded_client.recorded.read_text())
+    assert argv[argv.index("--as-of") + 1] == "2026-12-13"
+    assert "--so-far" not in argv
+
+
+def test_a_period_of_the_wrong_shape_is_a_422_that_names_the_shape(recorded_client):
+    recorded_client.put(
+        "/api/v1/recaps/jobs/weekly", json={"name": "weekly", "preset": "weekly-recap"}
+    )
+
+    answer = recorded_client.post("/api/v1/recaps/jobs/weekly/run", json={"period": "2025-07"})
+
+    assert answer.status_code == 422
+    assert "YYYY-Www" in answer.json()["detail"]
+
+
+def test_the_new_presets_list_with_their_period_and_keep_min_pictures(recorded_client):
+    saved = recorded_client.put(
+        "/api/v1/recaps/jobs/otd", json={"name": "otd", "preset": "on-this-day", "min_pictures": 12}
+    )
+    weekly = recorded_client.put(
+        "/api/v1/recaps/jobs/weekly", json={"name": "weekly", "preset": "weekly-recap"}
+    )
+
+    assert saved.json()["job"]["min_pictures"] == 12
+    assert saved.json()["period"] == date.today().isoformat()
+    assert "-W" in weekly.json()["period"]
+    listed = {j["job"]["name"]: j for j in recorded_client.get("/api/v1/recaps/jobs").json()}
+    assert listed["otd"]["job"]["min_pictures"] == 12
+    preview = recorded_client.get("/api/v1/recaps/jobs/weekly/preview").json()
+    assert preview["period"] == weekly.json()["period"]
 
 
 def test_a_run_without_a_period_films_what_is_due_today_and_remakes_only_when_asked(

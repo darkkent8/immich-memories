@@ -88,6 +88,7 @@ immich-memories auto recap [OPTIONS]
 | `--job` | text | - | Run only the recap job with this name |
 | `--dry-run` | boolean | false | Show what is due without rendering |
 | `--remake` | boolean | false | Make the films again even when already made |
+| `--so-far` | boolean | false | Film the current week up to today (needs --job naming a weekly-recap job) |
 | `--json` | boolean | false | Machine-readable output |
 
 ### `auto run`
@@ -375,6 +376,7 @@ immich-memories generate [OPTIONS]
 | `--keep-intermediates` | boolean | false | Keep intermediate files for debugging |
 | `--privacy-mode` | boolean | false | Demo mode: blur every clip frame, scramble the audio, fake the person names |
 | `--recap-cards` | boolean | false | Add animated stats cards (totals, people, places, streak, busiest month or day) after the title; the film must cover one calendar month or year |
+| `--recap-card-kinds` | text | - | With --recap-cards: comma-separated cards to keep (totals,people,places,streak,busiest); default is all |
 | `--title` | text | - | Override video title text |
 | `--llm-title`, `--no-llm-title` | boolean | - | Experimental, off by default (title_screens.llm_titles): --llm-title lets the configured reader name a special day or a trip and write the film's summary for this run; --no-llm-title keeps the app's own title and no summary. Period, people, birthday, holiday and on-this-day films always get the app's title, an album film its album's name (--title still wins) |
 | `--beat-sync`, `--no-beat-sync` | boolean | - | Cut the film to the beat of its music for this run, overriding audio.beat_sync; unset uses the config |

@@ -173,3 +173,14 @@ def test_longest_streak_ignores_order_and_repeats():
 def test_a_month_outside_1_to_12_is_refused():
     with pytest.raises(ValueError, match="month"):
         RecapPeriod(2025, 13)
+
+
+def test_a_week_or_a_day_is_its_own_kind_and_covers_its_dates():
+    week = RecapPeriod(2026, first=date(2026, 12, 7), last=date(2026, 12, 13))
+    day = RecapPeriod(2026, first=date(2026, 12, 7), last=date(2026, 12, 7))
+    assert (week.kind, day.kind) == ("week", "day")
+    assert (week.start, week.end) == (date(2026, 12, 7), date(2026, 12, 13))
+    assert week.contains(date(2026, 12, 13))
+    assert not week.contains(date(2026, 12, 14))
+    shown = compute_stats([], week).to_dict()["period"]
+    assert (shown["kind"], shown["start"], shown["end"]) == ("week", "2026-12-07", "2026-12-13")

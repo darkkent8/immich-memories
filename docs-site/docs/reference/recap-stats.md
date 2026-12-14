@@ -42,7 +42,7 @@ key is removed or changes meaning.
 
 | Key | Meaning |
 |---|---|
-| `period.kind` | `month` or `year`; `month` is `null` for a year |
+| `period.kind` | `month` or `year`; `month` is `null` for a year. The recap cards of a weekly job read `week` and `day` too |
 | `period.start`, `period.end` | First and last day of the period, ISO dates |
 | `counts` | Photos, videos and their sum |
 | `days_with_pictures` | Distinct local dates with at least one picture or video |

@@ -151,6 +151,7 @@ def test_the_deck_keeps_the_faces_it_could_fetch_and_skips_the_rest(monkeypatch)
     assert "people" in {card.kind for card in deck.cards}
 
 
+@pytest.mark.feature("recap.generate-recap-card-kinds")
 def test_a_kinds_filter_keeps_only_those_cards_and_skips_the_faces(monkeypatch):
     people = (RecapPerson("p1", "Alex"),)
     assets = [RecapAsset("a1", date(2025, 7, 2), people=people)]
@@ -162,6 +163,7 @@ def test_a_kinds_filter_keeps_only_those_cards_and_skips_the_faces(monkeypatch):
     assert deck.faces == {}
 
 
+@pytest.mark.feature("recap.generate-recap-card-kinds")
 def test_card_kinds_parse_from_the_flag_value():
     from immich_memories.recap.cards import parse_card_kinds
 
@@ -170,3 +172,40 @@ def test_card_kinds_parse_from_the_flag_value():
     assert parse_card_kinds("") is None
     with pytest.raises(ValueError, match="weather"):
         parse_card_kinds("totals,weather")
+
+
+class TestWeekCards:
+    def test_a_monday_start_range_of_up_to_seven_days_is_a_week(self):
+        full = period_from_range(date(2026, 12, 7), date(2026, 12, 13))
+        partial = period_from_range(datetime(2026, 12, 7), datetime(2026, 12, 10))
+        assert full == RecapPeriod(2026, first=date(2026, 12, 7), last=date(2026, 12, 13))
+        assert partial is not None
+        assert (partial.start, partial.end) == (date(2026, 12, 7), date(2026, 12, 10))
+
+    def test_other_ranges_are_not_a_week(self):
+        assert period_from_range(date(2026, 12, 8), date(2026, 12, 13)) is None  # a Tuesday
+        assert period_from_range(date(2026, 12, 7), date(2026, 12, 14)) is None  # eight days
+
+    def test_months_and_years_still_win(self):
+        assert period_from_range(date(2026, 6, 1), date(2026, 6, 30)) == RecapPeriod(2026, 6)
+        assert period_from_range(date(2026, 1, 1), date(2026, 12, 31)) == RecapPeriod(2026)
+
+    @pytest.mark.parametrize(
+        ("first", "last", "heading"),
+        [
+            (date(2026, 12, 7), date(2026, 12, 13), "7–13 December 2026 in pictures"),
+            (date(2026, 11, 30), date(2026, 12, 6), "30 November – 6 December 2026 in pictures"),
+            (date(2026, 12, 28), date(2027, 1, 3), "28 December 2026 – 3 January 2027 in pictures"),
+        ],
+    )
+    def test_the_totals_heading_names_the_dates(self, first, last, heading):
+        period = RecapPeriod(first.year, first=first, last=last)
+        cards = cards_from_stats(_stats(period))
+        assert cards[0].kind == "totals"
+        assert cards[0].heading == heading
+
+    def test_a_week_has_a_busiest_day_not_a_busiest_month(self):
+        period = RecapPeriod(2026, first=date(2026, 12, 7), last=date(2026, 12, 13))
+        stats = _stats(period, busiest_day=DayCount(date(2026, 12, 9), 14))
+        busiest = next(c for c in cards_from_stats(stats) if c.kind == "busiest")
+        assert busiest.heading == "Busiest day: Wednesday 9 December"

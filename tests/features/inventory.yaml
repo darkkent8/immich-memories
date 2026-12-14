@@ -1783,13 +1783,29 @@ features:
 
   # ── Recaps ───────────────────────────────────────────────────────────────────────────────────
   - id: recap.auto-recap
-    promise: "auto recap makes the monthly and yearly recap films that are due, one per orientation, skips any already made, --remake films a period again, and --dry-run, --job, --as-of and --json shape the run."
+    promise: "auto recap makes the monthly, yearly, weekly and on-this-day recap films that are due, one per orientation, skips any already made, --remake films a period again, and --dry-run, --job, --as-of and --json shape the run."
     doc: reference/recap-schedule.md#run-it-by-hand
     covers: ["cli:auto recap", "cli:auto recap --as-of", "cli:auto recap --dry-run", "cli:auto recap --job", "cli:auto recap --json", "cli:auto recap --remake"]
     tests:
       - tests/test_recap_schedule.py::TestRecapCommand::test_dry_run_lists_each_film_and_json_is_parseable
       - tests/test_recap_schedule.py::TestRunRecapJobs::test_second_run_renders_nothing
       - tests/test_recap_jobs_accounts.py::test_remake_films_again_what_the_store_holds
+  - id: recap.weekly-and-on-this-day
+    promise: "weekly-recap jobs film the previous Monday to Sunday and auto recap --so-far films this week up to today without blocking next Monday's film; on-this-day jobs film today's date in earlier years only when one of them holds min_pictures pictures."
+    doc: reference/recap-schedule.md
+    covers: ["cli:auto recap --so-far"]
+    tests:
+      - tests/test_recap_schedule.py::TestWeeklyPeriod::test_so_far_films_this_week_up_to_today_under_another_key
+      - tests/test_recap_schedule.py::TestSoFarCommand::test_so_far_films_the_week_up_to_the_day
+      - tests/test_recap_schedule.py::TestOnThisDayGate::test_below_the_threshold_nothing_is_filmed
+      - tests/test_recap_schedule.py::TestOnThisDayGate::test_at_the_threshold_it_films_and_counts_once_per_job
+  - id: recap.generate-recap-card-kinds
+    promise: "generate --recap-card-kinds keeps only the named stats cards; a recap job passes its recap_card_kinds on."
+    doc: reference/recap-cards.md
+    covers: ["cli:generate --recap-card-kinds"]
+    tests:
+      - tests/test_recap_cards.py::test_a_kinds_filter_keeps_only_those_cards_and_skips_the_faces
+      - tests/test_recap_cards.py::test_card_kinds_parse_from_the_flag_value
   - id: recap.stats
     promise: "recap stats prints a month or a year of the library in numbers: counts, top people and places, longest streak and busiest day, as a table or JSON."
     doc: reference/recap-stats.md

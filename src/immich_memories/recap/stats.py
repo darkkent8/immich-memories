@@ -23,10 +23,12 @@ DEFAULT_TOP = 5
 
 @dataclass(frozen=True)
 class RecapPeriod:
-    """A calendar year, or one month of it when `month` is set."""
+    """A calendar year, one month of it when `month` is set, or the days `first` to `last`."""
 
     year: int
     month: int | None = None
+    first: date | None = None
+    last: date | None = None
 
     def __post_init__(self) -> None:
         if self.month is not None and not 1 <= self.month <= 12:
@@ -34,14 +36,20 @@ class RecapPeriod:
 
     @property
     def kind(self) -> str:
+        if self.first is not None and self.last is not None:
+            return "day" if self.first == self.last else "week"
         return "year" if self.month is None else "month"
 
     @property
     def start(self) -> date:
+        if self.first is not None:
+            return self.first
         return date(self.year, self.month or 1, 1)
 
     @property
     def end(self) -> date:
+        if self.last is not None:
+            return self.last
         month = self.month or 12
         return date(self.year, month, calendar.monthrange(self.year, month)[1])
 

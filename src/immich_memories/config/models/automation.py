@@ -28,8 +28,11 @@ class RecapJobConfig(BaseModel):
         pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]*$",
         description="Unique name of the job (letters, digits, dash, underscore, dot)",
     )
-    preset: Literal["monthly-recap", "yearly-recap"] = Field(
-        description="monthly-recap films the previous month; yearly-recap the previous year (in January)"
+    preset: Literal["monthly-recap", "yearly-recap", "weekly-recap", "on-this-day"] = Field(
+        description=(
+            "monthly-recap films the previous month; yearly-recap the previous year (in January); "
+            "weekly-recap the previous Monday to Sunday; on-this-day today's date in earlier years"
+        )
     )
     enabled: bool = Field(default=True, description="Skip the job entirely when false")
     orientations: list[Literal["landscape", "portrait"]] = Field(
@@ -70,6 +73,15 @@ class RecapJobConfig(BaseModel):
     beat_sync: bool | None = Field(
         default=None,
         description="Cut the film to the beat of its music; unset uses the config's audio.beat_sync",
+    )
+
+    min_pictures: int = Field(
+        default=30,
+        ge=1,
+        description=(
+            "on-this-day only: a film is made when an earlier year has at least this many "
+            "pictures on today's date"
+        ),
     )
 
     account: str = Field(
@@ -136,8 +148,8 @@ class RecapJobConfig(BaseModel):
         unknown = fields - RECAP_ALBUM_FIELDS
         if unknown:
             raise ValueError(f"album has unknown placeholders: {', '.join(sorted(unknown))}")
-        if self.preset == "yearly-recap" and fields - _YEARLY_ONLY_FIELDS:
-            raise ValueError("a yearly-recap album can use {year} and {period} only")
+        if self.preset != "monthly-recap" and fields - _YEARLY_ONLY_FIELDS:
+            raise ValueError(f"a {self.preset} album can use {{year}} and {{period}} only")
         probe = self.album.format(year="2025", month="01", month_name="January", period="2025")
         if not probe.strip():
             raise ValueError("album must not be empty")

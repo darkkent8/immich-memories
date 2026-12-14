@@ -2989,6 +2989,13 @@
             "title": "Enabled",
             "type": "boolean"
           },
+          "min_pictures": {
+            "default": 30,
+            "description": "on-this-day only: a film is made when an earlier year has at least this many pictures on today's date",
+            "minimum": 1.0,
+            "title": "Min Pictures",
+            "type": "integer"
+          },
           "music": {
             "anyOf": [
               {
@@ -3035,10 +3042,12 @@
             "title": "Partner User Id"
           },
           "preset": {
-            "description": "monthly-recap films the previous month; yearly-recap the previous year (in January)",
+            "description": "monthly-recap films the previous month; yearly-recap the previous year (in January); weekly-recap the previous Monday to Sunday; on-this-day today's date in earlier years",
             "enum": [
               "monthly-recap",
-              "yearly-recap"
+              "yearly-recap",
+              "weekly-recap",
+              "on-this-day"
             ],
             "title": "Preset",
             "type": "string"

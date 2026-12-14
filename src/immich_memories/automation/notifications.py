@@ -81,8 +81,13 @@ def send_configured_notification(
     warnings: list[str] | None = None,
     immich_asset_url: str | None = None,
     film_title: str | None = None,
+    title: str | None = None,
+    body: str | None = None,
 ) -> None:
-    """Send one enabled success/failure notification using the shared policy."""
+    """Send one enabled success/failure notification using the shared policy.
+
+    `title` and `body` replace the generated texts for a caller that words its own notice.
+    """
     notif = config.notifications
     if not notif.enabled or not notif.urls:
         return
@@ -103,6 +108,8 @@ def send_configured_notification(
         immich_asset_url=immich_asset_url,
         film_title=film_title,
         locale=resolve_film_locale(config.title_screens.locale),
+        title=title,
+        body=body,
     )
 
 
@@ -121,11 +128,13 @@ def notify_job_complete(
     immich_asset_url: str | None = None,
     film_title: str | None = None,
     locale: str = DEFAULT_LOCALE,
+    title: str | None = None,
+    body: str | None = None,
 ) -> bool:
     """Send a notification about job completion via Apprise, in the film's language.
 
     `film_title` is the title the film opens on and `locale` its language; a notice
-    with no title names the memory type instead.
+    with no title names the memory type instead. `title` and `body` replace both texts.
 
     Returns True if at least one notification was delivered, False otherwise.
     Fails silently (logs warning) if the apprise package is not installed. With a `store`,
@@ -146,8 +155,8 @@ def notify_job_complete(
         _record_failure(state, NotificationFailureCategory.UNAVAILABLE)
         return False
 
-    title = _build_title(memory_type, status, film_title, locale)
-    body = _build_body(
+    title = title or _build_title(memory_type, status, film_title, locale)
+    body = body or _build_body(
         memory_type,
         status,
         duration_seconds,

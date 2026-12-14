@@ -36,7 +36,9 @@ from immich_memories.automation.notifications import (
     send_configured_notification as _send_notification,
 )
 from immich_memories.automation.phase_log import log_phase_progress
+from immich_memories.automation.recap_counts import day_counter
 from immich_memories.automation.recap_jobs import RecapJobOutcome, run_recap_jobs
+from immich_memories.automation.recap_notify import notify_recap_outcomes
 from immich_memories.automation.recap_share import album_sharer
 from immich_memories.automation.state_store import AutomationStateStore
 from immich_memories.automation.status import (
@@ -589,14 +591,18 @@ class AutoRunner:
         """Make the scheduled recap films that are due; their outcomes are logged only."""
         if candidate_key is not None or not self.config.automation.recap_jobs:
             return
-        run_recap_jobs(
-            self.config,
-            db=self.db,
-            execute=self.execute,
-            config_path=self.config_path,
-            dry_run=dry_run,
-            share=album_sharer(self.config),
-        )
+        with day_counter(self.config) as counter:
+            outcomes = run_recap_jobs(
+                self.config,
+                db=self.db,
+                execute=self.execute,
+                config_path=self.config_path,
+                dry_run=dry_run,
+                share=album_sharer(self.config),
+                count_day=counter,
+            )
+        if not dry_run:
+            notify_recap_outcomes(self.config, outcomes)
 
     def run_recaps(
         self,
@@ -606,14 +612,15 @@ class AutoRunner:
         dry_run: bool = False,
         remake: bool = False,
         progress: Callable[[int, int, RecapRender], None] | None = None,
+        so_far: bool = False,
     ) -> list[RecapJobOutcome]:
         """Run the recap jobs alone, holding the automation lease so `auto run` cannot overlap.
 
         Raises:
             AutomationAlreadyRunningError: another process holds the lease.
         """
-        with self._lease():
-            return run_recap_jobs(
+        with self._lease(), day_counter(self.config) as counter:
+            outcomes = run_recap_jobs(
                 self.config,
                 db=self.db,
                 execute=self.execute,
@@ -624,7 +631,12 @@ class AutoRunner:
                 remake=remake,
                 share=album_sharer(self.config),
                 progress=progress,
+                count_day=counter,
+                so_far=so_far,
             )
+        if not dry_run:
+            notify_recap_outcomes(self.config, outcomes)
+        return outcomes
 
     def _lease(self) -> AutomationLease:
         return AutomationLease(

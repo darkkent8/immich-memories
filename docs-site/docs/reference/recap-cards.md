@@ -33,8 +33,9 @@ can't be read is drawn as a circle with the person's initial.
 
 ## Periods
 
-Cards need a film that covers exactly one calendar month (`--year 2025 --month 7`) or one
-calendar year (`--year 2025`). For any other range, such as a trip or `--start` and `--end`, the
+Cards need a film that covers exactly one calendar month (`--year 2025 --month 7`), one
+calendar year (`--year 2025`) or one calendar week from Monday to Sunday (`--start` and `--end`;
+the heading reads "7–13 December 2026"). For any other range, such as a trip, the
 film is made without cards and the log says why.
 
 The numbers count the whole period in the library, not only the clips the film keeps: a month of
