@@ -204,12 +204,14 @@ class DepthFill:
         return offerable
 
     def _deepens(self, s) -> bool:
-        """A story the cut already shows deepens when it is weighed, or when every era of the
-        film speaks whatever its stories weigh (on this day, #2134)."""
+        """A story the cut already shows deepens when it is weighed, when every era of the
+        film speaks whatever its stories weigh (on this day, #2134), or when it was lent
+        context because the film would hold nothing without it."""
         host = self._host
         weighed = (
             s["weight"] in WEIGHED_STORY_WEIGHTS
             or host.parts.every_era_speaks
+            or host.gate.lends_context(s["key"])
             or self._is_a_big_event(s)
         )
         return weighed and bool(host.chosen_by_story[s["key"]])

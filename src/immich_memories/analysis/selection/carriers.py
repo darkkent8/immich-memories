@@ -177,6 +177,8 @@ class CarrierAdmission:
         self._partition_seats: Counter[str | None] = Counter()
         self._used_choice_keys: set[str] = set()
         self._picked_before: dict[str | tuple[str, str | None], bool] = {}
+        # Whether the quality-funded stories are being told again because the film was empty.
+        self._rescuing = False
 
     # -- eligibility ------------------------------------------------------------------
 
@@ -430,12 +432,14 @@ class CarrierAdmission:
         own best picture, already chosen, is simply surfaced (`promote_quality_choice`).
         """
         if s.get("funded_by") == "quality":
-            return promote_quality_choice(
+            promoted = promote_quality_choice(
                 eligible,
                 s.get("quality_asset_id"),
                 stands=lambda a: self.gate.stands(a, s["weight"], s["key"]),
                 free=self.free,
             )
+            if promoted or not self._rescuing:
+                return promoted
         stars = [c for c in eligible if self.starred_choice(c)]
         # A moment of strangers only is the weaker frame of its story: it comes after every
         # other moment the story holds, never before one showing somebody the library knows.
@@ -616,14 +620,9 @@ class CarrierAdmission:
     def run(self) -> None:
         """Pick the moments that tell each story, then one picture per moment that stands by
         itself. A picture carries at most one moment."""
-        passes = 0
-        # A refusal for looking alike frees a slot, so it buys the pass that refills it; so does
-        # a story falling silent, whose partition's voice the next pass gives to another story.
-        while len(self.carriers) < self.slots and passes < MAX_PASSES + self._retries():
-            passes += 1
-            retries = self._retries()
-            if self._one_pass(passes) == 0 and self._retries() == retries:
-                break
+        passes = self._select(0)
+        if not self.carriers and self._rescue_quality_stories():
+            passes = self._select(passes)
         self.calls["selection_passes"] = passes
         self._keep_occasions()
         fill = DepthFill(self)
@@ -634,6 +633,36 @@ class CarrierAdmission:
         self.calls["failed_standing"] = len(self.failed_standing)
         self.calls["kept_without_standing"] = len(self.kept_without_standing)
         self.carriers.sort(key=itemgetter("taken"))
+
+    def _select(self, passes: int) -> int:
+        """Run selection passes until one adds nothing; the count of all passes so far."""
+        limit = passes + MAX_PASSES
+        # A refusal for looking alike frees a slot, so it buys the pass that refills it; so does
+        # a story falling silent, whose partition's voice the next pass gives to another story.
+        while len(self.carriers) < self.slots and passes < limit + self._retries():
+            passes += 1
+            retries = self._retries()
+            if self._one_pass(passes) == 0 and self._retries() == retries:
+                break
+        return passes
+
+    def _rescue_quality_stories(self) -> bool:
+        """An empty film gives its quality-funded stories a second telling, when it has any.
+
+        A refused best picture makes its week go short beside other weeks (#2048 review, point
+        B). When the film holds nothing else, that cancels it although the week has pictures
+        that stand. So the week may be told without people in it, and by another picture than
+        its best one. A picture that scores nothing, is held or is excluded stays out.
+        """
+        keys = [s["key"] for s in self.stories if s.get("funded_by") == "quality"]
+        if not keys:
+            return False
+        self._rescuing = True
+        self.gate.lend_context(keys)
+        # The first telling left no carrier, so no moment is spent and no story has spoken.
+        self._used_choice_keys.clear()
+        self.silent.clear()
+        return True
 
     def _retries(self) -> int:
         return len(self.lookalike.refused) + len(self.silent)

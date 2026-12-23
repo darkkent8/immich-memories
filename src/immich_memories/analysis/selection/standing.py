@@ -45,6 +45,16 @@ class StandingGate:
         self.context_rejected: set[tuple[str, str]] = set()
         # Pictures a score under 1 would have refused that stood on the film's subject instead.
         self.stood_on_subject: set[str] = set()
+        # Stories whose pictures need nobody in them, because the film would hold none without them.
+        self._lent_context: set[str] = set()
+
+    def lend_context(self, story_keys: Sequence[str]) -> None:
+        """Let these stories be told without people or animals. Scores, holds and frames
+        that miss their subject refuse a picture as before."""
+        self._lent_context.update(story_keys)
+
+    def lends_context(self, story_key: str) -> bool:
+        return story_key in self._lent_context
 
     def ensure(self, assets: Sequence[str], needs: Mapping[str, int] | None = None) -> None:
         """Score every picture not yet scored; with `needs`, skip one no answer can move."""
@@ -101,6 +111,7 @@ class StandingGate:
         starred = bool(self._unit_by_asset[asset][1].get("favourite"))
         return (
             self._context_without_life
+            or self.lends_context(story_key)
             or self._life(asset)
             or starred
             or (weight in WEIGHED_STORY_WEIGHTS and self._pictures_of.get(story_key, 0) > 2)

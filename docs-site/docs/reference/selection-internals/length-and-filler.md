@@ -84,6 +84,11 @@ on hold. A week whose only pictures fail every one of those stays unfunded, and 
 the record. Below two thirds, the ordinary rule applies: a quiet week among mostly indicated ones gets
 no shot.
 
+A quiet week's picture still has to show a person or an animal, or be a favourite. When that rule, or
+a refused best picture, would leave the whole film empty, the week is told again without it: pictures
+with nobody in them count, and another picture may stand in for the best one. Pictures that show nothing
+worth keeping, are on hold or are excluded stay out.
+
 ## Filler nothing vouches for
 
 A quiet month can still have more slots than shots anyone vouches for, and the leftover slots go to
